@@ -45,6 +45,10 @@ jobs:
 
       - name: Install the Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          # Only accept the licences. The action's default package list names an
+          # obsolete package ("tools") and fails; Gradle fetches what it needs.
+          packages: ""
 
       - name: Install dependencies
         run: bun install
