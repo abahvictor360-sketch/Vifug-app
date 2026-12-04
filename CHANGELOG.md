@@ -7,6 +7,7 @@ GitHub Release with Windows, macOS and Linux artifacts.
 
 ## [Unreleased]
 
+- NEW: **a Cast button that gives a link and QR code to show the live screen on a tablet, phone or TV browser.** Press *Cast* (top right), choose *Live output* or *Stage display*, then scan the code or open the link on the other device. On the website it works from any network with internet. Scanning for smart TVs and casting to them is in the desktop app.
 - NEW: **use a phone as the microphone for AI auto-follow.** In Settings > AI auto-follow, under Microphone, turn on *Use my phone as the microphone*: a QR code and link appear, the phone opens it and presses *Send my microphone*, and auto-follow listens through the phone instead of the computer's microphone. The phone remote has a new *Mic* tab (behind the PIN) that opens the same page. While the phone has not connected, listening waits and says so instead of falling back to the computer's microphone; if the phone drops and returns, listening restarts. *New link* invalidates the old one.
 - FIX: **auto-follow recognised a quoted or paraphrased verse only after the Bible tab had been opened once.** The index those two kinds of match search is now built from your first enabled Bible version from the start, so it works from any tab.
 
