@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import {
+  Cast,
   Search, Plus, Upload, Music4, Pencil, Trash2, Monitor, MonitorX,
   ChevronLeft, ChevronRight, Square, Ban, Settings2, Repeat, X, Clapperboard,
   Image as ImageIcon, Radio, Languages, Ear, Check, Film, Palette, Link2, Loader2, Rocket,
@@ -42,6 +43,7 @@ import { useStreamer, useStreamConfig } from "../hooks/use-streamer";
 import { readyDestinations } from "../lib/stream-destinations";
 import { useDesktop } from "../hooks/use-desktop";
 import { useUpdateCheck, DOWNLOAD_PAGE } from "../hooks/use-update-check";
+import { CastDialog } from "../components/cast-dialog";
 import { UpdateDialog } from "../components/update-dialog";
 import { useMedia, useAddMediaUrl, useDeleteMedia, useUploadMedia, useUpdateMedia, type MediaItem } from "../hooks/use-media";
 import { useTranslations, useSaveTranslation, LANGS, langLabel } from "../hooks/use-translations";
@@ -435,6 +437,7 @@ export default function OperatorPage() {
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [settingsSection, setSettingsSection] = useState<SettingsSectionId>("lyrics");
   const [mediaOpen, setMediaOpen] = useState(false);
+  const [castOpen, setCastOpen] = useState(false);
   const [captureOpen, setCaptureOpen] = useState(false);
   const [translateOpen, setTranslateOpen] = useState(false);
   const [screenMenu, setScreenMenu] = useState<{ x: number; y: number } | null>(null);
@@ -1291,6 +1294,7 @@ export default function OperatorPage() {
           setSettingsOpen(true);
         }}
         onMedia={() => setMediaOpen(true)}
+        onCast={() => setCastOpen(true)}
         update={update}
         mode={mode}
         onModeChange={setMode}
@@ -1956,6 +1960,7 @@ export default function OperatorPage() {
       {update.dialogOpen && (
         <UpdateDialog status={update.status} onDismiss={update.dismiss} onSkip={update.skip} onClose={update.close} />
       )}
+      {castOpen && <CastDialog desktop={desktop} onClose={() => setCastOpen(false)} />}
       {mediaOpen && <MediaLibrary onClose={() => setMediaOpen(false)} onCueCapture={setPendingCapture} />}
       {captureOpen && (
         <CapturePicker
@@ -2091,6 +2096,7 @@ function TopBar({
   liveStatus,
   onSettings,
   onMedia,
+  onCast,
   mode,
   onModeChange,
   update,
@@ -2101,6 +2107,7 @@ function TopBar({
   liveStatus: string;
   onSettings: () => void;
   onMedia: () => void;
+  onCast: () => void;
   mode: OperatorMode;
   onModeChange: (m: OperatorMode) => void;
   update: ReturnType<typeof useUpdateCheck>;
@@ -2169,6 +2176,9 @@ function TopBar({
           <StatusPill status={liveStatus} />
         </span>
         <HelpMenu onCheckUpdates={update.checkNow} desktop={desktop} />
+        <VButton variant="ghost" size="sm" onClick={onCast} aria-label="Cast" title="Cast the live screen to a TV, tablet or phone">
+          <Cast className="h-4 w-4" /> <span className="hidden lg:inline">Cast</span>
+        </VButton>
         <VButton variant="ghost" size="sm" onClick={onMedia} aria-label="Media library" title="Media library - backgrounds, pictures and videos">
           <Clapperboard className="h-4 w-4" /> <span className="hidden lg:inline">Library</span>
         </VButton>
