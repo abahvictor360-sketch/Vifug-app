@@ -32,7 +32,58 @@ export type Screen = {
   displayId: number | null;
   /** A theme of this screen's own; null/undefined = whatever the operator sends. */
   themeId?: string | null;
+  /**
+   * Follow the live output. When on, whatever goes live on the main screen
+   * (every lyric, verse, slide, blank and clear) is mirrored here too, so the
+   * operator sets this screen up once and never has to send to it again. The
+   * words are the same; the LOOK is this screen's own (see themeIds).
+   */
+  follow?: boolean;
+  /**
+   * A look per kind of content, so the audience can have a lower third for
+   * Scripture while this screen shows the verse full screen. A kind left out
+   * uses `themeId`, then whatever the operator sent.
+   */
+  themeIds?: Partial<Record<ScreenKind, string | null>>;
+  /**
+   * Which kinds of content this screen shows while following. A kind set to
+   * false is left off (the screen stays clear for it); absent = shown. With
+   * the timer on and everything else off, a stage monitor is just a clock.
+   */
+  show?: Partial<Record<ScreenKind, boolean>>;
+  /**
+   * The service timer on THIS screen, whatever the timer's own "Main screen"
+   * switch says. undefined = do what that switch does.
+   */
+  showTimer?: boolean;
+  /**
+   * Show the main screen's camera or capture, with its lower third, on this
+   * screen too. undefined/false = this screen never shows the camera. Only
+   * reaches a screen on the same computer: a camera belongs to the machine it
+   * is plugged into.
+   */
+  showCapture?: boolean;
+  /**
+   * How the words sit over that camera on this screen: "main" = as the main
+   * screen has it; "lower_third" = a band along the bottom (the broadcast
+   * look); "fullscreen" = the words fill the frame. Needs showCapture.
+   */
+  captureLook?: "main" | "lower_third" | "fullscreen";
 };
+
+export function screenShows(sc: Screen | undefined, kind: string | undefined): boolean {
+  if (!sc || !kind) return true;
+  return sc.show?.[kind as ScreenKind] !== false;
+}
+
+export type ScreenKind = "lyric" | "bible" | "presentation" | "media";
+
+/** The theme this screen wears for a given kind of content, if it has one. */
+export function screenThemeFor(sc: Screen | undefined, kind: string | undefined): string | null {
+  if (!sc) return null;
+  const own = kind ? sc.themeIds?.[kind as ScreenKind] : undefined;
+  return own || sc.themeId || null;
+}
 
 export const DEFAULT_SCREENS: Screen[] = [
   { id: MAIN_SCREEN, name: "Main screen", displayId: null },

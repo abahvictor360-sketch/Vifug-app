@@ -78,8 +78,29 @@ export function stageToState(
     slideId: slide?.slideId ?? null,
     slideIndex: slide?.slideIndex ?? 0,
     slideCount: slide?.slideCount ?? 0,
+    kind: slide?.kind,
     theme: effectiveTheme,
   };
+}
+
+/**
+ * Put (or take away) the camera/capture on another screen, keeping whatever
+ * words that screen is already showing.
+ */
+export function publishCaptureTo(
+  screenId: string,
+  capture: LiveState["capture"] | null,
+  look: "main" | "lower_third" | "fullscreen" = "main",
+): LiveState {
+  const { rev: _rev, ...rest } = liveBus(screenId).snapshot();
+  let c = capture ?? null;
+  // This screen can dress the words over the camera its own way.
+  if (c && look === "lower_third") {
+    c = { ...c, layout: "overlay", overlayMode: "lower_third", overlayBgEnabled: c.overlayBgEnabled ?? true, overlayBgColor: c.overlayBgColor ?? "#0a2a8a" };
+  } else if (c && look === "fullscreen") {
+    c = { ...c, layout: "overlay", overlayMode: "fullscreen" };
+  }
+  return publishLive({ ...rest, capture: c }, screenId);
 }
 
 /**

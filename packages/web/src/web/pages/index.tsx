@@ -54,6 +54,9 @@ import { mergeCandidates } from "../lib/semantic-verse";
 import { useSemanticIndex } from "../hooks/use-semantic-index";
 import { useVerseCorpus } from "../hooks/use-verse-corpus";
 import { useAutoFollow, type FollowEvent } from "../hooks/use-autofollow";
+import { bestByName, type AppCommand, type AppTab } from "../lib/app-commands";
+import { bestByText, describeImages, fileWords, indexImages, mediaTextOf } from "../lib/media-text";
+import { usePresentationList } from "../hooks/use-presentations";
 import { useMediaLevel } from "../hooks/use-media-level";
 import { useMicLevel, useMicMonitor } from "../hooks/use-mic-level";
 import { useRecorder } from "../hooks/use-recorder";
@@ -71,7 +74,7 @@ import {
   type ServiceTimer,
 } from "../lib/timer";
 import { DEFAULT_THEME, liveBus, themeToLive, type LiveTheme, type LiveBackground, type LiveState, type LiveCapture } from "../lib/live-bus";
-import { stageToState, type StageSlide } from "../lib/stage";
+import { publishCaptureTo, stageToState, type StageSlide } from "../lib/stage";
 import { MEDIA_FITS, resolveFit, type MediaFit } from "../lib/media-fit";
 import { publishStageDisplay } from "../lib/stage-display";
 import { loadHistory, recordHistory, clearHistory, type LiveHistoryEntry } from "../lib/history";
@@ -700,7 +703,39 @@ export default function OperatorPage() {
     }),
     [stageThemeBase, settings?.stream?.mediaVolume, settings?.stream?.mediaMuted],
   );
-  const stage = useStage({ slides: stageSlides, theme: stageTheme });
+  const followScreens = useMemo(
+    () => (settings?.screens ?? []).filter((sc) => sc.follow),
+    [settings?.screens],
+  );
+  const stage = useStage({ slides: stageSlides, theme: stageTheme, followScreens });
+
+  // Screens set to show the camera get the main screen's capture, lower third
+  // included, now and whenever it changes; ones that stop asking lose it.
+  const captureKey = (settings?.screens ?? [])
+    .filter((sc) => sc.showCapture)
+    .map((sc) => `${sc.id}:${sc.captureLook ?? "main"}`)
+    .join(",");
+  const prevCaptureScreens = useRef<string[]>([]);
+  useEffect(() => {
+    const want = (captureKey ? captureKey.split(",") : []).map((x) => {
+      const [id, look] = x.split(":");
+      return { id, look: look as "main" | "lower_third" | "fullscreen" };
+    });
+    const ids = want.map((w) => w.id);
+    for (const id of prevCaptureScreens.current) if (!ids.includes(id)) publishCaptureTo(id, null);
+    prevCaptureScreens.current = ids;
+    if (!ids.length) return;
+    const bus = liveBus();
+    let last = JSON.stringify(bus.snapshot().capture ?? null);
+    const apply = (c: LiveState["capture"] | null) => want.forEach((w) => publishCaptureTo(w.id, c, w.look));
+    apply(bus.snapshot().capture ?? null);
+    return bus.subscribe((s) => {
+      const k = JSON.stringify(s.capture ?? null);
+      if (k === last) return;
+      last = k;
+      apply(s.capture ?? null);
+    });
+  }, [captureKey]);
 
   const liveState = useLiveState();
 
@@ -920,6 +955,12 @@ export default function OperatorPage() {
     const live = stage.status === "live" && stage.liveIndex >= 0 ? stage.slides[stage.liveIndex] : null;
     return (live?.kind === "bible" ? live.caption : null) ?? bibleSlides[0]?.caption ?? null;
   }, [stage.status, stage.liveIndex, stage.slides, bibleSlides]);
+  // The chapter actually on air, for the careful-switching guard: with nothing
+  // from the Bible live there is no chapter to protect from a passing mention.
+  const liveChapter = useMemo(() => {
+    const live = stage.status === "live" && stage.liveIndex >= 0 ? stage.slides[stage.liveIndex] : null;
+    return live?.kind === "bible" ? contextFromCaption(live.caption) : null;
+  }, [stage.status, stage.liveIndex, stage.slides]);
   const scriptureContext = useMemo(
     () => (followScripture ? contextFromCaption(showingCaption) : null),
     [followScripture, showingCaption],
@@ -1011,6 +1052,10 @@ export default function OperatorPage() {
     slides: stage.slides,
     currentIndex: stage.liveIndex,
     onAdvanceTo: (i) => stage.goLive(i),
+    switchCare: settings?.autoFollowSwitchCare ?? "careful",
+    liveChapter,
+    onAppCommand: (settings?.autoFollowAppCommands ?? true) ? runAppCommand : undefined,
+    slideMode: (settings?.autoFollowSlides ?? true) && (stage.slides[stage.liveIndex]?.kind === "presentation" || (stage.liveIndex < 0 && mode === "presentation")),
     threshold: settings?.autoFollowThreshold ?? 0.34,
     lookahead: settings?.autoFollowLookahead ?? 3,
     inputDeviceId: settings?.audio?.inputDeviceId ?? null,
@@ -1212,6 +1257,79 @@ export default function OperatorPage() {
     setBibleCue({ ref, versionId, nonce: Date.now(), live });
   }, []);
   cueScriptureRef.current = cueScripture;
+
+  // --- Voice commands for the app: "go to the Bible tab", "look for Amazing Grace" ---
+  const allSongsForVoice = useSongList("");
+  const presentationsForVoice = usePresentationList();
+  const tabLabel: Record<OperatorMode, string> = {
+    lyrics: "Lyrics", bible: "Bible", presentation: "Presentations", media: "Media", plans: "Service plan", history: "History",
+  };
+  // Read the words off pictures in the background so "look for the welcome flyer" can find one by what it says.
+  const voiceOn = settings?.autoFollowAppCommands ?? true;
+  const imageKey = (media.data ?? []).filter((x) => x.type === "image").map((x) => x.id).join(",");
+  useEffect(() => {
+    if (!voiceOn || !imageKey) return;
+    const t = setTimeout(() => {
+      void indexImages((media.data ?? []).filter((x) => x.type === "image").map((x) => ({ id: x.id, url: x.url })));
+    }, 8000);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [voiceOn, imageKey]);
+  // Opt-in: a vision AI describes pictures that have no words on them.
+  const visionOn = voiceOn && !!settings?.visionSearch && !!settings?.anthropicApiKey;
+  useEffect(() => {
+    if (!visionOn || !imageKey) return;
+    const t = setTimeout(() => {
+      void describeImages((media.data ?? []).filter((x) => x.type === "image").map((x) => ({ id: x.id, url: x.url })));
+    }, 12000);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [visionOn, imageKey]);
+  const runAppCommand = (cmd: AppCommand): string | null => {
+    if (cmd.kind === "tab") {
+      if (!allowedTabs.includes(cmd.tab)) return null;
+      if (cmd.tab === mode) return null;
+      setMode(cmd.tab);
+      return `${tabLabel[cmd.tab]} tab`;
+    }
+    // Look for something: the tab it was named for (or the one open) first, then the rest.
+    // Everything lands in Preview / the editor - never live by itself.
+    const order: AppTab[] = [cmd.hint ?? mode, "lyrics", "presentation", "media", "bible"].filter(
+      (t, i, a) => a.indexOf(t as AppTab) === i,
+    ) as AppTab[];
+    for (const tab of order) {
+      if (!allowedTabs.includes(tab)) continue;
+      if (cmd.hint && tab !== cmd.hint) continue;
+      if (tab === "lyrics") {
+        const song = bestByName(allSongsForVoice.data ?? [], (x) => x.title, cmd.query);
+        if (song) { cueSong(song.id); return `Song: ${song.title}`; }
+      } else if (tab === "presentation") {
+        const deck = bestByName(presentationsForVoice.data ?? [], (x) => x.title, cmd.query);
+        if (deck) {
+          setMode("presentation");
+          setPresentationCue({ presentationId: deck.id, nonce: Date.now() });
+          return `Presentation: ${deck.title}`;
+        }
+      } else if (tab === "media") {
+        const pics = (media.data ?? []).filter((x) => x.type === "image" || x.type === "video");
+        const item =
+          bestByName(pics, (x) => x.name ? fileWords(x.name) : fileWords(x.uri), cmd.query) ??
+          bestByText(pics.map((t) => ({ t, text: mediaTextOf(t.id) })), cmd.query);
+        if (item) {
+          setMode("media");
+          setMediaCue({ mediaId: item.id, nonce: Date.now() });
+          return `Media: ${fileWords(item.name ?? item.uri)}`;
+        }
+      } else if (tab === "bible") {
+        // Only something that looks like a reference ("john 3 16"); the Bible tab says if it is not one.
+        if (/\d/.test(cmd.query) && (cmd.hint === "bible" || mode === "bible")) {
+          cueScripture(cmd.query);
+          return `Verse: ${cmd.query}`;
+        }
+      }
+    }
+    return null;
+  };
 
   // --- Live history: every song / passage that reaches the live output ---
   const [history, setHistory] = useState<LiveHistoryEntry[]>(() => loadHistory());
@@ -2896,6 +3014,8 @@ function ProjectorStatusLine({
  * operator deciding whether to keep their hands off the keyboard.
  */
 const WHY_LABEL: Record<FollowEvent["why"], string> = {
+  command: "voice command",
+  spoken: "slide words",
   sung: "sung",
   reference: "read out",
   quoted: "quoted",
@@ -3043,6 +3163,8 @@ function AutoFollowPanel({
             <li key={e.id} className="flex items-center gap-1.5 text-[11px] leading-tight">
               {e.kind === "scripture" ? (
                 <BookOpen className="h-3 w-3 shrink-0 text-[var(--v-accent)]" />
+              ) : e.kind === "app" ? (
+                <Mic className="h-3 w-3 shrink-0 text-[var(--v-accent)]" />
               ) : (
                 <Music4 className="h-3 w-3 shrink-0 text-[var(--v-accent)]" />
               )}

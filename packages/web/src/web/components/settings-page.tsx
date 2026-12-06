@@ -1913,7 +1913,6 @@ function LyricsSection({
         </p>
         {[
           { key: "stream", label: "Stream overlay", value: settings?.streamThemeId ?? "" },
-          ...(settings?.screens ?? []).map((sc) => ({ key: sc.id, label: sc.name, value: sc.themeId ?? "" })),
         ].map((row) => (
           <label key={row.key} className="mb-1.5 flex items-center gap-2 text-sm">
             <span className="w-28 shrink-0 truncate text-[var(--v-text-dim)]" title={row.label}>{row.label}</span>
@@ -1921,11 +1920,7 @@ function LyricsSection({
               value={row.value}
               onChange={(e) => {
                 const id = e.target.value || null;
-                if (row.key === "stream") patchSettings({ streamThemeId: id ?? undefined });
-                else
-                  patchSettings({
-                    screens: (settings?.screens ?? []).map((sc) => (sc.id === row.key ? { ...sc, themeId: id } : sc)),
-                  });
+                patchSettings({ streamThemeId: id ?? undefined });
               }}
               className="min-w-0 flex-1 rounded-md border border-[var(--v-border)] bg-[var(--v-surface-3)] px-3 py-2 text-sm outline-none focus:border-[var(--v-accent)]"
             >
@@ -1936,6 +1931,109 @@ function LyricsSection({
             </select>
           </label>
         ))}
+        {(settings?.screens ?? []).map((sc) => {
+          const setScreen = (patch: Partial<typeof sc>) =>
+            patchSettings({
+              screens: (settings?.screens ?? []).map((x) => (x.id === sc.id ? { ...x, ...patch } : x)),
+            });
+          const kinds = [
+            { kind: "lyric", label: "Lyrics", purpose: "lyrics" },
+            { kind: "bible", label: "Bible", purpose: "scripture" },
+            { kind: "presentation", label: "Presentations", purpose: "presentation" },
+          ] as const;
+          return (
+            <div key={sc.id} className="mb-3 rounded-md border border-[var(--v-border)] p-2.5">
+              <label className="flex items-center gap-2 text-sm font-medium">
+                <input
+                  type="checkbox"
+                  checked={!!sc.follow}
+                  onChange={(e) => setScreen({ follow: e.target.checked })}
+                />
+                <span className="truncate" title={sc.name}>{sc.name}</span>
+                <span className="font-normal text-[var(--v-text-faint)]">follows the live screen</span>
+              </label>
+              <p className="mb-2 mt-1 text-[11px] text-[var(--v-text-faint)]">
+                {sc.follow
+                  ? "Everything you put live also appears here by itself, in the look chosen below. Untick a kind to keep it off this screen. Nothing to send. For a camera with a lower third, set it up in the Capture panel, then choose Camera below."
+                  : "Off: this screen shows only what you press Send for."}
+              </p>
+              {kinds.map((k) => (
+                <div key={k.kind} className="mb-1.5 flex items-center gap-2 text-sm">
+                  <label className="flex w-28 shrink-0 items-center gap-1.5 text-[var(--v-text-dim)]" title={`Show ${k.label.toLowerCase()} on this screen`}>
+                    <input
+                      type="checkbox"
+                      checked={sc.show?.[k.kind] !== false}
+                      onChange={(e) => setScreen({ show: { ...sc.show, [k.kind]: e.target.checked } })}
+                    />
+                    {k.label}
+                  </label>
+                  <select
+                    value={sc.themeIds?.[k.kind] ?? ""}
+                    onChange={(e) => setScreen({ themeIds: { ...sc.themeIds, [k.kind]: e.target.value || null } })}
+                    className="min-w-0 flex-1 rounded-md border border-[var(--v-border)] bg-[var(--v-surface-3)] px-3 py-2 text-sm outline-none focus:border-[var(--v-accent)]"
+                  >
+                    <option value="">{sc.themeId ? "This screen's general look" : "Same as the main screen"}</option>
+                    {themes
+                      .filter((t) => t.id === sc.themeIds?.[k.kind] || themeSuits(t, k.purpose))
+                      .map((t) => (
+                        <option key={t.id} value={t.id}>{t.name}</option>
+                      ))}
+                  </select>
+                </div>
+              ))}
+              <label className="mb-1.5 flex items-center gap-2 text-sm">
+                <span className="w-28 shrink-0 text-[var(--v-text-dim)]">Camera</span>
+                <select
+                  value={sc.showCapture ? "on" : ""}
+                  onChange={(e) => setScreen({ showCapture: e.target.value === "on" })}
+                  className="min-w-0 flex-1 rounded-md border border-[var(--v-border)] bg-[var(--v-surface-3)] px-3 py-2 text-sm outline-none focus:border-[var(--v-accent)]"
+                >
+                  <option value="">No camera on this screen</option>
+                  <option value="on">Show the main screen's camera and lower third</option>
+                </select>
+              </label>
+              {sc.showCapture && (
+                <label className="mb-1.5 flex items-center gap-2 text-sm">
+                  <span className="w-28 shrink-0 text-[var(--v-text-dim)]">Words over it</span>
+                  <select
+                    value={sc.captureLook ?? "main"}
+                    onChange={(e) => setScreen({ captureLook: e.target.value as "main" | "lower_third" | "fullscreen" })}
+                    className="min-w-0 flex-1 rounded-md border border-[var(--v-border)] bg-[var(--v-surface-3)] px-3 py-2 text-sm outline-none focus:border-[var(--v-accent)]"
+                  >
+                    <option value="main">Same as the main screen</option>
+                    <option value="lower_third">Lower third band along the bottom</option>
+                    <option value="fullscreen">Full-screen words</option>
+                  </select>
+                </label>
+              )}
+              <label className="mb-1.5 flex items-center gap-2 text-sm">
+                <span className="w-28 shrink-0 text-[var(--v-text-dim)]">Timer</span>
+                <select
+                  value={sc.showTimer === undefined ? "" : sc.showTimer ? "on" : "off"}
+                  onChange={(e) => setScreen({ showTimer: e.target.value === "" ? undefined : e.target.value === "on" })}
+                  className="min-w-0 flex-1 rounded-md border border-[var(--v-border)] bg-[var(--v-surface-3)] px-3 py-2 text-sm outline-none focus:border-[var(--v-accent)]"
+                >
+                  <option value="">As set in the Timer panel</option>
+                  <option value="on">Show the timer on this screen</option>
+                  <option value="off">Never show the timer here</option>
+                </select>
+              </label>
+              <label className="flex items-center gap-2 text-sm">
+                <span className="w-28 shrink-0 text-[var(--v-text-dim)]">Anything else</span>
+                <select
+                  value={sc.themeId ?? ""}
+                  onChange={(e) => setScreen({ themeId: e.target.value || null })}
+                  className="min-w-0 flex-1 rounded-md border border-[var(--v-border)] bg-[var(--v-surface-3)] px-3 py-2 text-sm outline-none focus:border-[var(--v-accent)]"
+                >
+                  <option value="">Same as what is sent</option>
+                  {themes.filter((t) => t.id === sc.themeId || t.purpose !== "speaker").map((t) => (
+                    <option key={t.id} value={t.id}>{t.name}</option>
+                  ))}
+                </select>
+              </label>
+            </div>
+          );
+        })}
         {(settings?.screens ?? []).length === 0 && (
           <p className="mb-2 text-[11px] text-[var(--v-text-faint)]">
             Add more screens (stage, lobby, overflow) under Streaming &amp; output, and each gets a row here.
@@ -3091,6 +3189,86 @@ function AiSection({
             Match the language your congregation sings in. &ldquo;Multi (auto-detect)&rdquo;
             follows code-switching between languages. The on-device engine knows a different set
             of languages, offered with it above.
+          </span>
+        </label>
+
+        <label className="mt-4 flex items-start gap-2 text-sm">
+          <input
+            type="checkbox"
+            className="mt-1"
+            checked={settings?.autoFollowSlides ?? true}
+            onChange={(e) => patchSettings({ autoFollowSlides: e.target.checked })}
+          />
+          <span>
+            Follow a presentation by voice
+            <span className="block text-[12px] text-[var(--v-text-faint)]">
+              With a PDF or PowerPoint deck up, say &ldquo;next slide&rdquo;, &ldquo;go back one slide&rdquo; or
+              &ldquo;slide five&rdquo; and it moves. Say the words written on a slide and it jumps to that slide,
+              forward or back.
+            </span>
+          </span>
+        </label>
+
+        <label className="mt-4 flex items-start gap-2 text-sm">
+          <input
+            type="checkbox"
+            className="mt-1"
+            checked={settings?.autoFollowAppCommands ?? true}
+            onChange={(e) => patchSettings({ autoFollowAppCommands: e.target.checked })}
+          />
+          <span>
+            Voice commands for the app
+            <span className="block text-[12px] text-[var(--v-text-faint)]">
+              Say &ldquo;go to the Bible tab&rdquo;, &ldquo;go to the media tab&rdquo; (lyrics, presentation, history
+              work too) and the app switches. Say &ldquo;look for Amazing Grace&rdquo; or &ldquo;open the welcome
+              flyer&rdquo; and it finds it by name and puts it in Preview. It never goes live by itself.
+            </span>
+          </span>
+        </label>
+
+        <label className="mt-4 flex items-start gap-2 text-sm">
+          <input
+            type="checkbox"
+            className="mt-1"
+            checked={settings?.visionSearch ?? false}
+            onChange={(e) => patchSettings({ visionSearch: e.target.checked })}
+          />
+          <span>
+            Find pictures by what they show (sends pictures to an AI service)
+            <span className="block text-[12px] text-[var(--v-text-faint)]">
+              Off by default. When on, a small copy of each picture in your media library is sent once to Anthropic&rsquo;s
+              Claude, which describes it (&ldquo;a wooden cross at sunset&rdquo;) so &ldquo;look for the cross&rdquo; finds it
+              even with no words on it. The descriptions are kept on this computer. It uses your own Anthropic key and is billed to you.
+            </span>
+          </span>
+        </label>
+        {settings?.visionSearch && (
+          <label className="mt-2 block">
+            <span className="mb-1 block text-[11px] uppercase tracking-wide text-[var(--v-text-faint)]">Anthropic API key</span>
+            <input
+              type="password"
+              placeholder="sk-ant-..."
+              value={settings?.anthropicApiKey ?? ""}
+              onChange={(e) => patchSettings({ anthropicApiKey: e.target.value || null })}
+              className="w-full rounded-md border border-[var(--v-border)] bg-[var(--v-surface-3)] px-3 py-2 text-sm outline-none focus:border-[var(--v-accent)]"
+            />
+          </label>
+        )}
+        <label className="mt-4 block">
+          <span className="mb-1 block text-[11px] uppercase tracking-wide text-[var(--v-text-faint)]">Changing to another passage</span>
+          <select
+            value={settings?.autoFollowSwitchCare ?? "careful"}
+            onChange={(e) => patchSettings({ autoFollowSwitchCare: e.target.value as "quick" | "careful" })}
+            className="w-full rounded-md border border-[var(--v-border)] bg-[var(--v-surface-3)] px-3 py-2 text-sm outline-none focus:border-[var(--v-accent)]"
+          >
+            <option value="careful">Careful - wait for more of the sentence before leaving the chapter on screen</option>
+            <option value="quick">Quick - switch on the first sign</option>
+          </select>
+          <span className="mt-1 block text-[12px] text-[var(--v-text-faint)]">
+            While the preacher reads a chapter, a passing mention of another verse, or a few words that match one,
+            will not change the screen. It moves when he says something like &ldquo;turn with me to Romans 8&rdquo;,
+            quotes a long stretch of another passage, or keeps coming back to it. The next verse in the chapter
+            you are in always follows at once.
           </span>
         </label>
 
