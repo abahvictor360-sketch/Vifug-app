@@ -73,6 +73,7 @@ import {
   startedTimer, resumedTimer, pausedTimer, resetTimer,
   type ServiceTimer,
 } from "../lib/timer";
+import { clockText, nextItem, prevItem, scheduleOf, scheduleTimes, startSchedule, stopSchedule, tickSchedule, enterItem } from "../lib/timer-schedule";
 import { DEFAULT_THEME, liveBus, themeToLive, type LiveTheme, type LiveBackground, type LiveState, type LiveCapture } from "../lib/live-bus";
 import { publishCaptureTo, stageToState, type StageSlide } from "../lib/stage";
 import { MEDIA_FITS, resolveFit, type MediaFit } from "../lib/media-fit";
@@ -1985,7 +1986,7 @@ export default function OperatorPage() {
           />
 
           {/* Stream / OBS browser source */}
-          <TimerPanel settings={settings} patchSettings={patchSettings} />
+          <TimerPanel settings={settings} patchSettings={patchSettings} onOpenSettings={() => { setSettingsSection("timer"); setSettingsOpen(true); }} />
           <StreamPanel settings={settings} patchSettings={patchSettings} />
 
           {/* Stage display and phone remote live in Settings > Streaming &
@@ -3219,18 +3220,29 @@ function AutoFollowPanel({
 function TimerPanel({
   settings,
   patchSettings,
+  onOpenSettings,
 }: {
   settings: AppSettings | undefined;
   patchSettings: (p: Partial<AppSettings>) => void;
+  onOpenSettings: () => void;
 }) {
   const t: ServiceTimer = { ...DEFAULT_TIMER, ...(settings?.timer ?? {}) };
   const set = (patch: Partial<ServiceTimer>) => patchSettings({ timer: { ...t, ...patch } });
 
   // The panel is the one surface that needs a live reading while paused too,
   // so it ticks whenever the timer is on rather than only while running.
-  const now = useServerNow(t.enabled);
+  const now = useServerNow(t.enabled || !!t.schedule?.autoStartAt);
   const ms = timerMs(t, now);
   const phase = timerPhase(t, ms);
+
+  // Starting a schedule at its set time, and moving on when an item reaches
+  // zero. Only a page that is open can do this, which is the operator's.
+  const sched = scheduleOf(t);
+  useEffect(() => {
+    const next = tickSchedule(t, now);
+    if (next) patchSettings({ timer: next });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [now]);
 
   const [open, setOpen] = useState(false);
   const mins = Math.floor(t.durationSec / 60);
@@ -3256,6 +3268,11 @@ function TimerPanel({
         </button>
       </div>
 
+      {!t.enabled && sched.autoStartAt && sched.items.length > 0 && (
+        <p className="mb-2 text-[12px] text-[var(--v-accent)]">
+          Schedule starts by itself at {sched.autoStartAt}.
+        </p>
+      )}
       {t.enabled ? (
         <>
           <div
@@ -3360,6 +3377,64 @@ function TimerPanel({
             )}
           </div>
 
+          {sched.items.length > 0 && (
+            <div className="mb-2 rounded-md border border-[var(--v-border)] bg-[var(--v-surface-2)] p-2">
+              <div className="mb-1.5 flex items-center justify-between">
+                <span className="text-[11px] font-medium uppercase tracking-wide text-[var(--v-text-faint)]">Schedule</span>
+                <span className="text-[11px] text-[var(--v-text-faint)]">
+                  {sched.active ? (sched.waiting ? "waiting for start time" : `${sched.index + 1} of ${sched.items.length}`) : `${sched.items.length} items`}
+                </span>
+              </div>
+              <ol className="mb-2 max-h-40 space-y-0.5 overflow-y-auto">
+                {(() => {
+                  const times = scheduleTimes(sched.items, now);
+                  return sched.items.map((it, i) => {
+                    const cur = sched.active && i === sched.index;
+                    return (
+                      <li key={it.id}>
+                        <button
+                          onClick={() => patchSettings({ timer: enterItem(t, i, now) })}
+                          title="Jump to this item"
+                          className={`flex w-full items-center justify-between gap-2 rounded px-1.5 py-1 text-left text-[12px] ${
+                            cur ? "bg-[var(--v-accent-soft)] text-[var(--v-accent)]" : "text-[var(--v-text-dim)] hover:bg-[var(--v-surface-3)]"
+                          }`}
+                        >
+                          <span className="min-w-0 truncate">{it.title}</span>
+                          <span className="shrink-0 tabular-nums text-[11px] opacity-75">
+                            {sched.active ? clockText(times[i].start) : formatTimer(it.durationSec * 1000)}
+                          </span>
+                        </button>
+                      </li>
+                    );
+                  });
+                })()}
+              </ol>
+              {sched.active ? (
+                <div className="flex gap-1.5">
+                  <VButton variant="subtle" size="sm" className="flex-1" onClick={() => set(prevItem(t, now))}>Back</VButton>
+                  <VButton variant="subtle" size="sm" className="flex-1" disabled={sched.index + 1 >= sched.items.length} onClick={() => set(nextItem(t, now))}>Next</VButton>
+                  <VButton variant="subtle" size="sm" className="flex-1" onClick={() => set(stopSchedule(t))}>Stop</VButton>
+                </div>
+              ) : (
+                <>
+                  <VButton variant="primary" size="sm" className="w-full" onClick={() => set(startSchedule(t, now))}>
+                    Start schedule
+                  </VButton>
+                  {sched.autoStartAt && (
+                    <p className="mt-1.5 text-[11px] text-[var(--v-text-faint)]">Starts by itself at {sched.autoStartAt}.</p>
+                  )}
+                </>
+              )}
+            </div>
+          )}
+          {sched.items.length === 0 && (
+            <button
+              onClick={onOpenSettings}
+              className="mb-1 w-full text-left text-[12px] text-[var(--v-accent)] hover:underline"
+            >
+              Plan the whole service with a schedule...
+            </button>
+          )}
           <button
             onClick={() => setOpen((v) => !v)}
             className="w-full text-left text-[12px] text-[var(--v-text-faint)] hover:text-[var(--v-text-dim)]"
