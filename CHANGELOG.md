@@ -7,6 +7,8 @@ GitHub Release with Windows, macOS and Linux artifacts.
 
 ## [Unreleased]
 
+- NEW: **choose how the lower third looks when you capture a screen, window or camera.** Picking "Lyrics over video" now shows a "How the lower third looks" box: a lower-third band or words filling the screen, band height and width, with or without a background colour, and where the text sits (a nine-spot grid). The layout preview and the "How it will look on air" picture update as you change them, your choice is remembered for next time, and you can still fine-tune it in the Media tab after the capture is cued. Before, this layout always started with the default band.
+
 - NEW: **Find pictures by what they show (optional, off by default).** Settings, AI auto-follow, "Find pictures by what they show": with your own Anthropic API key, a small copy of each picture in the media library is sent once to Claude, which describes it ("a wooden cross at sunset"). The description is kept on this computer and is searched along with the filename and the words on the picture, so "look for the cross" or "find the Easter picture" finds it. Nothing is sent unless you switch this on and enter a key; usage is billed to your Anthropic account.
 
 ## [1.44.0] — 2026-12-06
