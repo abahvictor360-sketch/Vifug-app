@@ -1,3 +1,5 @@
+import { Timer as TimerIcon } from "lucide-react";
+import { TimerSettings } from "./timer-settings";
 import {
   WHISPER_MODELS, DEFAULT_WHISPER_MODEL, whisperModel, WHISPER_LANGS,
   WHISPER_CANNOT_HEAR, modelSwapReason,
@@ -113,7 +115,7 @@ export type ProjectorApi = {
 };
 
 export type SectionId =
-  | "lyrics" | "designer" | "bible" | "presentations" | "streaming" | "ai" | "shortcuts" | "general" | "about";
+  | "lyrics" | "designer" | "bible" | "presentations" | "streaming" | "timer" | "ai" | "shortcuts" | "general" | "about";
 
 /**
  * Streaming, AI and Shortcuts used to live inside General, which had grown
@@ -126,6 +128,7 @@ const SECTIONS: { id: SectionId; label: string; icon: typeof Music4; hint: strin
   { id: "bible", label: "Bible", icon: BookOpen, hint: "Versions & scripture look" },
   { id: "presentations", label: "Presentations", icon: MonitorPlay, hint: "Slide look & media defaults" },
   { id: "streaming", label: "Streaming & output", icon: Radio, hint: "NDI, OBS & screens" },
+  { id: "timer", label: "Timer", icon: TimerIcon, hint: "Schedule, screens & background" },
   { id: "ai", label: "AI auto-follow", icon: Ear, hint: "Mic & speech engine" },
   { id: "shortcuts", label: "Shortcuts", icon: Keyboard, hint: "Keys for the live controls" },
   { id: "general", label: "General", icon: Settings2, hint: "Projector & live behavior" },
@@ -139,6 +142,7 @@ const SECTION_TITLES: Record<SectionId, string> = {
   bible: "Bible",
   presentations: "Presentations",
   streaming: "Streaming & output",
+  timer: "Timer",
   ai: "AI auto-follow",
   shortcuts: "Shortcuts",
   general: "General",
@@ -336,6 +340,7 @@ export function SettingsPage({
             {section === "presentations" && (
               <PresentationsSection settings={settings} patchSettings={patchSettings} previewTheme={presentationPreviewTheme} />
             )}
+            {section === "timer" && <TimerSettings settings={settings} patchSettings={patchSettings} />}
             {section === "streaming" && (
               <StreamingSection
                 settings={settings}
@@ -3743,20 +3748,41 @@ function AnnouncementGroup({
   settings: AppSettings | undefined;
   patchSettings: (p: Partial<AppSettings>) => void;
 }) {
-  const a = settings?.announcement ?? { enabled: false, text: "", speed: 22, bgColor: null, textColor: null };
+  const a = settings?.announcement ?? { enabled: false, text: "", speed: 22, bgColor: null, textColor: null, position: "bottom" as const };
   const set = (patch: Partial<NonNullable<AppSettings["announcement"]>>) =>
     patchSettings({ announcement: { ...a, ...patch } });
 
   return (
     <Group title="Announcement ticker" icon={Megaphone}>
       <label className="flex items-center justify-between">
-        <span className="text-sm">Scroll a message across the bottom of the screen</span>
+        <span className="text-sm">Scroll a message across the {a.position === "top" ? "top" : "bottom"} of the screen</span>
         <Toggle checked={a.enabled} onChange={(v) => set({ enabled: v })} />
       </label>
       <p className="mt-1 text-[12px] text-[var(--v-text-faint)]">
         Shows on the projector and stream overlay - independent of whatever's live, so it keeps
         scrolling even when the screen is blank.
       </p>
+
+      <div className="mt-3">
+        <span className="mb-1 block text-[11px] uppercase tracking-wide text-[var(--v-text-faint)]">Where it scrolls</span>
+        <div className="flex gap-2">
+          {(["bottom", "top"] as const).map((pos) => (
+            <button
+              key={pos}
+              type="button"
+              aria-pressed={(a.position ?? "bottom") === pos}
+              onClick={() => set({ position: pos })}
+              className={`flex-1 rounded-md border px-2 py-2 text-[13px] transition-colors ${
+                (a.position ?? "bottom") === pos
+                  ? "border-[var(--v-accent)] bg-[var(--v-accent-soft)] text-[var(--v-accent)]"
+                  : "border-[var(--v-border)] bg-[var(--v-surface-3)] text-[var(--v-text-dim)] hover:text-[var(--v-text)]"
+              }`}
+            >
+              {pos === "top" ? "Top of the screen" : "Bottom of the screen"}
+            </button>
+          ))}
+        </div>
+      </div>
 
       <label className="mt-3 block">
         <span className="mb-1 block text-[11px] uppercase tracking-wide text-[var(--v-text-faint)]">Message</span>
@@ -3804,7 +3830,7 @@ function AnnouncementGroup({
         <div className="relative mt-4 h-12 overflow-hidden rounded-lg border border-[var(--v-border)] bg-black">
           <div
             className="flex h-full items-stretch"
-            style={{ borderTop: "2px solid var(--v-accent)", backgroundColor: hexToRgba(a.bgColor || "#000000", 0.78) }}
+            style={{ [a.position === "top" ? "borderBottom" : "borderTop"]: "2px solid var(--v-accent)", backgroundColor: hexToRgba(a.bgColor || "#000000", 0.78) }}
           >
             <span className="flex shrink-0 items-center bg-[var(--v-accent)] px-3 text-[11px] font-bold uppercase tracking-wide text-black">
               Announcement
@@ -4136,7 +4162,7 @@ function AboutSection({ desktop }: { desktop: ReturnType<typeof useDesktop> }) {
           song, advancing slides on its own. Your manual control always overrides it.
         </AboutFeature>
         <AboutFeature icon={Megaphone} title="Announcements">
-          A scrolling ticker along the bottom of the output for notices, with its own background and
+          A scrolling ticker along the bottom or top of the output for notices, with its own background and
           text colour so it reads clearly over any slide.
         </AboutFeature>
         <AboutFeature icon={Keyboard} title="Built for the booth">
