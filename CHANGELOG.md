@@ -7,6 +7,38 @@ GitHub Release with Windows, macOS and Linux artifacts.
 
 ## [Unreleased]
 
+- NEW: **choose how the lower third looks when you capture a screen, window or camera.** Picking "Lyrics over video" now shows a "How the lower third looks" box: a lower-third band or words filling the screen, band height and width, with or without a background colour, and where the text sits (a nine-spot grid). The layout preview and the "How it will look on air" picture update as you change them, your choice is remembered for next time, and you can still fine-tune it in the Media tab after the capture is cued. Before, this layout always started with the default band.
+
+## [1.48.0] — 2026-12-08
+
+- NEW: **every layout shows a picture of itself in the capture picker.** Full screen, Lyrics over video (lower third) and Side by side each have a small drawing of where the video and the words sit, and before you choose a source a larger "Layout preview" shows the selected layout with sample words. Once you choose a source, the live "How it will look on air" preview shows your own picture in that layout, as before.
+
+- NEW: **a live preview of every camera in the capture picker.** Each camera and capture card in "Cameras & capture cards" now shows its live picture on its tile, so you can see what it is showing before you choose it. The one you choose moves to the larger "How it will look on air" preview. If another program is already using a device and it cannot be opened a second time, its tile shows the camera icon instead.
+
+## [1.47.0] — 2026-12-08
+
+- NEW: **show a web page or a live YouTube service full screen from a link.** In the capture picker (Library, Capture screen / window) there is a new "Web page or YouTube service from a link" box. Copy the address of the video's page (a watch?v=, /live/, youtu.be, Shorts or a channel's /live address) or a Vimeo link, paste it and press Add and use: it fills the screen (or sits under a lower third, or beside the words) like any capture, on the main screen and on any extra screen, and it starts by itself. "Start muted" is a tick box. Any other web address is shown as a page, though some sites refuse to be shown inside another program and stay blank. Needs an internet connection. The desktop app now lets the projector window start playing without a click.
+
+- NEW: **use a camera or video from a link as a capture source.** In the capture picker (Library, Capture screen / window) there is a new "Camera or video from a link" box. Paste the address a phone IP-camera app or network camera shows (for example http://192.168.1.20:8080/video), an HLS .m3u8 link or a video file link, press Add and use, and it becomes a capture source like any camera, with the same layouts (full screen, lower third, side by side), looks and chroma key. Links are saved in the box for next time. Cameras that do not allow a web page to read them are fetched by the desktop app's own server instead (private network addresses only, and never on the hosted site). RTSP links cannot play in a browser and say so; http:// cameras cannot be opened from the secure website (use the desktop app). A link carries picture only, no sound.
+
+## [1.47.0] — 2026-12-08
+
+- NEW: **see the stage display without walking onto the platform.** A **Stage** button in the top bar opens the confidence monitor's own picture in the corner of the operator's screen - the song title, the clock, the slide counter, the live words, the next slide and your notes, exactly as the band sees them. A dot on the button is green while something is live. Pin it and it stays open all service, through a reload; leave it unpinned and it closes as soon as you click away.
+- NEW: **put the stage display on a monitor in one click.** The preview has an **Open on a monitor** button in the desktop app, which opens the stage page full screen on the monitor the main output is not using - no address to copy. **Copy link** is there for a tablet or a spare laptop, and works in a browser too.
+- NEW: **turn off the parts of the stage display the platform does not need.** Settings, Streaming & output, "What the stage display shows" has a switch for the song title and reference, the clock, the slide counter, the next slide and the notes. Empty the top row or the bottom row and that strip disappears, so the words take the whole screen - the cheapest way to make a small stage screen readable. It changes the real monitor, any tablet on the stage page and the preview together, and does not touch the main screen or the stream.
+- FIXED: **a first run on a short window could not be finished.** The welcome questions centred their card with no way to scroll, so on a laptop at 150% Windows scaling the Next button sat below the bottom of the screen and could not be reached - the app looked blank apart from the menu along the top. The card now scrolls.
+- NEW: **an error page instead of a blank one.** If the operator page ever fails to start, it now shows what went wrong with Reload, Back to operator and Copy details buttons, rather than white space.
+- DOCS: new guide chapter 29, "The stage display, and seeing it from the desk": the preview and its pin, opening it on a monitor or a tablet, the five switches, and three settings that suit a preacher, a worship team and a small screen at the back of a big room.
+
+## [1.46.0] — 2026-12-06
+
+- FIXED: **the main screen failed to open in 1.44.0 and 1.45.0 (and on app.vifug.com).** A voice-command handler was used before it was set up, so the operator page showed an error instead of the app. If you updated to either version, update again.
+- NEW: **several verses on one slide, and two Bible versions side by side.** In the Bible tab, tick verses (or Shift-click a range, or type "1 kings 1:1-3") and they appear together as one slide, "1 Kings 1:1-3", with each verse numbered. Pick a second version in the new Compare box and every verse shows that version under the first, for comparing wordings; the reference reads "(KJV / NIV)". Works with ranges too, on every screen including screens that follow the live one.
+
+- NEW: **a camera with a lower third on any screen.** Each extra screen has a Camera choice under Settings, Lyrics, Theme for each screen. Switch it on and the screen shows the main screen's camera or capture, kept in step as you change it, and "Words over it" picks how the words sit: the same as the main screen, a lower third band along the bottom, or full-screen words. So the audience can have full-screen words while the stage screen gets the camera with a lower third, or the reverse. The camera has to be on the same computer as the screen.
+
+## [1.45.0] — 2026-12-06
+
 - NEW: **Find pictures by what they show (optional, off by default).** Settings, AI auto-follow, "Find pictures by what they show": with your own Anthropic API key, a small copy of each picture in the media library is sent once to Claude, which describes it ("a wooden cross at sunset"). The description is kept on this computer and is searched along with the filename and the words on the picture, so "look for the cross" or "find the Easter picture" finds it. Nothing is sent unless you switch this on and enter a key; usage is billed to your Anthropic account.
 
 ## [1.44.0] — 2026-12-06
