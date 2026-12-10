@@ -26,6 +26,7 @@ import {
   Mail,
   Heart,
   Megaphone,
+  Frame,
   MonitorPlay,
   Rocket,
   Loader2,
@@ -54,6 +55,7 @@ import { OUTPUT_CANVASES, DEFAULT_OUTPUT_CANVAS } from "../lib/output-canvas";
 import { VButton } from "./bits";
 import { FontPicker } from "./font-picker";
 import { SlideRender } from "./slide-render";
+import { SAFE_PRESETS, SafeGuide } from "./safe-guide";
 import { PhoneMicCard } from "./phone-mic-card";
 import { hexToRgba } from "./announcement-ticker";
 import { MediaPicker } from "./media-picker";
@@ -887,6 +889,23 @@ function ThemeFields({ theme, patch }: { theme: ThemeRow; patch: (p: ThemeDraft)
             onChange={(e) => patch({ safeMargin: Number(e.target.value) })}
             className="w-full accent-[var(--v-accent)]"
           />
+          <span className="mt-1.5 flex flex-wrap gap-1.5">
+            {SAFE_PRESETS.map((pr) => (
+              <button
+                key={pr.id}
+                type="button"
+                title={pr.hint}
+                onClick={() => patch({ safeMargin: pr.pct })}
+                className={`rounded-md border px-2 py-1 text-[11px] normal-case tracking-normal transition-colors ${
+                  (theme.safeMargin ?? 6) === pr.pct
+                    ? "border-[var(--v-accent)] bg-[var(--v-accent-soft)] text-[var(--v-accent)]"
+                    : "border-[var(--v-border)] bg-[var(--v-surface-3)] text-[var(--v-text-dim)] hover:text-[var(--v-text)]"
+                }`}
+              >
+                {pr.label} {pr.pct}%
+              </button>
+            ))}
+          </span>
         </label>
       </div>
       <span className="-mt-1 block text-[12px] text-[var(--v-text-faint)]">
@@ -982,11 +1001,24 @@ function parseOutline(raw: string | null | undefined): { color: string; width: n
 
 
 function PreviewStrip({ theme, lines, caption }: { theme: LiveTheme; lines: string[]; caption?: string }) {
+  // The margin guide belongs here, where the margin is being set - not on the
+  // operator's Preview and Live pictures, which show the service.
+  const [guide, setGuide] = useState(true);
   return (
     <div className="relative mb-6 aspect-[21/6] w-full overflow-hidden rounded-xl border border-[var(--v-border)]" style={{ background: "#000" }}>
       <SlideRender state={sampleState(theme, lines, caption)} scale />
-      <span className="absolute right-2 top-1.5 rounded bg-black/50 px-1.5 py-0.5 text-[11px] uppercase tracking-wide text-white/60">
-        Live preview
+      {guide && <SafeGuide theme={theme} />}
+      <span className="absolute right-2 top-1.5 flex items-center gap-1.5">
+        <button
+          onClick={() => setGuide((v) => !v)}
+          aria-pressed={guide}
+          title="The red line is where the words stop (the text margin); the dashed amber line is the broadcast title-safe edge"
+          className={`rounded px-1.5 py-0.5 text-[11px] uppercase tracking-wide ${guide ? "bg-red-500 text-white" : "bg-black/50 text-white/60 hover:text-white"}`}
+          style={{ zIndex: 60, position: "relative" }}
+        >
+          Margin guide
+        </button>
+        <span className="rounded bg-black/50 px-1.5 py-0.5 text-[11px] uppercase tracking-wide text-white/60">Live preview</span>
       </span>
     </div>
   );
@@ -1062,11 +1094,12 @@ function MarginField({
           aria-hidden
           className="relative aspect-video w-28 shrink-0 rounded border border-[var(--v-border)] bg-[var(--v-surface-3)]"
         >
+          <div className="absolute inset-[5%] rounded-sm border border-dashed border-amber-400/80" title="Broadcast title-safe edge" />
           <div
             className="absolute rounded-sm border border-dashed border-[var(--v-accent)] bg-[var(--v-accent-soft)]"
             style={{
-              top: `${shown.top * (9 / 16)}%`,
-              bottom: `${shown.bottom * (9 / 16)}%`,
+              top: `${shown.top}%`,
+              bottom: `${shown.bottom}%`,
               left: `${shown.left}%`,
               right: `${shown.right}%`,
             }}
@@ -1114,6 +1147,23 @@ function MarginField({
               />
             </div>
           )}
+          <div className="mt-2 flex flex-wrap gap-1.5">
+            {SAFE_PRESETS.map((pr) => (
+              <button
+                key={pr.id}
+                type="button"
+                title={pr.hint}
+                onClick={() => onChange({ safeMargin: pr.pct, safeMarginEdges: null })}
+                className={`rounded-md border px-2 py-1 text-[11px] transition-colors ${
+                  !perEdge && set === pr.pct
+                    ? "border-[var(--v-accent)] bg-[var(--v-accent-soft)] text-[var(--v-accent)]"
+                    : "border-[var(--v-border)] bg-[var(--v-surface-3)] text-[var(--v-text-dim)] hover:text-[var(--v-text)]"
+                }`}
+              >
+                {pr.label} {pr.pct}%
+              </button>
+            ))}
+          </div>
           <p className="mt-2 text-[12px] text-[var(--v-text-faint)]">
             Bigger keeps the words further from the edge of the screen. Raise the edge a projector
             or TV is cutting off; lower it to use more of the wall. Type that fits itself to the
@@ -2598,6 +2648,8 @@ function GeneralSection({
         </p>
       </Group>
 
+      <SafeGuideGroup settings={settings} patchSettings={patchSettings} />
+
       <LogoGroup settings={settings} patchSettings={patchSettings} />
 
       <AnnouncementGroup settings={settings} patchSettings={patchSettings} />
@@ -3735,6 +3787,31 @@ function LogoGroup({
           <span className="absolute bottom-2 left-3 text-[11px] text-white/60">Preview</span>
         </div>
       )}
+    </Group>
+  );
+}
+
+/* ---------------- Safe-area guide ---------------- */
+
+function SafeGuideGroup({
+  settings,
+  patchSettings,
+}: {
+  settings: AppSettings | undefined;
+  patchSettings: (p: Partial<AppSettings>) => void;
+}) {
+  return (
+    <Group title="Margin guide on the projector" icon={Frame}>
+      <label className="flex items-center justify-between">
+        <span className="text-sm">Draw the margin lines on the projector while I set it up</span>
+        <Toggle checked={!!settings?.safeGuide?.output} onChange={(v) => patchSettings({ safeGuide: { output: v } })} />
+      </label>
+      <p className="mt-1 text-[12px] text-[var(--v-text-faint)]">
+        A <b className="text-red-400">red line</b> where the words stop and a dashed <b className="text-amber-400">amber line</b> at the
+        broadcast title-safe edge, drawn on the real screen so you can see whether the wall shows all of it. The same lines
+        are on the Live preview at the top of Settings &rsaquo; Lyrics, beside the margin sliders. Turn this off before the
+        service: the congregation would see the lines.
+      </p>
     </Group>
   );
 }
