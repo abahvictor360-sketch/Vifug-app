@@ -18,6 +18,9 @@ import { SlideRender } from "../components/slide-render";
 import { usePublishAudioOutput } from "../hooks/use-audio-output";
 import { createPortal } from "react-dom";
 import { LiveOutput } from "../components/live-output";
+import { Multiview } from "../components/multiview";
+import { MultiviewMenu } from "../components/multiview-menu";
+import { publishPreview } from "../lib/preview-bus";
 import { usePictureInPicture } from "../hooks/use-pip";
 import { SongEditor } from "../components/song-editor";
 import { ImportModal } from "../components/import-modal";
@@ -451,6 +454,8 @@ export default function OperatorPage() {
    * tablet, or a laptop plugged into the projector with no second display.
    */
   const [fullScreenOutput, setFullScreenOutput] = useState(false);
+  // The multiview drawn over this window (it can also be a window of its own).
+  const [multiviewOpen, setMultiviewOpen] = useState(false);
   const pip = usePictureInPicture();
   const updateMedia = useUpdateMedia();
 
@@ -476,9 +481,11 @@ export default function OperatorPage() {
   // the same pattern the remote's command listener uses below.
   const checkUpdatesRef = useRef(update.checkNow);
   checkUpdatesRef.current = update.checkNow;
+  const projectorRef = useRef(projector);
+  projectorRef.current = projector;
   const shortcutMap = useMemo(() => resolveShortcuts(settings?.shortcuts), [settings?.shortcuts]);
 
-  // File/View/Help menu actions (desktop app only) - main.ts owns the menu
+  // File/Media/Window/Help menu actions (desktop app only) - main.ts owns the menu
   // bar itself, the renderer owns what each action actually does.
   useEffect(() => {
     if (!desktop?.onMenuAction) return;
@@ -492,6 +499,10 @@ export default function OperatorPage() {
       else if (action === "media" || action === "media-add") setMediaOpen(true);
       else if (action === "capture") setCaptureOpen(true);
       else if (action === "check-updates") checkUpdatesRef.current();
+      // Window menu
+      else if (action === "multiview") setMultiviewOpen(true);
+      else if (action === "projector") projectorRef.current.toggle();
+      else if (action === "cast") setCastOpen(true);
     });
   }, [desktop]);
 
@@ -881,6 +892,12 @@ export default function OperatorPage() {
     [stage.previewSlide, stageTheme, pendingCapture],
   );
 
+  // A multiview window shows Preview too, so the cued slide is shared with
+  // the other windows on this computer.
+  useEffect(() => {
+    publishPreview(previewState);
+  }, [previewState]);
+
   /**
    * Sending live also commits whatever capture is cued, so one action moves
    * both the words and the video. Clearing `pendingCapture` afterwards keeps
@@ -1205,6 +1222,13 @@ export default function OperatorPage() {
         exitFullScreenOutput();
         return;
       }
+      // Same for the multiview over this window: Esc closes it, and never
+      // clears the screen on the way.
+      if (multiviewOpen && e.key === "Escape") {
+        e.preventDefault();
+        setMultiviewOpen(false);
+        return;
+      }
       const action = matchAction(e, shortcutMap);
       if (!action) return;
       e.preventDefault();
@@ -1218,7 +1242,7 @@ export default function OperatorPage() {
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [stage, editorOpen, importOpen, settingsOpen, translateOpen, screenMenu, mediaOpen, captureOpen, shortcutMap, projector, fullScreenOutput, exitFullScreenOutput]);
+  }, [stage, editorOpen, importOpen, settingsOpen, translateOpen, screenMenu, mediaOpen, captureOpen, shortcutMap, projector, fullScreenOutput, exitFullScreenOutput, multiviewOpen]);
 
   // Close the preview/live right-click menu on outside click or Escape.
   useEffect(() => {
@@ -1417,6 +1441,7 @@ export default function OperatorPage() {
         }}
         onMedia={() => setMediaOpen(true)}
         onCast={() => setCastOpen(true)}
+        onOpenMultiview={() => setMultiviewOpen(true)}
         update={update}
         mode={mode}
         onModeChange={setMode}
@@ -2109,6 +2134,8 @@ export default function OperatorPage() {
           pip.pipWindow.document.body,
         )}
 
+      {multiviewOpen && <Multiview onExit={() => setMultiviewOpen(false)} exitLabel="Back to controls" />}
+
       {fullScreenOutput && (
         <LiveOutput
           // The desktop projector window is already the audible surface; two
@@ -2219,6 +2246,7 @@ function TopBar({
   onSettings,
   onMedia,
   onCast,
+  onOpenMultiview,
   mode,
   onModeChange,
   update,
@@ -2230,6 +2258,7 @@ function TopBar({
   onSettings: () => void;
   onMedia: () => void;
   onCast: () => void;
+  onOpenMultiview: () => void;
   mode: OperatorMode;
   onModeChange: (m: OperatorMode) => void;
   update: ReturnType<typeof useUpdateCheck>;
@@ -2298,6 +2327,7 @@ function TopBar({
           <StatusPill status={liveStatus} />
         </span>
         <HelpMenu onCheckUpdates={update.checkNow} desktop={desktop} />
+        <MultiviewMenu desktop={desktop} onOpenHere={onOpenMultiview} />
         <VButton variant="ghost" size="sm" onClick={onCast} aria-label="Cast" title="Cast the live screen to a TV, tablet or phone">
           <Cast className="h-4 w-4" /> <span className="hidden lg:inline">Cast</span>
         </VButton>
