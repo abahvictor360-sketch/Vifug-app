@@ -111,7 +111,7 @@ function Nameplate({ nameplate, scale }: { nameplate: NonNullable<LiveCapture>["
     const fid = `brush-f-${uid}`;
     return (
       <div style={{ position: "absolute", left: "3%", bottom: "6%", maxWidth: "86%", fontFamily: condensed, filter: "drop-shadow(0 4px 10px rgba(0,0,0,0.35))" }}>
-        <div style={{ position: "relative", display: "flex", alignItems: "center", padding: `1.1${unit} 7.2${unit} 1.1${unit} 3${unit}`, minWidth: "30%" }}>
+        <div style={{ position: "relative", display: "flex", alignItems: "center", padding: `1.1${unit} 3.5${unit} 1.1${unit} 3${unit}`, minWidth: "30%" }}>
           <svg aria-hidden width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 100 100" style={{ position: "absolute", inset: 0, overflow: "visible" }}>
             <defs>
               <linearGradient id={gid} x1="0" y1="0" x2="1" y2="0">
@@ -126,19 +126,19 @@ function Nameplate({ nameplate, scale }: { nameplate: NonNullable<LiveCapture>["
             </defs>
             <rect x="2" y="12" width="96" height="76" fill={`url(#${gid})`} filter={`url(#${fid})`} />
           </svg>
-          <div style={{ position: "relative", lineHeight: 1, whiteSpace: "nowrap" }}>
-            <div style={{ fontSize: `clamp(${minBig}, 3.4${unit}, 4.2rem)`, color: "#fff", letterSpacing: "0.01em", textTransform: "uppercase" }}>
-              {first}
-              {last && <span style={{ color: "rgba(255,255,255,0.78)", marginLeft: "0.25em" }}>{last}</span>}
-            </div>
-            {sub && (
-              <div style={{ fontSize: `clamp(${minSmall}, 1.5${unit}, 2rem)`, color: "rgba(255,255,255,0.92)", marginTop: "0.25em", letterSpacing: "0.04em", textTransform: "uppercase" }}>
-                {sub}
-              </div>
-            )}
+          <div style={{ position: "relative", lineHeight: 1, whiteSpace: "nowrap", fontSize: `clamp(${minBig}, 3.4${unit}, 4.2rem)`, color: "#fff", letterSpacing: "0.01em", textTransform: "uppercase" }}>
+            {first}
+            {last && <span style={{ color: "rgba(255,255,255,0.78)", marginLeft: "0.25em" }}>{last}</span>}
           </div>
-          <div style={{ position: "absolute", right: `2${unit}`, top: `-0.5${unit}`, bottom: `-0.5${unit}`, width: `3.6${unit}`, background: "#f7d046", transform: "skewX(-6deg)", clipPath: "polygon(8% 0, 100% 4%, 92% 100%, 0 96%)", display: "flex", flexDirection: "column", justifyContent: "center", alignItems: "center", overflow: "hidden", color: "#1a1408", fontSize: `clamp(0.3rem, 0.7${unit}, 0.9rem)`, fontWeight: 700, lineHeight: 1.1, textAlign: "center", textTransform: "uppercase", letterSpacing: "0.02em" }}>
+          {/* The yellow stripe sits in the flow, between the name and what
+              the bar says after it, and runs a little past the bar. */}
+          <div style={{ position: "relative", flex: "none", alignSelf: "stretch", margin: `-0.5${unit} 2${unit}`, width: `3.6${unit}`, background: "#f7d046", transform: "skewX(-6deg)", clipPath: "polygon(8% 0, 100% 4%, 92% 100%, 0 96%)", display: "flex", flexDirection: "column", justifyContent: "center", alignItems: "center", overflow: "hidden", color: "#1a1408", fontSize: `clamp(0.3rem, 0.7${unit}, 0.9rem)`, fontWeight: 700, lineHeight: 1.1, textAlign: "center", textTransform: "uppercase", letterSpacing: "0.02em" }}>
             {tag && [0, 1, 2, 3].map((i) => <span key={i} style={{ whiteSpace: "nowrap" }}>{tag}</span>)}
+          </div>
+          {/* The space after the stripe carries the role - the title if one
+              was given, otherwise "Speaker" - instead of leaving bare bar. */}
+          <div style={{ position: "relative", whiteSpace: "nowrap", lineHeight: 1, fontSize: `clamp(${minSmall}, 2.4${unit}, 3rem)`, color: "rgba(255,255,255,0.95)", letterSpacing: "0.04em", textTransform: "uppercase" }}>
+            {sub || "Speaker"}
           </div>
         </div>
       </div>
