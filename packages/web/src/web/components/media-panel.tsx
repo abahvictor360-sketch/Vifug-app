@@ -687,7 +687,7 @@ export function MediaPanel({
                   <>
                     <input
                       type="text"
-                      placeholder="Title (optional, e.g. Senior Pastor)"
+                      placeholder={currentCapture.nameplate?.style === "brush" ? "Text after the stripe (default: Speaker)" : "Title (optional, e.g. Senior Pastor)"}
                       value={currentCapture.nameplate?.title ?? ""}
                       onChange={(e) => updateCapture({ nameplate: { ...currentCapture.nameplate!, title: e.target.value } })}
                       className="w-full rounded-md border border-[var(--v-border)] bg-[var(--v-surface-3)] px-2 py-1.5 text-xs outline-none focus:border-[var(--v-accent)]"
@@ -738,7 +738,7 @@ export function MediaPanel({
                     {(currentCapture.nameplate?.style === "social" || currentCapture.nameplate?.style === "brush") && (
                       <input
                         type="text"
-                        placeholder={currentCapture.nameplate?.style === "brush" ? "Church / brand tag (repeated on the stripe)" : "@handle (shown on the second bar)"}
+                        placeholder={currentCapture.nameplate?.style === "brush" ? "Text on the yellow stripe, e.g. THE NEW (repeats 4 times)" : "@handle (shown on the second bar)"}
                         value={currentCapture.nameplate?.handle ?? ""}
                         onChange={(e) => updateCapture({ nameplate: { ...currentCapture.nameplate!, handle: e.target.value } })}
                         className="w-full rounded-md border border-[var(--v-border)] bg-[var(--v-surface-3)] px-2 py-1.5 text-xs outline-none focus:border-[var(--v-accent)]"
