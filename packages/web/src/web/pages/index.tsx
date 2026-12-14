@@ -491,6 +491,7 @@ export default function OperatorPage() {
       }
       else if (action === "media" || action === "media-add") setMediaOpen(true);
       else if (action === "capture") setCaptureOpen(true);
+      else if (action === "cast") setCastOpen(true);
       else if (action === "check-updates") checkUpdatesRef.current();
     });
   }, [desktop]);
@@ -2080,7 +2081,7 @@ export default function OperatorPage() {
         />
       )}
       {update.dialogOpen && (
-        <UpdateDialog status={update.status} onDismiss={update.dismiss} onSkip={update.skip} onClose={update.close} />
+        <UpdateDialog status={update.status} onDismiss={update.dismiss} onSkip={update.skip} onClose={update.close} desktop={desktop} />
       )}
       {castOpen && <CastDialog desktop={desktop} onClose={() => setCastOpen(false)} />}
       {mediaOpen && <MediaLibrary onClose={() => setMediaOpen(false)} onCueCapture={setPendingCapture} />}
@@ -2281,9 +2282,12 @@ function TopBar({
        * icons that still do the same thing.
        */}
       <div className="ml-auto flex shrink-0 items-center gap-1.5 sm:gap-3">
-        <span className="hidden rounded bg-[var(--v-surface-3)] px-1.5 py-0.5 text-[11px] text-[var(--v-text-faint)] xl:inline-block">
-          {desktop ? "Desktop" : "Browser"}
-        </span>
+        {/* Only the browser needs labelling; the installed app is the default. */}
+        {!desktop && (
+          <span className="hidden rounded bg-[var(--v-surface-3)] px-1.5 py-0.5 text-[11px] text-[var(--v-text-faint)] xl:inline-block">
+            Browser
+          </span>
+        )}
         <UpdateNotice update={update} />
         {/* Browser only. The update pill takes this slot in the desktop app,
             and offering someone a download of what they are already running
@@ -2297,15 +2301,25 @@ function TopBar({
         <span className="hidden sm:contents">
           <StatusPill status={liveStatus} />
         </span>
-        <HelpMenu onCheckUpdates={update.checkNow} desktop={desktop} />
-        <VButton variant="ghost" size="sm" onClick={onCast} aria-label="Cast" title="Cast the live screen to a TV, tablet or phone">
-          <Cast className="h-4 w-4" /> <span className="hidden lg:inline">Cast</span>
-        </VButton>
-        <VButton variant="ghost" size="sm" onClick={onMedia} aria-label="Media library" title="Media library - backgrounds, pictures and videos">
-          <Clapperboard className="h-4 w-4" /> <span className="hidden lg:inline">Library</span>
-        </VButton>
+        {/*
+         * The installed app has a real menu bar (File / Edit / Media / View /
+         * Window / Help), so Help, Cast and the Media library live there
+         * instead of crowding the header. A browser has no menu bar, so it
+         * keeps them here.
+         */}
+        {!desktop && (
+          <>
+            <HelpMenu onCheckUpdates={update.checkNow} desktop={desktop} />
+            <VButton variant="ghost" size="sm" onClick={onCast} aria-label="Cast" title="Cast the live screen to a TV, tablet or phone">
+              <Cast className="h-4 w-4" /> <span className="hidden lg:inline">Cast</span>
+            </VButton>
+            <VButton variant="ghost" size="sm" onClick={onMedia} aria-label="Media library" title="Media library - backgrounds, pictures and videos">
+              <Clapperboard className="h-4 w-4" /> <span className="hidden lg:inline">Library</span>
+            </VButton>
+          </>
+        )}
         <VButton variant="ghost" size="sm" onClick={onSettings} aria-label="Settings">
-          <Settings2 className="h-4 w-4" /> <span className="hidden lg:inline">Settings</span>
+          <Settings2 className="h-4 w-4" /> {!desktop && <span className="hidden lg:inline">Settings</span>}
         </VButton>
       </div>
     </header>
