@@ -1,3 +1,4 @@
+import { useId } from "react";
 import { SlideRender } from "./slide-render";
 import { CaptureView } from "./capture";
 import type { LiveState, LiveCapture } from "../lib/live-bus";
@@ -8,6 +9,7 @@ import { useAudioOutputMuted } from "../hooks/use-audio-output";
 /** Preacher/speaker nameplate (lower third), composited over any capture layout. */
 function Nameplate({ nameplate, scale }: { nameplate: NonNullable<LiveCapture>["nameplate"]; scale?: boolean }) {
   const logo = useMediaUrl(nameplate?.logo);
+  const uid = useId().replace(/:/g, "");
   if (!nameplate?.name) return null;
   // A lower third designed in the theme designer: the name is the slide's
   // text and the title its smaller second line, drawn by the same renderer
@@ -41,7 +43,7 @@ function Nameplate({ nameplate, scale }: { nameplate: NonNullable<LiveCapture>["
   const minBig = scale ? "0.4rem" : "0.75rem";
   const minSmall = scale ? "0.3rem" : "0.6rem";
   const style = nameplate.style ?? "classic";
-  const accent = nameplate.accent || (style === "pill" ? "#22c55e" : style === "social" ? "#e11d48" : "#1d4ed8");
+  const accent = nameplate.accent || (style === "pill" ? "#22c55e" : style === "social" ? "#e11d48" : style === "brush" ? "#b82a66" : "#1d4ed8");
   const font = 'var(--font-lyric), "Archivo", system-ui, sans-serif';
   const nameSize = `clamp(${minBig}, 1.7${unit}, 2.2rem)`;
   const subSize = `clamp(${minSmall}, 1.05${unit}, 1.4rem)`;
@@ -90,6 +92,54 @@ function Nameplate({ nameplate, scale }: { nameplate: NonNullable<LiveCapture>["
         <div style={{ background: accent, color: "#fff", padding: "0.35em 1.4em 0.35em 1.6em", marginLeft: "-1.1em", borderRadius: "0 999px 999px 0", lineHeight: 1.15 }}>
           <div style={{ fontSize: nameSize, fontWeight: 800 }}>{nameplate.name}</div>
           {sub && <div style={{ fontSize: subSize, opacity: 0.9 }}>{sub}</div>}
+        </div>
+      </div>
+    );
+  }
+
+  if (style === "brush") {
+    // A painted brush-stroke bar (accent fading to orange) with the name in
+    // tall condensed capitals - the last word in a paler tint - and a yellow
+    // scribbled stripe carrying the church / brand tag, repeated.
+    const words = nameplate.name.trim().split(/\s+/);
+    const last = words.length > 1 ? words.pop() : null;
+    const first = words.join(" ");
+    const end = "#f97b2d";
+    const tag = nameplate.handle?.trim();
+    const condensed = '"Bebas Neue", "Oswald", "Archivo Narrow", "Arial Narrow", Impact, sans-serif';
+    const gid = `brush-g-${uid}`;
+    const fid = `brush-f-${uid}`;
+    return (
+      <div style={{ position: "absolute", left: "3%", bottom: "6%", maxWidth: "86%", fontFamily: condensed, filter: "drop-shadow(0 4px 10px rgba(0,0,0,0.35))" }}>
+        <div style={{ position: "relative", display: "flex", alignItems: "center", padding: `1.1${unit} 7.2${unit} 1.1${unit} 3${unit}`, minWidth: "30%" }}>
+          <svg aria-hidden width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 100 100" style={{ position: "absolute", inset: 0, overflow: "visible" }}>
+            <defs>
+              <linearGradient id={gid} x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stopColor={accent} />
+                <stop offset="1" stopColor={end} />
+              </linearGradient>
+              {/* Roughens the straight edges into dry-brush bristle marks. */}
+              <filter id={fid} x="-5%" y="-25%" width="110%" height="150%">
+                <feTurbulence type="fractalNoise" baseFrequency="0.035 0.6" numOctaves="2" seed="7" result="n" />
+                <feDisplacementMap in="SourceGraphic" in2="n" scale="9" />
+              </filter>
+            </defs>
+            <rect x="2" y="12" width="96" height="76" fill={`url(#${gid})`} filter={`url(#${fid})`} />
+          </svg>
+          <div style={{ position: "relative", lineHeight: 1, whiteSpace: "nowrap" }}>
+            <div style={{ fontSize: `clamp(${minBig}, 3.4${unit}, 4.2rem)`, color: "#fff", letterSpacing: "0.01em", textTransform: "uppercase" }}>
+              {first}
+              {last && <span style={{ color: "rgba(255,255,255,0.78)", marginLeft: "0.25em" }}>{last}</span>}
+            </div>
+            {sub && (
+              <div style={{ fontSize: `clamp(${minSmall}, 1.5${unit}, 2rem)`, color: "rgba(255,255,255,0.92)", marginTop: "0.25em", letterSpacing: "0.04em", textTransform: "uppercase" }}>
+                {sub}
+              </div>
+            )}
+          </div>
+          <div style={{ position: "absolute", right: `2${unit}`, top: `-0.5${unit}`, bottom: `-0.5${unit}`, width: `3.6${unit}`, background: "#f7d046", transform: "skewX(-6deg)", clipPath: "polygon(8% 0, 100% 4%, 92% 100%, 0 96%)", display: "flex", flexDirection: "column", justifyContent: "center", alignItems: "center", overflow: "hidden", color: "#1a1408", fontSize: `clamp(0.3rem, 0.7${unit}, 0.9rem)`, fontWeight: 700, lineHeight: 1.1, textAlign: "center", textTransform: "uppercase", letterSpacing: "0.02em" }}>
+            {tag && [0, 1, 2, 3].map((i) => <span key={i} style={{ whiteSpace: "nowrap" }}>{tag}</span>)}
+          </div>
         </div>
       </div>
     );
