@@ -23,18 +23,15 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 
-const RELEASES_REPO = "abahvictor360-sketch/vifug-lyrics";
+const RELEASES_REPO = "abahvictor360-sketch/Vifug-app";
 
 /*
- * Off in Vifug-app for now. Its update check reads vifug-lyrics' releases,
- * and both apps install as the same app (com.vifug.lyrics), so installing
- * from here would silently put the vifug-lyrics build over Vifug-app. Turn
- * this on once Vifug-app publishes its own releases and RELEASES_REPO (here
- * and in use-update-check.ts) points at them. Until then "Update now" opens
- * the download page, as before; the installer itself still closes a running
- * Vifug and opens it again (build/installer.nsh).
+ * Vifug-app publishes its own releases, and RELEASES_REPO (here and in
+ * use-update-check.ts) points at them, so the update installed is always a
+ * Vifug-app build. Both apps install as the same app (com.vifug.lyrics): never
+ * point this at vifug-lyrics' releases, or its build would go over Vifug-app.
  */
-const SELF_UPDATE_ENABLED = false;
+const SELF_UPDATE_ENABLED = true;
 
 const ASSETS: Partial<Record<NodeJS.Platform, string>> = {
   win32: "VifugLyrics-Windows-Setup.exe",

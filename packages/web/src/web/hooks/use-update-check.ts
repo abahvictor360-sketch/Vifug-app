@@ -25,14 +25,14 @@ import type { UpdateProgress } from "../lib/desktop";
  * private again, point this at a separate public releases repository rather
  * than trying to authenticate from inside the app.
  */
-export const RELEASES_REPO = "abahvictor360-sketch/vifug-lyrics";
+export const RELEASES_REPO = "abahvictor360-sketch/Vifug-app";
 const RELEASES_LATEST_API = `https://api.github.com/repos/${RELEASES_REPO}/releases/latest`;
 /**
- * The landing page's own download page - installers for all three
- * platforms, with the first-run steps an unsigned build needs. Preferred
- * over the home page's #download anchor, which only carries the buttons.
+ * Vifug-app's newest release, with the installers for all three platforms.
+ * Not vifug.com's download page: that one offers the vifug-lyrics build,
+ * which installs over Vifug-app as the same app.
  */
-export const DOWNLOAD_PAGE = "https://vifug.com/download.html";
+export const DOWNLOAD_PAGE = `https://github.com/${RELEASES_REPO}/releases/latest`;
 const DISMISS_KEY = "vifug-update-dismissed";
 /**
  * "Skip Version" - stronger than "Remind Me Later": it also hides the
