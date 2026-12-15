@@ -9,7 +9,7 @@ import {
   ListChecks, ArrowUp, ArrowDown, CalendarDays, PlayCircle, GripVertical, History,
   Mic, MicOff, HelpCircle, Mail, Download, MonitorPlay, Volume2, VolumeX, SlidersHorizontal, Circle,
   Timer as TimerIcon,
-  Frame, MonitorDown,
+  Frame, MonitorDown, Menu as MenuIcon, LayoutGrid, ChevronDown,
 } from "lucide-react";
 import { api } from "../lib/api";
 import { VButton, SectionChip, Spinner, VuMeter, dbLabel } from "../components/bits";
@@ -18,6 +18,11 @@ import { SlideRender } from "../components/slide-render";
 import { usePublishAudioOutput } from "../hooks/use-audio-output";
 import { createPortal } from "react-dom";
 import { LiveOutput } from "../components/live-output";
+import { Multiview } from "../components/multiview";
+import { MultiviewMenuItems } from "../components/multiview-menu";
+import { SendToMultiview } from "../components/send-to-multiview";
+import { previewLabel } from "../lib/multiview-send";
+import { publishPreview } from "../lib/preview-bus";
 import { usePictureInPicture } from "../hooks/use-pip";
 import { SongEditor } from "../components/song-editor";
 import { ImportModal } from "../components/import-modal";
@@ -43,6 +48,7 @@ import { useStreamer, useStreamConfig } from "../hooks/use-streamer";
 import { readyDestinations } from "../lib/stream-destinations";
 import { useDesktop } from "../hooks/use-desktop";
 import { useUpdateCheck, DOWNLOAD_PAGE } from "../hooks/use-update-check";
+import { UpdateBanner } from "../components/update-banner";
 import { CastDialog } from "../components/cast-dialog";
 import { UpdateDialog } from "../components/update-dialog";
 import { useMedia, useAddMediaUrl, useDeleteMedia, useUploadMedia, useUpdateMedia, type MediaItem } from "../hooks/use-media";
@@ -451,6 +457,8 @@ export default function OperatorPage() {
    * tablet, or a laptop plugged into the projector with no second display.
    */
   const [fullScreenOutput, setFullScreenOutput] = useState(false);
+  // The multiview drawn over this window (it can also be a window of its own).
+  const [multiviewOpen, setMultiviewOpen] = useState(false);
   const pip = usePictureInPicture();
   const updateMedia = useUpdateMedia();
 
@@ -476,9 +484,11 @@ export default function OperatorPage() {
   // the same pattern the remote's command listener uses below.
   const checkUpdatesRef = useRef(update.checkNow);
   checkUpdatesRef.current = update.checkNow;
+  const projectorRef = useRef(projector);
+  projectorRef.current = projector;
   const shortcutMap = useMemo(() => resolveShortcuts(settings?.shortcuts), [settings?.shortcuts]);
 
-  // File/View/Help menu actions (desktop app only) - main.ts owns the menu
+  // File/Media/Window/Help menu actions (desktop app only) - main.ts owns the menu
   // bar itself, the renderer owns what each action actually does.
   useEffect(() => {
     if (!desktop?.onMenuAction) return;
@@ -492,6 +502,10 @@ export default function OperatorPage() {
       else if (action === "media" || action === "media-add") setMediaOpen(true);
       else if (action === "capture") setCaptureOpen(true);
       else if (action === "check-updates") checkUpdatesRef.current();
+      // Window menu
+      else if (action === "multiview") setMultiviewOpen(true);
+      else if (action === "projector") projectorRef.current.toggle();
+      else if (action === "cast") setCastOpen(true);
     });
   }, [desktop]);
 
@@ -740,6 +754,15 @@ export default function OperatorPage() {
 
   const liveState = useLiveState();
 
+  // A capture carries the main theme's lower-third and side-by-side design,
+  // so it wears it even when no song or verse is on screen to bring a theme.
+  const mainLooks = activeTheme.captureLooks ?? null;
+  useEffect(() => {
+    const same = (c: NonNullable<LiveCapture>) => JSON.stringify(c.themeLooks ?? null) === JSON.stringify(mainLooks);
+    if (liveState.capture && !same(liveState.capture)) liveBus().setCapture({ ...liveState.capture, themeLooks: mainLooks });
+    if (pendingCapture && !same(pendingCapture)) setPendingCapture({ ...pendingCapture, themeLooks: mainLooks });
+  }, [mainLooks, liveState.capture, pendingCapture]);
+
   /**
    * The library row behind the picture currently on the live screen.
    *
@@ -880,6 +903,12 @@ export default function OperatorPage() {
     }),
     [stage.previewSlide, stageTheme, pendingCapture],
   );
+
+  // A multiview window shows Preview too, so the cued slide is shared with
+  // the other windows on this computer.
+  useEffect(() => {
+    publishPreview(previewState);
+  }, [previewState]);
 
   /**
    * Sending live also commits whatever capture is cued, so one action moves
@@ -1205,6 +1234,13 @@ export default function OperatorPage() {
         exitFullScreenOutput();
         return;
       }
+      // Same for the multiview over this window: Esc closes it, and never
+      // clears the screen on the way.
+      if (multiviewOpen && e.key === "Escape") {
+        e.preventDefault();
+        setMultiviewOpen(false);
+        return;
+      }
       const action = matchAction(e, shortcutMap);
       if (!action) return;
       e.preventDefault();
@@ -1218,7 +1254,7 @@ export default function OperatorPage() {
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [stage, editorOpen, importOpen, settingsOpen, translateOpen, screenMenu, mediaOpen, captureOpen, shortcutMap, projector, fullScreenOutput, exitFullScreenOutput]);
+  }, [stage, editorOpen, importOpen, settingsOpen, translateOpen, screenMenu, mediaOpen, captureOpen, shortcutMap, projector, fullScreenOutput, exitFullScreenOutput, multiviewOpen]);
 
   // Close the preview/live right-click menu on outside click or Escape.
   useEffect(() => {
@@ -1417,12 +1453,14 @@ export default function OperatorPage() {
         }}
         onMedia={() => setMediaOpen(true)}
         onCast={() => setCastOpen(true)}
+        onOpenMultiview={() => setMultiviewOpen(true)}
         update={update}
         mode={mode}
         onModeChange={setMode}
         tabs={appMode.tabs}
         plansLabel={appMode.plansLabel}
       />
+      <UpdateBanner update={update} />
 
       {/*
        * Three columns side by side is the desktop shape and the wrong one on a
@@ -1623,8 +1661,19 @@ export default function OperatorPage() {
                   <span className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-[var(--v-accent)]">
                     <Eye className="h-3.5 w-3.5" /> Preview
                   </span>
-                  <span className="text-[11px] text-[var(--v-text-faint)]">
+                  <span className="flex items-center gap-2 text-[11px] text-[var(--v-text-faint)]">
                     {mode === "bible" ? "Scripture" : mode === "presentation" ? "Slides" : mode === "media" ? "Media" : "Lyrics"}
+                    <SendToMultiview
+                      compact
+                      disabled={!pendingCapture && !stage.previewSlide}
+                      item={() =>
+                        pendingCapture
+                          ? { kind: "capture", label: pendingCapture.name, sourceId: pendingCapture.sourceId }
+                          : stage.previewSlide
+                            ? { kind: "pin", label: previewLabel(previewState), state: { ...previewState, capture: null } }
+                            : null
+                      }
+                    />
                   </span>
                 </div>
                 <div
@@ -2080,7 +2129,7 @@ export default function OperatorPage() {
         />
       )}
       {update.dialogOpen && (
-        <UpdateDialog status={update.status} onDismiss={update.dismiss} onSkip={update.skip} onClose={update.close} />
+        <UpdateDialog status={update.status} onDismiss={update.dismiss} onSkip={update.skip} onClose={update.close} update={update} />
       )}
       {castOpen && <CastDialog desktop={desktop} onClose={() => setCastOpen(false)} />}
       {mediaOpen && <MediaLibrary onClose={() => setMediaOpen(false)} onCueCapture={setPendingCapture} />}
@@ -2108,6 +2157,8 @@ export default function OperatorPage() {
           <LiveOutput playAudio={false} hideFullscreen onExit={pip.close} exitLabel="Close" />,
           pip.pipWindow.document.body,
         )}
+
+      {multiviewOpen && <Multiview onExit={() => setMultiviewOpen(false)} exitLabel="Back to controls" />}
 
       {fullScreenOutput && (
         <LiveOutput
@@ -2219,6 +2270,7 @@ function TopBar({
   onSettings,
   onMedia,
   onCast,
+  onOpenMultiview,
   mode,
   onModeChange,
   update,
@@ -2230,6 +2282,7 @@ function TopBar({
   onSettings: () => void;
   onMedia: () => void;
   onCast: () => void;
+  onOpenMultiview: () => void;
   mode: OperatorMode;
   onModeChange: (m: OperatorMode) => void;
   update: ReturnType<typeof useUpdateCheck>;
@@ -2239,7 +2292,7 @@ function TopBar({
   plansLabel: string;
 }) {
   // z-40: v-glass's backdrop-filter makes the header a stacking context, so
-  // the Help dropdown's own z-index can't escape it - the header itself must
+  // the Menu dropdown's own z-index can't escape it - the header itself must
   // outrank the preview/live panels below.
   return (
     <header className="v-glass relative z-40 flex h-12 shrink-0 items-center gap-3 border-b px-4">
@@ -2281,30 +2334,17 @@ function TopBar({
        * icons that still do the same thing.
        */}
       <div className="ml-auto flex shrink-0 items-center gap-1.5 sm:gap-3">
-        <span className="hidden rounded bg-[var(--v-surface-3)] px-1.5 py-0.5 text-[11px] text-[var(--v-text-faint)] xl:inline-block">
-          {desktop ? "Desktop" : "Browser"}
-        </span>
         <UpdateNotice update={update} />
-        {/* Browser only. The update pill takes this slot in the desktop app,
-            and offering someone a download of what they are already running
-            is just noise. */}
-        {!desktop && (
-          <span className="hidden md:contents">
-            <InstallAppButton />
-            <GetTheAppButton />
-          </span>
-        )}
         <span className="hidden sm:contents">
           <StatusPill status={liveStatus} />
         </span>
-        <HelpMenu onCheckUpdates={update.checkNow} desktop={desktop} />
-        <VButton variant="ghost" size="sm" onClick={onCast} aria-label="Cast" title="Cast the live screen to a TV, tablet or phone">
-          <Cast className="h-4 w-4" /> <span className="hidden lg:inline">Cast</span>
-        </VButton>
-        <VButton variant="ghost" size="sm" onClick={onMedia} aria-label="Media library" title="Media library - backgrounds, pictures and videos">
-          <Clapperboard className="h-4 w-4" /> <span className="hidden lg:inline">Library</span>
-        </VButton>
-        <VButton variant="ghost" size="sm" onClick={onSettings} aria-label="Settings">
+        {/* The desktop app has Multiview, Cast, the media library and Help in
+            its menu bar (Window, Media, Help), so they are not repeated here.
+            Without a menu bar - a browser, the tablet - they are in Menu. */}
+        {!desktop?.onMenuAction && (
+          <AppMenu onCheckUpdates={update.checkNow} onOpenMultiview={onOpenMultiview} onCast={onCast} onMedia={onMedia} />
+        )}
+        <VButton variant="ghost" size="sm" onClick={onSettings} aria-label="Settings" title="Settings">
           <Settings2 className="h-4 w-4" /> <span className="hidden lg:inline">Settings</span>
         </VButton>
       </div>
@@ -2330,57 +2370,6 @@ function UpdateNotice({ update }: { update: ReturnType<typeof useUpdateCheck> })
   );
 }
 
-/**
- * "Get the app" - shown only in a browser.
- *
- * The hosted app is the whole product bar two things: it needs a connection,
- * and it cannot emit NDI itself. Someone running a service off it should know
- * an installed build exists, so this sits where the desktop app puts its
- * update pill.
- */
-function GetTheAppButton() {
-  return (
-    <a
-      href={DOWNLOAD_PAGE}
-      target="_blank"
-      rel="noreferrer"
-      title="Install Vifug on this computer - works with no internet, and sends NDI"
-      className="flex shrink-0 items-center gap-1.5 rounded-full border border-[var(--v-accent)]/40 bg-[var(--v-accent-soft)] px-2.5 py-0.5 text-[12px] font-semibold text-[var(--v-accent)] hover:bg-[var(--v-accent)]/20"
-    >
-      <Download className="h-3 w-3" />
-      <span className="hidden sm:inline">Get the app</span>
-    </a>
-  );
-}
-
-/**
- * Install this browser app to the machine it is open on.
- *
- * Different from "Get the app" beside it, and worth both existing: that one
- * downloads the desktop build, which works with no internet at all and can
- * emit NDI. This one keeps the hosted app but takes it out of a browser tab -
- * its own window, its own icon, no address bar to nudge mid-service, and it
- * still opens when the hall's wifi drops.
- *
- * Absent once installed, and absent in a browser that never offers the prompt
- * (Safari, where the route is Share -> Add to Home Screen) rather than showing
- * a button that could not do anything.
- */
-function InstallAppButton() {
-  const available = useSyncExternalStore(subscribeInstall, canInstall, () => false);
-  if (!available || isInstalled()) return null;
-  return (
-    <button
-      type="button"
-      onClick={() => void promptInstall()}
-      title="Install Vifug as an app on this device - its own window, and it opens without a connection"
-      className="flex shrink-0 items-center gap-1.5 rounded-full border border-[var(--v-border)] bg-[var(--v-surface-3)] px-2.5 py-0.5 text-[12px] font-semibold hover:bg-[var(--v-surface)]"
-    >
-      <MonitorDown className="h-3 w-3" />
-      <span className="hidden sm:inline">Install</span>
-    </button>
-  );
-}
 
 /** Help menu - everything routes to the guides hosted on the landing page. */
 const HELP_BASE = "https://vifug.com";
@@ -2392,72 +2381,121 @@ const HELP_LINKS = [
   { icon: Mail, label: "Contact us", href: `${HELP_BASE}/contact.html` },
 ];
 
-function HelpMenu({
+/**
+ * "Menu" - in a browser, where there is no menu bar.
+ *
+ * The desktop app keeps Multiview, Cast, the media library and Help in its
+ * own menu bar (Window, Media, Help), so its top bar shows none of them. A
+ * browser has no such bar, so the same things sit here, grouped the same
+ * way, instead of as a row of buttons fighting the tabs for room.
+ */
+function AppMenu({
   onCheckUpdates,
-  desktop,
+  onOpenMultiview,
+  onCast,
+  onMedia,
 }: {
   onCheckUpdates: () => void;
-  desktop: ReturnType<typeof useDesktop>;
+  onOpenMultiview: () => void;
+  onCast: () => void;
+  onMedia: () => void;
 }) {
   const [open, setOpen] = useState(false);
+  const [mvOpen, setMvOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
+  const installable = useSyncExternalStore(subscribeInstall, canInstall, () => false) && !isInstalled();
+  // Vifug-app has no tablet shell.
+  const tablet = false;
 
   useEffect(() => {
-    if (!open) return;
-    const onClick = (e: MouseEvent) => {
+    if (!open) {
+      setMvOpen(false);
+      return;
+    }
+    const onDown = (e: PointerEvent) => {
       if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
     };
     const onEsc = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
-    window.addEventListener("click", onClick);
+    window.addEventListener("pointerdown", onDown);
     window.addEventListener("keydown", onEsc);
     return () => {
-      window.removeEventListener("click", onClick);
+      window.removeEventListener("pointerdown", onDown);
       window.removeEventListener("keydown", onEsc);
     };
   }, [open]);
 
+  const done = () => setOpen(false);
+  const item =
+    "flex w-full items-center gap-2.5 rounded-md px-2.5 py-1.5 text-left text-[13px] text-[var(--v-text)] transition-colors hover:bg-[var(--v-surface-3)]";
+  const head = "px-2.5 pb-1 pt-2 text-[11px] font-semibold uppercase tracking-wide text-[var(--v-text-faint)]";
+
   return (
     <div className="relative" ref={ref}>
-      <VButton variant="ghost" size="sm" onClick={() => setOpen((v) => !v)}>
-        <HelpCircle className="h-4 w-4" /> Help
+      <VButton
+        variant="ghost"
+        size="sm"
+        onClick={() => setOpen((v) => !v)}
+        aria-haspopup="menu"
+        aria-expanded={open}
+        title="Multiview, Cast, the media library, help and updates"
+      >
+        <MenuIcon className="h-4 w-4" /> <span className="hidden lg:inline">Menu</span>
       </VButton>
       {open && (
-        <div className="absolute right-0 top-[calc(100%+6px)] z-50 w-64 rounded-lg border border-[var(--v-border)] bg-[var(--v-surface-2)] p-1.5 shadow-2xl">
+        <div
+          role="menu"
+          aria-label="Menu"
+          className="v-scroll absolute right-0 top-[calc(100%+6px)] z-50 max-h-[80vh] w-72 overflow-y-auto rounded-lg border border-[var(--v-border)] bg-[var(--v-surface-2)] p-1.5 shadow-2xl"
+        >
+          <div className={head}>Window</div>
+          {/* Multiview's own choices fold away under one row, so Window stays short. */}
+          <button
+            role="menuitem"
+            aria-expanded={mvOpen}
+            className={item}
+            onClick={() => setMvOpen((v) => !v)}
+          >
+            <LayoutGrid className="h-4 w-4 shrink-0 text-[var(--v-accent)]" /> Multiview
+            <ChevronDown className={`ml-auto h-4 w-4 text-[var(--v-text-faint)] transition-transform ${mvOpen ? "rotate-180" : ""}`} />
+          </button>
+          {mvOpen && (
+            <div className="mb-1 ml-4 border-l border-[var(--v-border)] pl-1.5">
+              <MultiviewMenuItems desktop={null} onOpenHere={onOpenMultiview} onDone={done} />
+            </div>
+          )}
+          <button role="menuitem" className={item} onClick={() => { done(); onCast(); }}>
+            <Cast className="h-4 w-4 shrink-0 text-[var(--v-accent)]" /> Cast to a TV or device
+          </button>
+
+          <div className={`${head} mt-1 border-t border-[var(--v-border)]`}>Media</div>
+          <button role="menuitem" className={item} onClick={() => { done(); onMedia(); }}>
+            <Clapperboard className="h-4 w-4 shrink-0 text-[var(--v-accent)]" /> Media library
+          </button>
+
+          <div className={`${head} mt-1 border-t border-[var(--v-border)]`}>Help</div>
           {HELP_LINKS.map((l) => (
-            <a
-              key={l.href}
-              href={l.href}
-              target="_blank"
-              rel="noreferrer"
-              onClick={() => setOpen(false)}
-              className="flex items-center gap-2.5 rounded-md px-3 py-2 text-left text-sm text-[var(--v-text)] transition-colors hover:bg-[var(--v-surface-3)]"
-            >
+            <a key={l.href} role="menuitem" href={l.href} target="_blank" rel="noreferrer" onClick={done} className={item}>
               <l.icon className="h-4 w-4 shrink-0 text-[var(--v-accent)]" /> {l.label}
             </a>
           ))}
-          <div className="my-1 h-px bg-[var(--v-border)]" />
-          {/* In a browser "Check for updates" can only ever answer "not here",
-              so the useful thing to offer instead is the install itself. */}
-          {!desktop ? (
-            <a
-              href={DOWNLOAD_PAGE}
-              target="_blank"
-              rel="noreferrer"
-              onClick={() => setOpen(false)}
-              className="flex items-center gap-2.5 rounded-md px-3 py-2 text-left text-sm text-[var(--v-text)] transition-colors hover:bg-[var(--v-surface-3)]"
-            >
-              <Download className="h-4 w-4 shrink-0 text-[var(--v-accent)]" /> Download the desktop app
-            </a>
-          ) : null}
-          <button
-            onClick={() => {
-              setOpen(false);
-              onCheckUpdates();
-            }}
-            className="flex w-full items-center gap-2.5 rounded-md px-3 py-2 text-left text-sm text-[var(--v-text)] transition-colors hover:bg-[var(--v-surface-3)]"
-          >
-            <Download className="h-4 w-4 shrink-0 text-[var(--v-accent)]" /> Check for updates
-          </button>
+          {tablet ? (
+            <button role="menuitem" className={item} onClick={() => { done(); onCheckUpdates(); }}>
+              <Download className="h-4 w-4 shrink-0 text-[var(--v-accent)]" /> Check for updates
+            </button>
+          ) : (
+            <>
+              {/* In a browser "Check for updates" can only ever answer "not
+                  here", so the useful thing to offer is the install itself. */}
+              {installable && (
+                <button role="menuitem" className={item} onClick={() => { done(); void promptInstall(); }}>
+                  <MonitorDown className="h-4 w-4 shrink-0 text-[var(--v-accent)]" /> Install Vifug on this device
+                </button>
+              )}
+              <a role="menuitem" href={DOWNLOAD_PAGE} target="_blank" rel="noreferrer" onClick={done} className={item}>
+                <Download className="h-4 w-4 shrink-0 text-[var(--v-accent)]" /> Download the desktop app
+              </a>
+            </>
+          )}
         </div>
       )}
     </div>

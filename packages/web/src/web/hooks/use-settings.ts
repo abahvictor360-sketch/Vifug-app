@@ -39,6 +39,8 @@ export type ThemeOverride = {
 };
 
 export type AppSettings = {
+  /** A theme designed for the stage display: its font and colours dress the words there. null = the standard look. */
+  stageThemeId?: string | null;
   activeThemeId: string | null;
   linesPerSlide: number;
   paginatorMode: "fixed" | "manual" | "autofit";

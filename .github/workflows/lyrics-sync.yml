@@ -1,0 +1,29 @@
+name: Track vifug-lyrics changes
+
+# Keeps one issue open listing every vifug-lyrics commit that has not been
+# ported to Vifug-app yet. See .sync/lyrics-sync.sh.
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".sync/lyrics-ported"]
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: lyrics-sync
+  cancel-in-progress: false
+
+jobs:
+  track:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Update the port-tracking issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bash .sync/lyrics-sync.sh

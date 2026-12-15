@@ -1,5 +1,5 @@
 /**
- * Vifug - free, offline-first worship presentation software.
+ * Vifug - free, offline-first live presentation software.
  * Created by Victor Abah.
  */
 import {
@@ -14,6 +14,8 @@ import { startEmbeddedServer } from "./server";
 import { lanAddresses, lanAddressDetails, firewallState, allowThroughFirewall } from "./network";
 import { ndiStatus, ndiStart, ndiStop, ndiRebind } from "./ndi";
 import { streamStart, streamChunk, streamStop, streamStatus, onStreamState, type StreamStartOptions } from "./stream";
+import { findEasyWorshipLibraries, readEasyWorshipLibrary } from "./easyworship";
+import { selfUpdateSupport, downloadUpdate, installUpdateAndRestart } from "./updater";
 import { beginStartupLog, logStartup, logStartupError, startupLogPath } from "./startup-log";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -213,6 +215,13 @@ function createWindow() {
     if (url.startsWith("http://") || url.startsWith("https://")) shell.openExternal(url);
     return { action: "deny" };
   });
+  // The operator window IS Vifug: closing it quits, on every platform, so
+  // nothing is left on a projector or a stage monitor with no way to drive it.
+  // (A Mac would otherwise keep the app, and its output windows, running.)
+  win.on("closed", () => {
+    win = null;
+    app.quit();
+  });
   /*
    * A window that opens on a blank page is the same silent failure wearing a
    * frame - the server answered on the port, or did not, and either way the
@@ -322,7 +331,41 @@ function buildAppMenu() {
     },
     {
       label: "Window",
-      submenu: [{ role: "minimize" }, { role: "close" }],
+      submenu: [
+        // Every output window in one place, the multiview first.
+        {
+          label: "Multiview",
+          submenu: [
+            {
+              label: "Open in This Window",
+              accelerator: `${cmdOrCtrl}+Shift+M`,
+              click: () => sendMenuAction("multiview"),
+            },
+            { type: "separator" },
+            ...serializeDisplays().map((d) => ({
+              label: `Send to ${d.label}${d.isPrimary ? " (main)" : ""} - ${d.size.width}x${d.size.height}`,
+              click: () => {
+                openOutputWindow({ multiview: true, displayId: d.id, fullscreen: true });
+              },
+            })),
+            { type: "separator" },
+            {
+              label: "Close Multiview Window",
+              click: () => {
+                projectorFor(MULTIVIEW_WINDOW)?.close();
+                projectors.delete(MULTIVIEW_WINDOW);
+              },
+            },
+          ],
+        },
+        // No accelerator: F9 already toggles it inside the app, and a menu key
+        // as well would toggle it twice.
+        { label: "Projector On / Off", click: () => sendMenuAction("projector") },
+        { label: "Cast to a TV or Device…", click: () => sendMenuAction("cast") },
+        { type: "separator" },
+        { role: "minimize" },
+        { role: "close" },
+      ],
     },
     {
       label: "Help",
@@ -332,7 +375,20 @@ function buildAppMenu() {
           click: () => shell.openExternal("https://vifug.com/guide.html"),
         },
         {
-          label: "Report a bug",
+          label: "Set Up AI Auto-Follow (Deepgram)",
+          click: () => shell.openExternal("https://vifug.com/deepgram-api-key.html"),
+        },
+        {
+          label: "Streaming and NDI Setup",
+          click: () => shell.openExternal("https://vifug.com/guide.html#streaming"),
+        },
+        {
+          label: "FAQ",
+          click: () => shell.openExternal("https://vifug.com/index.html#faq"),
+        },
+        { type: "separator" },
+        {
+          label: "Report a Bug or Contact Us",
           click: () => shell.openExternal("https://vifug.com/contact.html"),
         },
         { type: "separator" },
@@ -374,6 +430,8 @@ ipcMain.handle("displays:list", () => serializeDisplays());
 function watchDisplays() {
   const broadcastDisplays = () => {
     win?.webContents.send("displays:changed", serializeDisplays());
+    // The Window > Multiview menu lists the monitors by name.
+    buildAppMenu();
   };
   screen.on("display-added", broadcastDisplays);
   screen.on("display-removed", broadcastDisplays);
@@ -386,6 +444,12 @@ function watchDisplays() {
  * another projector, so adding a second screen with three monitors plugged in
  * does the obvious thing instead of stacking two windows on one display.
  */
+/**
+ * The multiview window's key in `projectors`. Output screen ids are generated
+ * slugs, so a leading "!" can never collide with one.
+ */
+const MULTIVIEW_WINDOW = "!multiview";
+
 function pickDisplay(screenId: string, displayId?: number) {
   const displays = screen.getAllDisplays();
   const primary = screen.getPrimaryDisplay();
@@ -403,10 +467,21 @@ function pickDisplay(screenId: string, displayId?: number) {
   );
 }
 
-ipcMain.handle(
-  "projector:open",
-  (_e, opts: { displayId?: number; fullscreen?: boolean; screenId?: string }) => {
-    const screenId = opts?.screenId || MAIN_SCREEN;
+type OpenOutputOpts = { displayId?: number; fullscreen?: boolean; screenId?: string; multiview?: boolean };
+
+ipcMain.handle("projector:open", (_e, opts: OpenOutputOpts) => openOutputWindow(opts));
+
+/*
+ * Open (or move) an output window: a projector screen or the multiview.
+ * Named so the Window menu can call it as well as the renderer.
+ */
+function openOutputWindow(opts: OpenOutputOpts) {
+  {
+    // The multiview is a window like any other here - same display picking,
+    // same fullscreen dance, same Esc - and differs only in the route it
+    // loads and the key it is remembered under.
+    const isMultiview = !!opts?.multiview;
+    const screenId = isMultiview ? MULTIVIEW_WINDOW : opts?.screenId || MAIN_SCREEN;
     const target = pickDisplay(screenId, opts?.displayId);
     const wantFullscreen = opts?.fullscreen ?? true;
     const existing = projectorFor(screenId);
@@ -437,7 +512,11 @@ ipcMain.handle(
       show: false,
       frame: false,
       backgroundColor: "#000000",
-      title: screenId === MAIN_SCREEN ? "Vifug Projector" : `Vifug Projector - ${screenId}`,
+      title: isMultiview
+        ? "Vifug Multiview"
+        : screenId === MAIN_SCREEN
+          ? "Vifug Projector"
+          : `Vifug Projector - ${screenId}`,
       autoHideMenuBar: true,
       skipTaskbar: true,
       webPreferences: {
@@ -481,7 +560,11 @@ ipcMain.handle(
     // route it has always had so an older bookmark or window still resolves.
     loadRoute(
       projectorWin,
-      screenId === MAIN_SCREEN ? "/projector" : `/projector?screen=${encodeURIComponent(screenId)}`,
+      isMultiview
+        ? "/multiview"
+        : screenId === MAIN_SCREEN
+          ? "/projector"
+          : `/projector?screen=${encodeURIComponent(screenId)}`,
     );
     projectorWin.on("closed", () => {
       if (projectors.get(screenId) === projectorWin) projectors.delete(screenId);
@@ -498,8 +581,8 @@ ipcMain.handle(
     }
     win?.webContents.send("projector:state", { open: true, displayId: target.id, screenId });
     return { ok: true, displayId: target.id, screenId };
-  },
-);
+  }
+}
 
 ipcMain.handle("projector:close", (_e, opts?: { dismissed?: boolean; screenId?: string }) => {
   // The operator page closing it already knows it did, so the default is not a
@@ -565,6 +648,9 @@ ipcMain.handle("ndi:stop", () => ndiStop());
 // Only enumerates sources and hands back their ids; the actual stream is
 // acquired in the renderer that will display it (a MediaStream can't be passed
 // across windows), so the projector grabs its own feed from the same id.
+// EasyWorship library: found on this computer and read here, so the import is one click.
+ipcMain.handle("easyworship:find", () => findEasyWorshipLibraries());
+ipcMain.handle("easyworship:read", (_e, dir: string) => readEasyWorshipLibrary(dir));
 ipcMain.handle("capture:sources", async () => {
   const sources = await desktopCapturer.getSources({
     types: ["screen", "window"],
@@ -740,7 +826,84 @@ ipcMain.handle("stream:start", (_e, opts: StreamStartOptions) => streamStart(opt
 ipcMain.handle("stream:stop", () => streamStop());
 // send, not invoke: several chunks a second, and nothing to answer.
 ipcMain.on("stream:chunk", (_e, data: ArrayBuffer) => streamChunk(data));
-app.on("before-quit", () => { streamStop(); });
+/*
+ * Closing Vifug takes everything it is showing off every screen.
+ *
+ * Before this, closing the operator window left the projector, extra screens
+ * and stage display up with the last slide still on the wall - the app only
+ * quit once every window was gone, and on a Mac not even then. Screens reached
+ * over the network (tablets, phones, a browser projector page) kept the last
+ * frame too, because the server simply stopped talking to them.
+ *
+ * So the first quit is held for a moment: the output windows on this
+ * computer are closed at once, every screen on the network is sent a black
+ * frame, then the quit goes ahead. Never longer than about two seconds, even
+ * when nothing answers.
+ */
+let screensCleared = false;
+
+const BLANK_FRAME = {
+  status: "blank",
+  sourceLines: [],
+  translationLines: [],
+  sectionLabel: "",
+  songTitle: "",
+  slideId: null,
+  slideIndex: 0,
+  slideCount: 0,
+  origin: "vifug-shutdown",
+};
+
+async function blankNetworkScreens() {
+  if (!baseUrl.startsWith("http://127.0.0.1")) return;
+  const signal = AbortSignal.timeout(1800);
+  const post = (url: string, body: unknown) =>
+    fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+      signal,
+    }).catch(() => {});
+  let screenIds: string[] = [];
+  try {
+    const res = await fetch(`${baseUrl}/api/settings`, { signal });
+    const data = (await res.json()) as { config?: { screens?: { id?: string }[] } };
+    screenIds = (data.config?.screens ?? [])
+      .map((sc) => sc.id ?? "")
+      .filter((id) => id && id !== MAIN_SCREEN);
+  } catch {
+    /* no settings: the main screen is still cleared */
+  }
+  const frame = { ...BLANK_FRAME, rev: Date.now() };
+  await Promise.all([
+    post(`${baseUrl}/api/live/state`, frame),
+    ...screenIds.map((id) => post(`${baseUrl}/api/live/state?screen=${encodeURIComponent(id)}`, frame)),
+    post(`${baseUrl}/api/stage/state`, {
+      status: "idle",
+      current: null,
+      next: null,
+      notes: "",
+      mode: "lyrics",
+      rev: Date.now(),
+    }),
+  ]);
+}
+
+app.on("before-quit", (e) => {
+  if (screensCleared) return;
+  e.preventDefault();
+  screensCleared = true;
+  // This computer's own screens go dark straight away.
+  for (const [id, w] of projectors) {
+    if (!w.isDestroyed()) w.destroy();
+    projectors.delete(id);
+  }
+  ndiRebind(null);
+  void blankNetworkScreens().finally(() => {
+    streamStop();
+    app.quit();
+  });
+});
 
 /**
  * Backup and restore.
@@ -921,6 +1084,12 @@ ipcMain.handle("notification:show", (_, title: string, body: string) => {
 // App version - the renderer's update check compares this to the newest
 // GitHub release tag.
 ipcMain.handle("app:version", () => app.getVersion());
+
+// Updating from inside the app: download the new installer, then close,
+// install and reopen. See updater.ts.
+ipcMain.handle("update:support", () => selfUpdateSupport());
+ipcMain.handle("update:download", (_e, tag: string) => downloadUpdate(String(tag)));
+ipcMain.handle("update:install", () => installUpdateAndRestart());
 
 // Window controls
 ipcMain.handle("window:minimize", () => win?.minimize());

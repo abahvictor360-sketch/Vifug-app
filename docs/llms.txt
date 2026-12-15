@@ -8,9 +8,11 @@ Allow: /
 # ── PROJECT ───────────────────────────────────
 # Name: Vifug
 # Website: https://vifug.com/
-# What it is: Free, offline-first worship/church presentation software for
-#   Windows, macOS and Linux. Created and maintained by Victor Abah.
-# Audience: Churches and worship teams who project song lyrics and scripture.
+# What it is: Free, offline-first live presentation software for churches,
+#   media houses and presenters, on Windows, macOS and Linux. Created and
+#   maintained by Victor Abah.
+# Audience: Churches and worship teams, media houses, and presenters who put
+#   song lyrics, scripture, slides and video on screens and streams.
 # Contact: contact@vifug.com
 # Feedback: feedback@vifug.com
 

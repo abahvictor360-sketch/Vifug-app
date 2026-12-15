@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { useDesktop } from "./use-desktop";
+import type { UpdateProgress } from "../lib/desktop";
 
 /**
  * Finding out that a new version exists, and what is in it.
@@ -24,14 +25,14 @@ import type { useDesktop } from "./use-desktop";
  * private again, point this at a separate public releases repository rather
  * than trying to authenticate from inside the app.
  */
-export const RELEASES_REPO = "abahvictor360-sketch/vifug-lyrics";
+export const RELEASES_REPO = "abahvictor360-sketch/Vifug-app";
 const RELEASES_LATEST_API = `https://api.github.com/repos/${RELEASES_REPO}/releases/latest`;
 /**
- * The landing page's own download page - installers for all three
- * platforms, with the first-run steps an unsigned build needs. Preferred
- * over the home page's #download anchor, which only carries the buttons.
+ * Vifug-app's newest release, with the installers for all three platforms.
+ * Not vifug.com's download page: that one offers the vifug-lyrics build,
+ * which installs over Vifug-app as the same app.
  */
-export const DOWNLOAD_PAGE = "https://vifug.com/download.html";
+export const DOWNLOAD_PAGE = `https://github.com/${RELEASES_REPO}/releases/latest`;
 const DISMISS_KEY = "vifug-update-dismissed";
 /**
  * "Skip Version" - stronger than "Remind Me Later": it also hides the
@@ -77,6 +78,19 @@ export function useUpdateCheck(desktop: ReturnType<typeof useDesktop>) {
   const [status, setStatus] = useState<UpdateStatus>({ kind: "idle" });
   const [dialogOpen, setDialogOpen] = useState(false);
   const startedRef = useRef(false);
+  /*
+   * Updating from inside the app. Newer desktop builds can download the
+   * installer themselves and then close, install and reopen; anything else
+   * (an older build, the tablet, a Mac that cannot write to Applications)
+   * falls back to opening the download page.
+   */
+  const [install, setInstall] = useState<{ phase: "idle" } | UpdateProgress>({ phase: "idle" });
+  const [selfUpdate, setSelfUpdate] = useState<{ ok: true } | { ok: false; reason: string } | null>(null);
+  useEffect(() => {
+    if (!desktop?.updateSupport) return;
+    desktop.updateSupport().then(setSelfUpdate).catch(() => setSelfUpdate(null));
+    return desktop.onUpdateProgress?.((p) => setInstall(p));
+  }, [desktop]);
 
   const check = useCallback(
     async (manual: boolean) => {
@@ -95,7 +109,8 @@ export function useUpdateCheck(desktop: ReturnType<typeof useDesktop>) {
         return;
       }
 
-      setStatus({ kind: "checking" });
+      // A quiet check keeps what is shown (an Update banner, say) until it has an answer.
+      if (manual) setStatus({ kind: "checking" });
       if (manual) setDialogOpen(true);
 
       try {
@@ -140,7 +155,9 @@ export function useUpdateCheck(desktop: ReturnType<typeof useDesktop>) {
         const silenced = localStorage.getItem(DISMISS_KEY) === tag || localStorage.getItem(SKIP_KEY) === tag;
         if (manual || !silenced) setDialogOpen(true);
       } catch (e) {
-        setStatus({ kind: "error", message: (e as Error).message });
+        // A quiet check that fails (no network on Sunday morning) keeps the
+        // last answer, so an Update banner does not vanish with the Wi-Fi.
+        if (manual) setStatus({ kind: "error", message: (e as Error).message });
         // An offline-first app must never nag about having no network. Only a
         // check the operator asked for reports that it failed.
         if (!manual) setDialogOpen(false);
@@ -157,6 +174,14 @@ export function useUpdateCheck(desktop: ReturnType<typeof useDesktop>) {
     if (!hasVersion) return;
     startedRef.current = true;
     void check(false);
+  }, [desktop, check]);
+
+  // An app left open all week (a media desk, a church's always-on PC) would
+  // otherwise only hear about a release at its next launch.
+  useEffect(() => {
+    if (!startedRef.current) return;
+    const t = setInterval(() => void check(false), 6 * 60 * 60 * 1000);
+    return () => clearInterval(t);
   }, [desktop, check]);
 
   /** "Remind Me Later" - mute the dialog for this exact version until a newer one ships. */
@@ -185,5 +210,25 @@ export function useUpdateCheck(desktop: ReturnType<typeof useDesktop>) {
         ? status.release
         : null,
     openDialog: () => setDialogOpen(true),
+    /** Where an in-app update has got to. */
+    install,
+    /** True when "Update now" downloads and installs here rather than opening the download page. */
+    canSelfUpdate: !!selfUpdate?.ok && !!desktop?.downloadUpdate,
+    /** "Update now": download here if this build can, otherwise open the download page. */
+    startUpdate: () => {
+      const rel = status.kind === "available" ? status.release : null;
+      if (!rel) return;
+      if (selfUpdate?.ok && desktop?.downloadUpdate) {
+        setInstall({ phase: "downloading", received: 0, total: null });
+        desktop.downloadUpdate(rel.tag).catch((e: Error) => setInstall({ phase: "error", message: e.message || "The download failed." }));
+      } else {
+        window.open(rel.url || DOWNLOAD_PAGE, "_blank", "noopener");
+      }
+    },
+    /** Close Vifug, install the downloaded update and open it again. */
+    restartAndInstall: () => {
+      setInstall({ phase: "installing" });
+      desktop?.installUpdate?.().catch((e: Error) => setInstall({ phase: "error", message: e.message || "The update could not start." }));
+    },
   };
 }
