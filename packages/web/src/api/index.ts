@@ -56,6 +56,9 @@ import { parsePptx } from "./lib/pptx";
  * a serverless invocation's ceiling, and long enough that an idle surface
  * makes a handful of requests a minute rather than one a second.
  */
+/** The languages Settings offers for Deepgram (AUTOFOLLOW_LANGS in settings-page.tsx). */
+const DEEPGRAM_LANGS = new Set(["multi", "en", "es", "fr", "pt", "de", "it", "nl", "sw", "hi", "id", "ru", "uk", "zh", "ja", "ko"]);
+
 const HOLD_MS = 20_000;
 /** How often a held request re-checks the database. */
 const POLL_INTERVAL_MS = 400;
@@ -1779,6 +1782,9 @@ const app = new Hono()
         if (cfg.autoFollowLang) language = cfg.autoFollowLang;
       } catch { /* ignore malformed config */ }
     }
+    // A language picked for the on-device engine that Deepgram's list does not
+    // offer (Yoruba, Hausa...): auto-detect rather than ask for one it lacks.
+    if (!DEEPGRAM_LANGS.has(language)) language = "multi";
     // Deepgram's auto language detection ("multi") requires nova-3; single
     // languages run on nova-2 (broadest per-language coverage).
     const model = language === "multi" ? "nova-3" : "nova-2";
