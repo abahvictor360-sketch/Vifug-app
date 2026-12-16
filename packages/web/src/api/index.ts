@@ -840,7 +840,7 @@ const app = new Hono()
     await fsp.mkdir(mediaDir(), { recursive: true });
     const slideInputs: {
       heading: string; body: string; backgroundId: string | null;
-      bgColor: string | null; textColor: string | null;
+      bgColor: string | null; textColor: string | null; notes: string | null;
     }[] = [];
     for (const s of parsed.slides) {
       let backgroundId: string | null = null;
@@ -860,6 +860,7 @@ const app = new Hono()
         backgroundId,
         bgColor: s.bgColor,
         textColor: s.textColor,
+        notes: s.notes || null,
       });
     }
 
