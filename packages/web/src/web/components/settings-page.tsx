@@ -42,7 +42,9 @@ import {
   Check,
   Pencil,
   Volume2,
+  Sparkles,
 } from "lucide-react";
+import { VLyricsSettings } from "./vlyrics-settings";
 import {
   SHORTCUT_ACTIONS, comboFromEvent, conflictsFor, formatCombo, resolveShortcuts,
   type ShortcutAction,
@@ -118,7 +120,7 @@ export type ProjectorApi = {
 };
 
 export type SectionId =
-  | "lyrics" | "designer" | "bible" | "presentations" | "streaming" | "timer" | "ai" | "shortcuts" | "general" | "about";
+  | "lyrics" | "designer" | "vlyrics" | "bible" | "presentations" | "streaming" | "timer" | "ai" | "shortcuts" | "general" | "about";
 
 /**
  * Streaming, AI and Shortcuts used to live inside General, which had grown
@@ -128,6 +130,7 @@ export type SectionId =
 const SECTIONS: { id: SectionId; label: string; icon: typeof Music4; hint: string }[] = [
   { id: "lyrics", label: "Lyrics", icon: Music4, hint: "Theme, background & fonts" },
   { id: "designer", label: "Theme designer", icon: Palette, hint: "Text box, fonts & colours" },
+  { id: "vlyrics", label: "VLyrics", icon: Sparkles, hint: "Songs a few words at a time" },
   { id: "bible", label: "Bible", icon: BookOpen, hint: "Versions & scripture look" },
   { id: "presentations", label: "Presentations", icon: MonitorPlay, hint: "Slide look & media defaults" },
   { id: "streaming", label: "Streaming & output", icon: Radio, hint: "NDI, OBS & screens" },
@@ -142,6 +145,7 @@ const SECTIONS: { id: SectionId; label: string; icon: typeof Music4; hint: strin
 const SECTION_TITLES: Record<SectionId, string> = {
   lyrics: "Lyrics",
   designer: "Theme designer",
+  vlyrics: "VLyrics",
   bible: "Bible",
   presentations: "Presentations",
   streaming: "Streaming & output",
@@ -343,6 +347,7 @@ export function SettingsPage({
             {section === "presentations" && (
               <PresentationsSection settings={settings} patchSettings={patchSettings} previewTheme={presentationPreviewTheme} />
             )}
+            {section === "vlyrics" && <VLyricsSettings settings={settings} patchSettings={patchSettings} />}
             {section === "timer" && <TimerSettings settings={settings} patchSettings={patchSettings} />}
             {section === "streaming" && (
               <StreamingSection
