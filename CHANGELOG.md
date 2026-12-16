@@ -7,6 +7,10 @@ GitHub Release with Windows, macOS and Linux artifacts.
 
 ## [Unreleased]
 
+- NEW: **Add-ons: VLyrics, VTheme and Vlume, each an app of its own.** VLyrics plays songs a few words at a time with its own small operator; VTheme is Vifug Studio under its app name; Vlume is the Visuals mixer. Each installs on its own (a desktop installer, or Install app / Add to Home Screen on a phone or tablet) and shares Vifug's songs, themes, media and screens. Started while Vifug runs, an add-on opens inside it; on its own it runs Vifug's server and shows only its own window. **Add-ons** in the top bar (where Studio was) opens, installs or downloads each one, and the site has an Add-ons page.
+- NEW: **Vlume works on its own.** **Show on a screen** in Vlume puts the main screen on a projector or monitor, so visuals run without Vifug's main window; with Vifug running it still mixes under Vifug's words.
+- FIX: **The Visuals clip grid no longer shrinks to its header row** on a short window; the tab scrolls instead.
+
 - NEW: **Visuals on every screen.** Phones and tablets used as screens now show the visuals too: the mix and the beat go through Vifug's server, and every screen keeps time by the server's clock. The Live monitor on the operator screen shows the visuals as the main screen does.
 - NEW: **Visuals keep going when the main window closes.** Autopilot, Follow the music and MIDI move to whichever Vifug window or output on this computer is still open.
 - NEW: **MIDI controllers in Visuals.** Under **MIDI controller**, choose what a control should do, press **Learn**, then press or move it. Pads and keys play clips and columns, stop everything, Tap and Beat 1; knobs and faders set layer and master levels and effect amounts.
