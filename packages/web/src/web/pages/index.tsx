@@ -4,7 +4,7 @@ import {
   Cast,
   Search, Plus, Upload, Music4, Pencil, Trash2, Monitor, MonitorX,
   ChevronLeft, ChevronRight, Square, Ban, Settings2, Repeat, X, Clapperboard,
-  Image as ImageIcon, Radio, Languages, Ear, Check, Link2, Loader2, Rocket,
+  Image as ImageIcon, Radio, Languages, Ear, Check, Palette, Link2, Loader2, Rocket,
   BookOpen, SendHorizontal, Eye, Maximize, PictureInPicture2,
   ListChecks, ArrowUp, ArrowDown, CalendarDays, PlayCircle, GripVertical, History,
   Mic, MicOff, HelpCircle, Mail, Download, MonitorPlay, Volume2, VolumeX, SlidersHorizontal, Circle,
@@ -49,6 +49,8 @@ import { readyDestinations } from "../lib/stream-destinations";
 import { useDesktop } from "../hooks/use-desktop";
 import { useUpdateCheck, DOWNLOAD_PAGE } from "../hooks/use-update-check";
 import { UpdateBanner } from "../components/update-banner";
+import { DesignImport } from "../components/design-import";
+import { openStudio } from "../lib/studio";
 import { CastDialog } from "../components/cast-dialog";
 import { UpdateDialog } from "../components/update-dialog";
 import { useMedia, useUpdateMedia, type MediaItem } from "../hooks/use-media";
@@ -1478,6 +1480,12 @@ export default function OperatorPage() {
         plansLabel={appMode.plansLabel}
       />
       <UpdateBanner update={update} />
+      <DesignImport
+        currentSongId={selectedId}
+        currentSongTitle={full.data?.song.title ?? null}
+        patchSettings={patchSettings}
+        onOpenSong={(id) => cueSong(id)}
+      />
 
       {/*
        * Three columns side by side is the desktop shape and the wrong one on a
@@ -2370,6 +2378,15 @@ function TopBar({
         {!desktop?.onMenuAction && (
           <AppMenu onCheckUpdates={update.checkNow} onOpenMultiview={onOpenMultiview} onCast={onCast} onMedia={onMedia} />
         )}
+        <VButton
+          variant="ghost"
+          size="sm"
+          onClick={openStudio}
+          aria-label="Vifug Studio"
+          title="Vifug Studio: design themes, lyric looks and styled songs in a window of its own"
+        >
+          <Palette className="h-4 w-4" /> <span className="hidden lg:inline">Studio</span>
+        </VButton>
         <VButton variant="ghost" size="sm" onClick={onSettings} aria-label="Settings" title="Settings">
           <Settings2 className="h-4 w-4" /> <span className="hidden lg:inline">Settings</span>
         </VButton>
