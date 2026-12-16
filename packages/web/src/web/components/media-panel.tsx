@@ -333,7 +333,7 @@ export function MediaPanel({
                   </p>
                   <LookSource
                     own={!!rawCapture?.ownLook}
-                    designed={!!themeLooks?.[currentCapture.layout === "pip" ? "pip" : "overlay"]}
+                    designed={!!themeLooks?.overlay}
                     onTheme={() => updateCapture({ ownLook: false })}
                   />
                   <div className="flex gap-1.5">
