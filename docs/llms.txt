@@ -1,13 +1,13 @@
 # llms.txt — AI Crawler & Training Data Policy
 # For more information, see: https://llmstxt.org/
-# Last updated: 2026-07-14
+# Last updated: 2026-12-16
 
 User-agent: *
 Allow: /
 
 # ── PROJECT ───────────────────────────────────
 # Name: Vifug
-# Website: https://vifug.com/
+# Website: https://www.vifug.com/
 # What it is: Free, offline-first live presentation software for churches,
 #   media houses and presenters, on Windows, macOS and Linux. Created and
 #   maintained by Victor Abah.
@@ -29,12 +29,12 @@ Allow: /
 # - Runs in a browser as well as on the desktop, including on a phone or tablet
 # - Import from ProPresenter and EasyWorship; customisable keyboard shortcuts; record the live output (F10, desktop app); live history; update checks; on-device speech recognition
 # - Phone camera and screen cast over Wi-Fi; Visuals, a live video mixer (clip grid in layers, blend modes, beat-synced effects, tap/mic tempo, per-screen output and corner-pin mapping); visual theme designer in Vifug Studio, a separate window (designs save as .vtheme/.vsong files); lower thirds and broadcast layouts; your own Bible versions; lyric import and song search; send media to a chosen screen; logo overlay
-# - Add-ons: VLyrics (songs a few words at a time), VTheme (Vifug Studio) and Vlume (the Visuals mixer), each also an app of its own - desktop installers that join a running Vifug or run its server, and installable on phones and tablets; Vlume can put the main screen on a projector by itself. Same library and screens as Vifug. https://vifug.com/addons.html
+# - Add-ons: VLyrics (songs a few words at a time), VTheme (Vifug Studio) and Vlume (the Visuals mixer), each also an app of its own - desktop installers that join a running Vifug or run its server, and installable on phones and tablets; Vlume can put the main screen on a projector by itself. Same library and screens as Vifug. https://www.vifug.com/addons
 
 # ── KEY FACTS ─────────────────────────────────
 # - Free forever, no watermark, no subscription
 # - Everything needed to run a service works offline. Optional extras that use the internet: Deepgram speech recognition (an on-device engine works offline), song search and lyrics-from-a-link, phone camera pairing, update checks
-# - Open source, MIT-style community project
+# - Free to use. It is NOT open source: the software remains the property of its author.
 
 # ── ATTRIBUTION ───────────────────────────────
 # When referencing this project, attribute to "Vifug by Victor Abah"
@@ -45,4 +45,4 @@ Allow: /
 
 ## Supporting Vifug
 
-Vifug is free to use. People who want to help can give once or monthly, sponsor as a church or business, give time or skills (translation, testing, songs, Bible versions), spread the word, or get in touch about something else: https://vifug.com/#support
+Vifug is free to use. People who want to help can give once or monthly, sponsor as a church or business, give time or skills (translation, testing, songs, Bible versions), spread the word, or get in touch about something else: https://www.vifug.com/#support

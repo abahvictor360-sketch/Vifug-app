@@ -12,9 +12,9 @@
 </script>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Vifug - Free live presentation software for churches, media houses and presenters</title>
-<meta name="description" content="Free, offline-first live presentation software for churches, media houses and presenters: lyrics, an offline Bible, projector output, OBS/NDI streaming and AI auto-follow. Free for Windows, macOS and Linux." />
-<link rel="canonical" href="https://vifug.com/" />
+<title>Vifug: free presentation software for churches and live events</title>
+<meta name="description" content="Free presentation software for churches and live events: song lyrics, Bible verses, slides and cameras on screen, streamed to YouTube. Works offline." />
+<link rel="canonical" href="https://www.vifug.com/" />
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
 <meta name="theme-color" content="#080a0f" />
 <meta name="author" content="Victor Abah" />
@@ -22,8 +22,8 @@
 <meta property="og:title" content="Vifug - put the Word on the screen" />
 <meta property="og:description" content="Free, offline-first live presentation software for churches, media houses and presenters. Preview→Live workflow, an offline Bible, native NDI output." />
 <meta property="og:type" content="website" />
-<meta property="og:url" content="https://vifug.com/" />
-<meta property="og:image" content="https://vifug.com/og-image.png" />
+<meta property="og:url" content="https://www.vifug.com/" />
+<meta property="og:image" content="https://www.vifug.com/og-image.png" />
 <meta property="og:image:width" content="1024" />
 <meta property="og:image:height" content="1024" />
 <meta property="og:site_name" content="Vifug" />
@@ -32,7 +32,7 @@
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Vifug - put the Word on the screen" />
 <meta name="twitter:description" content="Free, offline-first live presentation software for churches, media houses and presenters. Preview→Live workflow, an offline Bible, native NDI output." />
-<meta name="twitter:image" content="https://vifug.com/og-image.png" />
+<meta name="twitter:image" content="https://www.vifug.com/og-image.png" />
 
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23a3e635'/%3E%3Cg fill='none' stroke='%23080a0f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' transform='translate(3.4 3.4) scale(0.72)'%3E%3Cpath d='M9 18V5l12-2v13'/%3E%3Cpath d='m9 9 12-2'/%3E%3Ccircle cx='6' cy='18' r='3'/%3E%3Ccircle cx='18' cy='16' r='3'/%3E%3C/g%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -42,24 +42,55 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.vifug.com/#org",
+      "name": "Vifug",
+      "url": "https://www.vifug.com/",
+      "logo": "https://www.vifug.com/og-image.png",
+      "email": "contact@vifug.com",
+      "founder": {
+        "@type": "Person",
+        "name": "Victor Abah"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.vifug.com/#site",
+      "name": "Vifug",
+      "url": "https://www.vifug.com/",
+      "publisher": {
+        "@id": "https://www.vifug.com/#org"
+      },
+      "inLanguage": "en"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   "name": "Vifug",
   "applicationCategory": "MultimediaApplication",
   "operatingSystem": "Windows, macOS, Linux",
   "description": "Free, offline-first live presentation software for churches, media houses and presenters: song lyrics, an offline Bible, projector output, OBS/NDI streaming, AI auto-follow and a phone remote.",
-  "url": "https://vifug.com/",
-  "downloadUrl": "https://github.com/abahvictor360-sketch/vifug-lyrics/releases/latest",
-  "softwareVersion": "latest",
-  "image": "https://vifug.com/og-image.png",
+  "url": "https://www.vifug.com/",
+  "downloadUrl": "https://github.com/Letvicdoit/vifug-lyrics/releases/latest",
+  "image": "https://www.vifug.com/og-image.png",
   "author": {
     "@type": "Person",
     "name": "Victor Abah",
-    "url": "https://vifug.com/"
+    "url": "https://www.vifug.com/"
   },
   "offers": {
     "@type": "Offer",
     "price": "0",
     "priceCurrency": "USD"
+  },
+  "publisher": {
+    "@id": "https://www.vifug.com/#org"
   }
 }
 </script>
@@ -71,52 +102,90 @@
     {
       "@type": "Question",
       "name": "Is Vifug really free?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Yes - free to download and use, no watermark and no subscription. No licence fee, no per-seat cost." }
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes - free to download and use, no watermark and no subscription. No licence fee, no per-seat cost."
+      }
     },
     {
       "@type": "Question",
       "name": "Can I use Vifug outside church?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Yes. On first launch you choose what it is for: Church, Media & entertainment, or Presentations only. Outside church the Bible and the hymn library are hidden and you start with a few public-domain songs. Nothing is deleted, so you can switch back to Church in Settings any time." }
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. On first launch you choose what it is for: Church, Media & entertainment, or Presentations only. Outside church the Bible and the hymn library are hidden and you start with a few public-domain songs. Nothing is deleted, so you can switch back to Church in Settings any time."
+      }
     },
     {
       "@type": "Question",
       "name": "Does it work without internet?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Everything you need to run a service works offline: songs, the whole Bible, themes, slides, your settings, the projector, the stage display and the phone remote on your own Wi-Fi. Church Wi-Fi going down will never take your lyrics down. A few optional extras do use the internet: Deepgram speech recognition for AI auto-follow (the on-device engine works offline once its model is downloaded), searching for a song or importing lyrics from a link, pairing a phone camera, and checking for updates." }
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Everything you need to run a service works offline: songs, the whole Bible, themes, slides, your settings, the projector, the stage display and the phone remote on your own Wi-Fi. Church Wi-Fi going down will never take your lyrics down. A few optional extras do use the internet: Deepgram speech recognition for AI auto-follow (the on-device engine works offline once its model is downloaded), searching for a song or importing lyrics from a link, pairing a phone camera, and checking for updates."
+      }
     },
     {
       "@type": "Question",
       "name": "Do I have to install anything?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Not to try it. Vifug also runs in a browser at app.vifug.com - the same operator screen, projector, stage display and phone remote, with nothing to install. Install the desktop app for Sunday: it works with no internet at all and sends NDI straight onto your network." }
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not to try it. Vifug also runs in a browser at app.vifug.com - the same operator screen, projector, stage display and phone remote, with nothing to install. Install the desktop app for Sunday: it works with no internet at all and sends NDI straight onto your network."
+      }
     },
     {
       "@type": "Question",
       "name": "Which platforms are supported?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Windows (installer), macOS (DMG) and Linux (AppImage)." }
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Windows (installer), macOS (DMG) and Linux (AppImage)."
+      }
     },
     {
       "@type": "Question",
       "name": "Does AI auto-follow find a verse I only paraphrase?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Besides a reference read out (\"John three sixteen\") and a verse quoted word for word, Vifug ranks the verses that share the key words of what was said and offers the best match with a confidence figure; it waits until the same verse stays on top so the preview does not flicker. You choose, for each of the three, whether it goes to Preview or straight to the live screen. For wording that shares no words with the verse, an optional on-device AI model (a one-time download of about 23 MB, then offline) matches by meaning instead. It is a guess either way, which is why the confidence is always shown." }
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Besides a reference read out (\"John three sixteen\") and a verse quoted word for word, Vifug ranks the verses that share the key words of what was said and offers the best match with a confidence figure; it waits until the same verse stays on top so the preview does not flicker. You choose, for each of the three, whether it goes to Preview or straight to the live screen. For wording that shares no words with the verse, an optional on-device AI model (a one-time download of about 23 MB, then offline) matches by meaning instead. It is a guess either way, which is why the confidence is always shown."
+      }
     },
     {
       "@type": "Question",
       "name": "Can I use my phone as a camera?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Yes. In the capture picker, scan the QR code with the phone and tap Send my camera (or share a computer's screen). It then works like any other camera: full screen, under lyrics, or beside scripture. The picture travels directly between the devices over your Wi-Fi; only the pairing uses the internet, because phones only allow their camera on a secure page." }
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. In the capture picker, scan the QR code with the phone and tap Send my camera (or share a computer's screen). It then works like any other camera: full screen, under lyrics, or beside scripture. The picture travels directly between the devices over your Wi-Fi; only the pairing uses the internet, because phones only allow their camera on a secure page."
+      }
     },
     {
       "@type": "Question",
       "name": "How do I set up AI auto-follow?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Pick an engine in Settings > AI auto-follow. Deepgram is fast and needs a free key. On this machine runs a Whisper speech model on your own computer: no key, no account, and once the model is downloaded no internet, slower and rougher than Deepgram. It has a setting for accented English, a language picker, and lets you choose any Whisper model from Hugging Face. In a browser, the Deepgram key you paste in is kept in that browser only and is never sent to or shared by Vifug's server." }
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Pick an engine in Settings > AI auto-follow. Deepgram is fast and needs a free key. On this machine runs a Whisper speech model on your own computer: no key, no account, and once the model is downloaded no internet, slower and rougher than Deepgram. It has a setting for accented English, a language picker, and lets you choose any Whisper model from Hugging Face. In a browser, the Deepgram key you paste in is kept in that browser only and is never sent to or shared by Vifug's server."
+      }
     },
     {
       "@type": "Question",
       "name": "How do I get lyrics into OBS or NDI?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Enable native NDI in Settings, Streaming and output, or add the stream URL as a Browser source in OBS (1920x1080, transparent)." }
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Enable native NDI in Settings, Streaming and output, or add the stream URL as a Browser source in OBS (1920x1080, transparent)."
+      }
     },
     {
       "@type": "Question",
       "name": "Can I import my ProPresenter library?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Yes - .pro6 files import directly (plus best-effort .pro), and plain .txt / .docx lyrics are auto-detected into verses and choruses." }
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes - .pro6 files import directly (plus best-effort .pro), and plain .txt / .docx lyrics are auto-detected into verses and choruses."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are VLyrics, VTheme and Vlume?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "They are free add-ons to Vifug, each also an app of its own. VLyrics plays a song a few words at a time like a lyric video, with ready styles or your own. VTheme is the theme designer, for themes, lyric looks and songs with their own look. Vlume is a live video mixer: layers of clips and moving backgrounds, effects on the beat, MIDI controllers and mapping for LED walls. They use Vifug's songs, themes, media and screens, and install on Windows, macOS and Linux from the Add-ons page."
+      }
     }
   ]
 }
@@ -577,9 +646,9 @@
         <a href="#workflow">Preview → Live</a>
         <a href="#streaming">Streaming &amp; NDI</a>
         <a href="#faq">FAQ</a>
-        <a href="download.html">Download</a>
+        <a href="/download">Download</a>
         <a href="#addons">Add-ons</a>
-        <a href="guide.html">Guide</a>
+        <a href="/guide">Guide</a>
         <a href="#support">Support</a>
         <a href="#contact">Contact</a>
       </div>
@@ -587,7 +656,7 @@
         <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
-        <a class="btn btn-live" href="download.html">Download free</a>
+        <a class="btn btn-live" href="/download">Download free</a>
       </div>
     </nav>
     <div class="mobile-menu" id="mobile-menu">
@@ -596,7 +665,7 @@
       <a href="#streaming">Streaming &amp; NDI</a>
       <a href="#addons">Add-ons</a>
       <a href="#faq">FAQ</a>
-      <a href="guide.html">Guide</a>
+      <a href="/guide">Guide</a>
       <a href="#support">Support</a>
       <a href="#contact">Contact</a>
     </div>
@@ -619,7 +688,7 @@
         <b>No internet, no subscription, no watermark.</b>
       </p>
       <div class="dl-row">
-        <a class="btn btn-live btn-lg" href="download.html">
+        <a class="btn btn-live btn-lg" href="/download">
           <svg class="os" viewBox="0 0 24 24"><path d="M12 3v10m0 0 4-4m-4 4-4-4M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           Download Vifug
         </a>
@@ -779,14 +848,15 @@
       <details><summary>Can I modify it or build my own version?</summary><div class="a">Vifug is free to <em>use</em>, but it is not open source - the software remains the property of its author, and copying, modifying or redistributing it needs written permission. That permission is often given freely for reasonable requests, so <a href="#contact">just ask</a>.</div></details>
       <details><summary>Can I use Vifug outside church?</summary><div class="a">Yes. On first launch you choose what it is for: Church, Media &amp; entertainment, or Presentations only. Outside church the Bible and the hymn library are hidden and you start with a few public-domain songs, with the same projector, screens, capture and streaming tools. Nothing is deleted, so you can switch back to Church in Settings any time.</div></details>
       <details><summary>Does it work without internet?</summary><div class="a">Everything you need to run a service works offline: songs, the whole Bible, themes, slides, your settings, the projector, the stage display and the phone remote on your own Wi-Fi. Church Wi-Fi going down will never take your lyrics down. A few optional extras do use the internet: Deepgram speech recognition for AI auto-follow (the on-device engine works offline once its model is downloaded), searching for a song or importing lyrics from a link, pairing a phone camera, and checking for updates.</div></details>
-      <details><summary>Do I have to install anything?</summary><div class="a">Not to try it. Vifug also runs in a browser at <a href="https://app.vifug.com" target="_blank" rel="noreferrer">app.vifug.com</a> - the same operator screen, projector, stage display and phone remote, with nothing to install and no need for the devices to share a Wi-Fi network. Install the desktop app for Sunday: it works with no internet at all and sends NDI straight onto your network. <a href="guide.html#hosted">Chapter 15 of the guide</a> sets out what differs.</div></details>
-      <details><summary>Which platforms are supported?</summary><div class="a">Windows (installer), macOS (DMG) and Linux (AppImage). All three are on the <a href="download.html">download page</a>, with the first-run steps for each.</div></details>
+      <details><summary>Do I have to install anything?</summary><div class="a">Not to try it. Vifug also runs in a browser at <a href="https://app.vifug.com" target="_blank" rel="noreferrer">app.vifug.com</a> - the same operator screen, projector, stage display and phone remote, with nothing to install and no need for the devices to share a Wi-Fi network. Install the desktop app for Sunday: it works with no internet at all and sends NDI straight onto your network. <a href="/guide#hosted">Chapter 15 of the guide</a> sets out what differs.</div></details>
+      <details><summary>Which platforms are supported?</summary><div class="a">Windows (installer), macOS (DMG) and Linux (AppImage). All three are on the <a href="/download">download page</a>, with the first-run steps for each.</div></details>
       <details><summary>Does AI auto-follow find a verse I only paraphrase?</summary><div class="a">Yes. Besides a reference read out (&ldquo;John three sixteen&rdquo;) and a verse quoted word for word, Vifug ranks the verses that share the key words of what was said and offers the best match with a confidence figure; it waits until the same verse stays on top so the preview does not flicker. You choose, for each of the three, whether it goes to Preview or straight to the live screen. For wording that shares no words with the verse, an optional on-device AI model (a one-time download of about 23&nbsp;MB, then offline) matches by meaning instead. It is a guess either way, which is why the confidence is always shown.</div></details>
       <details><summary>Can I use my phone as a camera?</summary><div class="a">Yes. In the capture picker, scan the QR code with the phone and tap Send my camera (or share a computer's screen). It then works like any other camera: full screen, under lyrics, or beside scripture. The picture travels directly between the devices over your Wi-Fi; only the pairing uses the internet, because phones only allow their camera on a secure page.</div></details>
-      <details><summary>How do I set up AI auto-follow?</summary><div class="a">Pick an engine in Settings → AI auto-follow. <b>Deepgram</b> is fast and needs a free key: follow the <a href="deepgram-api-key.html">Deepgram API key guide</a> and paste it in. <b>On this machine</b> runs a Whisper speech model on your own computer: no key, no account, and once the model is downloaded no internet, slower and rougher than Deepgram. It has a setting for accented English, a language picker, and lets you choose any Whisper model from Hugging Face. In a browser, the Deepgram key you paste in is kept in that browser only and is never sent to or shared by Vifug's server.</div></details>
-      <details><summary>How do I get lyrics into OBS or NDI?</summary><div class="a">Enable native NDI in Settings → Streaming &amp; output, or add the stream URL as a Browser source in OBS (1920×1080, transparent). Full walkthrough in the <a href="guide.html#streaming">streaming chapter of the guide</a>.</div></details>
-      <details><summary>The stage display or phone remote will not load on my phone</summary><div class="a">Windows blocks incoming connections to new programs by default, silently - the page just times out. Open <b>Settings → Streaming &amp; output</b> in the app and press <b>Allow through the firewall</b>. Full walkthrough in the <a href="guide.html#firewall">guide chapter on letting phones connect</a>.</div></details>
+      <details><summary>How do I set up AI auto-follow?</summary><div class="a">Pick an engine in Settings → AI auto-follow. <b>Deepgram</b> is fast and needs a free key: follow the <a href="/deepgram-api-key">Deepgram API key guide</a> and paste it in. <b>On this machine</b> runs a Whisper speech model on your own computer: no key, no account, and once the model is downloaded no internet, slower and rougher than Deepgram. It has a setting for accented English, a language picker, and lets you choose any Whisper model from Hugging Face. In a browser, the Deepgram key you paste in is kept in that browser only and is never sent to or shared by Vifug's server.</div></details>
+      <details><summary>How do I get lyrics into OBS or NDI?</summary><div class="a">Enable native NDI in Settings → Streaming &amp; output, or add the stream URL as a Browser source in OBS (1920×1080, transparent). Full walkthrough in the <a href="/guide#streaming">streaming chapter of the guide</a>.</div></details>
+      <details><summary>The stage display or phone remote will not load on my phone</summary><div class="a">Windows blocks incoming connections to new programs by default, silently - the page just times out. Open <b>Settings → Streaming &amp; output</b> in the app and press <b>Allow through the firewall</b>. Full walkthrough in the <a href="/guide#firewall">guide chapter on letting phones connect</a>.</div></details>
       <details><summary>Can I import my ProPresenter library?</summary><div class="a">Yes - .pro6 files import directly (plus best-effort .pro), and plain .txt / .docx lyrics are auto-detected into verses and choruses.</div></details>
+      <details><summary>What are VLyrics, VTheme and Vlume?</summary><div class="a">They are free add-ons to Vifug, each also an app of its own. VLyrics plays a song a few words at a time like a lyric video, with ready styles or your own. VTheme is the theme designer, for themes, lyric looks and songs with their own look. Vlume is a live video mixer: layers of clips and moving backgrounds, effects on the beat, MIDI controllers and mapping for LED walls. They use Vifug's songs, themes, media and screens, and install on Windows, macOS and Linux from the Add-ons page.</div></details>
     </div>
   </div>
 </section>
@@ -950,11 +1020,11 @@
         <p class="lad-blurb">Play any song like a lyric video. Five ready styles, or build your own, then tap along or let the tempo move the words on.</p>
         <p class="lad-label">Download VLyrics</p>
         <div class="lad-dl">
-          <a class="btn lad-btn" data-os="windows" href="https://github.com/abahvictor360-sketch/vifug-lyrics/releases/latest/download/VLyrics-Windows-Setup.exe">Windows</a>
-          <a class="btn lad-btn" data-os="mac" href="https://github.com/abahvictor360-sketch/vifug-lyrics/releases/latest/download/VLyrics-Mac-Installer.dmg">Mac</a>
-          <a class="btn lad-btn" data-os="linux" href="https://github.com/abahvictor360-sketch/vifug-lyrics/releases/latest/download/VLyrics-Linux.AppImage">Linux</a>
+          <a class="btn lad-btn" data-os="windows" href="https://github.com/Letvicdoit/vifug-lyrics/releases/latest/download/VLyrics-Windows-Setup.exe">Windows</a>
+          <a class="btn lad-btn" data-os="mac" href="https://github.com/Letvicdoit/vifug-lyrics/releases/latest/download/VLyrics-Mac-Installer.dmg">Mac</a>
+          <a class="btn lad-btn" data-os="linux" href="https://github.com/Letvicdoit/vifug-lyrics/releases/latest/download/VLyrics-Linux.AppImage">Linux</a>
         </div>
-        <a class="lad-more" href="addons.html#vlyrics">More about VLyrics →</a>
+        <a class="lad-more" href="/addons#vlyrics">More about VLyrics →</a>
       </article>
       <article class="lad-card" style="--c:#a78bfa" data-aos="fade-up" data-aos-delay="80">
         <div class="lad-top">
@@ -964,11 +1034,11 @@
         <p class="lad-blurb">Vifug Studio as an app of its own: themes, VLyrics styles and songs with their own look, saved as files you can carry anywhere.</p>
         <p class="lad-label">Download VTheme</p>
         <div class="lad-dl">
-          <a class="btn lad-btn" data-os="windows" href="https://github.com/abahvictor360-sketch/vifug-lyrics/releases/latest/download/VTheme-Windows-Setup.exe">Windows</a>
-          <a class="btn lad-btn" data-os="mac" href="https://github.com/abahvictor360-sketch/vifug-lyrics/releases/latest/download/VTheme-Mac-Installer.dmg">Mac</a>
-          <a class="btn lad-btn" data-os="linux" href="https://github.com/abahvictor360-sketch/vifug-lyrics/releases/latest/download/VTheme-Linux.AppImage">Linux</a>
+          <a class="btn lad-btn" data-os="windows" href="https://github.com/Letvicdoit/vifug-lyrics/releases/latest/download/VTheme-Windows-Setup.exe">Windows</a>
+          <a class="btn lad-btn" data-os="mac" href="https://github.com/Letvicdoit/vifug-lyrics/releases/latest/download/VTheme-Mac-Installer.dmg">Mac</a>
+          <a class="btn lad-btn" data-os="linux" href="https://github.com/Letvicdoit/vifug-lyrics/releases/latest/download/VTheme-Linux.AppImage">Linux</a>
         </div>
-        <a class="lad-more" href="addons.html#vtheme">More about VTheme →</a>
+        <a class="lad-more" href="/addons#vtheme">More about VTheme →</a>
       </article>
       <article class="lad-card" style="--c:#22d3ee" data-aos="fade-up" data-aos-delay="160">
         <div class="lad-top">
@@ -978,14 +1048,14 @@
         <p class="lad-blurb">A video mixer for your screens: clips in layers, beat-synced effects and MIDI. Shows on a projector by itself, or under Vifug's words.</p>
         <p class="lad-label">Download Vlume</p>
         <div class="lad-dl">
-          <a class="btn lad-btn" data-os="windows" href="https://github.com/abahvictor360-sketch/vifug-lyrics/releases/latest/download/Vlume-Windows-Setup.exe">Windows</a>
-          <a class="btn lad-btn" data-os="mac" href="https://github.com/abahvictor360-sketch/vifug-lyrics/releases/latest/download/Vlume-Mac-Installer.dmg">Mac</a>
-          <a class="btn lad-btn" data-os="linux" href="https://github.com/abahvictor360-sketch/vifug-lyrics/releases/latest/download/Vlume-Linux.AppImage">Linux</a>
+          <a class="btn lad-btn" data-os="windows" href="https://github.com/Letvicdoit/vifug-lyrics/releases/latest/download/Vlume-Windows-Setup.exe">Windows</a>
+          <a class="btn lad-btn" data-os="mac" href="https://github.com/Letvicdoit/vifug-lyrics/releases/latest/download/Vlume-Mac-Installer.dmg">Mac</a>
+          <a class="btn lad-btn" data-os="linux" href="https://github.com/Letvicdoit/vifug-lyrics/releases/latest/download/Vlume-Linux.AppImage">Linux</a>
         </div>
-        <a class="lad-more" href="addons.html#vlume">More about Vlume →</a>
+        <a class="lad-more" href="/addons#vlume">More about Vlume →</a>
       </article>
     </div>
-    <p class="lad-foot" data-aos="fade-up">Free for Windows, macOS and Linux, and installable on phones and tablets. <a href="addons.html">See all add-ons and how to install them</a></p>
+    <p class="lad-foot" data-aos="fade-up">Free for Windows, macOS and Linux, and installable on phones and tablets. <a href="/addons">See all add-ons and how to install them</a></p>
   </div>
 </section>
 
@@ -996,8 +1066,8 @@
     <h2 data-aos="fade-up" data-aos-delay="60">Your next service, one download away</h2>
     <p data-aos="fade-up" data-aos-delay="120">Free forever, for churches, media houses and presenters. Windows, macOS and Linux - with the whole library already inside.</p>
     <div class="dl-row" style="justify-content:center" data-aos="fade-up" data-aos-delay="180">
-      <a class="btn btn-live btn-lg" href="download.html">Download Vifug</a>
-      <a class="btn btn-lg" href="guide.html">Read the guide</a>
+      <a class="btn btn-live btn-lg" href="/download">Download Vifug</a>
+      <a class="btn btn-lg" href="/guide">Read the guide</a>
       <a class="btn btn-lg" href="#addons">Get the add-ons</a>
     </div>
   </div>
@@ -1026,7 +1096,7 @@
         Made by Victor Abah
       </p>
       <div class="about-links">
-        <a href="guide.html">
+        <a href="/guide">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
           Read the guide
         </a>
@@ -1047,10 +1117,10 @@
   <div class="wrap foot">
     <span>© <span id="year"></span> Vifug · Free live presentation software · Made by Victor Abah · All rights reserved</span>
     <nav class="foot-links">
-      <a href="download.html">Download</a>
-      <a href="addons.html">Add-ons</a>
-      <a href="guide.html">Guide</a>
-      <a href="contact.html">Contact</a>
+      <a href="/download">Download</a>
+      <a href="/addons">Add-ons</a>
+      <a href="/guide">Guide</a>
+      <a href="/contact">Contact</a>
       <a href="#support">Support us</a>
     </nav>
   </div>
@@ -1192,13 +1262,13 @@
     var shareMsg = document.getElementById("sup-share-msg");
     if (share) {
       share.addEventListener("click", async function () {
-        var data = { title: "Vifug", text: "Free live presentation software for churches, media houses and presenters - lyrics, an offline Bible, projector and streaming output.", url: "https://vifug.com" };
+        var data = { title: "Vifug", text: "Free live presentation software for churches, media houses and presenters - lyrics, an offline Bible, projector and streaming output.", url: "https://www.vifug.com" };
         try {
           if (navigator.share) { await navigator.share(data); return; }
           await navigator.clipboard.writeText(data.url);
           shareMsg.textContent = "Link copied - paste it to a church or media team you know.";
         } catch (err) {
-          shareMsg.textContent = "Share this link: https://vifug.com";
+          shareMsg.textContent = "Share this link: https://www.vifug.com";
         }
       });
     }
@@ -1206,7 +1276,7 @@
 
   // Label only: which version the download page will hand you. The hero button
   // goes to that page rather than to a file, so a failure here costs nothing.
-  fetch("https://api.github.com/repos/abahvictor360-sketch/vifug-lyrics/releases/latest")
+  fetch("https://api.github.com/repos/Letvicdoit/vifug-lyrics/releases/latest")
     .then((r) => (r.ok ? r.json() : null))
     .then((rel) => {
       if (!rel || !Array.isArray(rel.assets)) return;
