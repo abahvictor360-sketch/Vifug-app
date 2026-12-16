@@ -3,7 +3,6 @@ import { AnnouncementTicker } from "./announcement-ticker";
 import { TimerOverlay } from "./timer-overlay";
 import { SafeGuide } from "./safe-guide";
 import { LogoOverlay } from "./logo-overlay";
-import { CaptureStage } from "./capture-stage";
 import { useLiveState } from "../hooks/use-live";
 import { useSettings } from "../hooks/use-settings";
 import { usePublishAudioOutput } from "../hooks/use-audio-output";
@@ -12,7 +11,10 @@ import { useWakeLock } from "../hooks/use-wake-lock";
 import { canvasScale, parseOutputCanvas } from "../lib/output-canvas";
 import { MAIN_SCREEN, screenThemeFor } from "../lib/screens";
 import { useScreenTheme } from "../hooks/use-screen-theme";
-import { MappedOutput, VisualsStage } from "./visuals-stage";
+import { MappedOutput } from "./visuals-stage";
+import { ScreenPicture } from "./screen-picture";
+import { getDesktopAPI } from "../lib/desktop";
+import { VisualsEngine } from "./visuals-engine";
 import { useVisualsDeck } from "../lib/visuals-bus";
 import { outputFor } from "../lib/visuals";
 
@@ -146,28 +148,16 @@ export function LiveOutput({
    * nameplate over a camera feed and the announcement bar move together and
    * keep their proportions, instead of each sizing itself against the screen.
    */
-  /*
-   * Visuals: this screen shows the words alone (as before), the visuals alone,
-   * the visuals behind the words, or the words mixed in as a layer. Over the
-   * visuals the slide draws only its words, so its own background does not
-   * cover them.
-   */
-  const deck = useVisualsDeck(settings?.visuals);
-  const vout = outputFor(deck, screenId);
-  const vmode = deck ? vout.mode : "words";
-  const wordsState = useMemo(
-    () => (vmode === "both" || vmode === "layer" ? { ...state, theme: { ...state.theme, wordsOnly: true } } : state),
-    [state, vmode],
-  );
-  const words =
-    vmode === "visuals" ? null : (
-      <CaptureStage state={wordsState} scale={!!canvas} playAudio={playAudio} micDeviceId={settings?.audio?.inputDeviceId ?? null} />
-    );
+  // Visuals: which part of the mix this screen shows, and how it is mapped.
+  const vout = outputFor(useVisualsDeck(settings?.visuals), screenId);
+  // Run the visuals engine here too, so it carries on if the operator window
+  // closes - but only on this computer: a phone used as a screen has neither
+  // the microphone nor the say over the clips.
+  const onThisComputer = !!getDesktopAPI() || /^(localhost|127\.|\[::1\])/.test(window.location.hostname);
 
   const picture = (
     <MappedOutput output={vout}>
-      {deck && vmode !== "words" && <VisualsStage deck={deck} output={vout} words={vmode === "layer" ? words : undefined} />}
-      {vmode !== "layer" && words}
+      <ScreenPicture state={state} screenId={screenId} scale={!!canvas} playAudio={playAudio} micDeviceId={settings?.audio?.inputDeviceId ?? null} />
       {settings?.safeGuide?.output && <SafeGuide theme={state.theme} />}
       <LogoOverlay logo={settings?.logo} hasVideo={!!state.capture} tickerTop={announcement?.enabled && announcement.position === "top"} />
       <TimerOverlay timer={screenTimer} screen="live" tickerTop={announcement?.enabled && announcement.position === "top"} />
@@ -197,6 +187,7 @@ export function LiveOutput({
       onPointerDown={revealControls}
       onMouseMove={revealControls}
     >
+      {onThisComputer && <VisualsEngine micDeviceId={settings?.audio?.inputDeviceId} />}
       {canvas ? (
         <div
           style={{
