@@ -3,7 +3,6 @@ import { AnnouncementTicker } from "./announcement-ticker";
 import { TimerOverlay } from "./timer-overlay";
 import { SafeGuide } from "./safe-guide";
 import { LogoOverlay } from "./logo-overlay";
-import { CaptureStage } from "./capture-stage";
 import { useLiveState } from "../hooks/use-live";
 import { useSettings } from "../hooks/use-settings";
 import { usePublishAudioOutput } from "../hooks/use-audio-output";
@@ -12,6 +11,12 @@ import { useWakeLock } from "../hooks/use-wake-lock";
 import { canvasScale, parseOutputCanvas } from "../lib/output-canvas";
 import { MAIN_SCREEN, screenThemeFor } from "../lib/screens";
 import { useScreenTheme } from "../hooks/use-screen-theme";
+import { MappedOutput } from "./visuals-stage";
+import { ScreenPicture } from "./screen-picture";
+import { getDesktopAPI } from "../lib/desktop";
+import { VisualsEngine } from "./visuals-engine";
+import { useVisualsDeck } from "../lib/visuals-bus";
+import { outputFor } from "../lib/visuals";
 
 /**
  * The live output itself: words, background, announcement bar, nothing else.
@@ -143,9 +148,16 @@ export function LiveOutput({
    * nameplate over a camera feed and the announcement bar move together and
    * keep their proportions, instead of each sizing itself against the screen.
    */
+  // Visuals: which part of the mix this screen shows, and how it is mapped.
+  const vout = outputFor(useVisualsDeck(settings?.visuals), screenId);
+  // Run the visuals engine here too, so it carries on if the operator window
+  // closes - but only on this computer: a phone used as a screen has neither
+  // the microphone nor the say over the clips.
+  const onThisComputer = !!getDesktopAPI() || /^(localhost|127\.|\[::1\])/.test(window.location.hostname);
+
   const picture = (
-    <>
-      <CaptureStage state={state} scale={!!canvas} playAudio={playAudio} micDeviceId={settings?.audio?.inputDeviceId ?? null} />
+    <MappedOutput output={vout}>
+      <ScreenPicture state={state} screenId={screenId} scale={!!canvas} playAudio={playAudio} micDeviceId={settings?.audio?.inputDeviceId ?? null} />
       {settings?.safeGuide?.output && <SafeGuide theme={state.theme} />}
       <LogoOverlay logo={settings?.logo} hasVideo={!!state.capture} tickerTop={announcement?.enabled && announcement.position === "top"} />
       <TimerOverlay timer={screenTimer} screen="live" tickerTop={announcement?.enabled && announcement.position === "top"} />
@@ -158,7 +170,7 @@ export function LiveOutput({
           position={announcement.position}
         />
       )}
-    </>
+    </MappedOutput>
   );
 
   return (
@@ -175,6 +187,7 @@ export function LiveOutput({
       onPointerDown={revealControls}
       onMouseMove={revealControls}
     >
+      {onThisComputer && <VisualsEngine micDeviceId={settings?.audio?.inputDeviceId} />}
       {canvas ? (
         <div
           style={{
