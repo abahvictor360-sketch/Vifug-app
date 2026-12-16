@@ -7,6 +7,8 @@ GitHub Release with Windows, macOS and Linux artifacts.
 
 ## [Unreleased]
 
+- CHANGED: **the website pages are easier for search and answer engines to read.** Pages, the sitemap and llms.txt name the addresses the site serves (`https://www.vifug.com/guide`, not `vifug.com/guide.html`, which only redirected); `tools/sitemap.py` rebuilds the sitemap with real dates and the add-on videos. The home page describes Vifug as an organization and a website for search engines and answers what the add-ons are; the Add-ons and Contact pages describe their apps and contact details the same way. Shorter titles and descriptions, download links straight to the releases, robots.txt names the welcome crawlers, and llms.txt no longer calls Vifug open source.
+
 - FIX: **VLyrics shows the main screen again.** The picture at the top right had shrunk to a thin line once the style gallery made the column tall; the column now scrolls instead.
 - CHANGED: **the home page has an Add-ons section** with VLyrics, VTheme and Vlume, each with Windows, Mac and Linux download buttons (the visitor's own system highlighted) and a link to the Add-ons page; **Add-ons** is in the top menu and next to Download at the bottom.
 
