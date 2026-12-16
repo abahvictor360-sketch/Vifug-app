@@ -566,6 +566,9 @@ function cornerWordsTheme(t: LiveState["theme"], boxW: number): LiveState["theme
     layers: [],
     fontSize: t.fontSize ? t.fontSize * k : t.fontSize,
     textOutline: t.textOutline ? { ...t.textOutline, width: t.textOutline.width * k } : t.textOutline,
+    textShadow: t.textShadow
+      ? { ...t.textShadow, x: t.textShadow.x * k, y: t.textShadow.y * k, blur: t.textShadow.blur * k }
+      : t.textShadow,
   };
 }
 
