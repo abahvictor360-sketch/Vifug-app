@@ -28,7 +28,7 @@ Allow: /
 # - Video backgrounds and clips with sound, played out of a chosen audio device
 # - Runs in a browser as well as on the desktop, including on a phone or tablet
 # - Import from ProPresenter and EasyWorship; customisable keyboard shortcuts; record the live output (F10, desktop app); live history; update checks; on-device speech recognition
-# - Phone camera and screen cast over Wi-Fi; visual theme designer in Vifug Studio, a separate window (designs save as .vtheme/.vsong files); lower thirds and broadcast layouts; your own Bible versions; lyric import and song search; send media to a chosen screen; logo overlay
+# - Phone camera and screen cast over Wi-Fi; Visuals, a live video mixer (clip grid in layers, blend modes, beat-synced effects, tap/mic tempo, per-screen output and corner-pin mapping); visual theme designer in Vifug Studio, a separate window (designs save as .vtheme/.vsong files); lower thirds and broadcast layouts; your own Bible versions; lyric import and song search; send media to a chosen screen; logo overlay
 
 # ── KEY FACTS ─────────────────────────────────
 # - Free forever, no watermark, no subscription

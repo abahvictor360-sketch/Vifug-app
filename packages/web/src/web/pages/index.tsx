@@ -49,6 +49,8 @@ import { readyDestinations } from "../lib/stream-destinations";
 import { useDesktop } from "../hooks/use-desktop";
 import { useUpdateCheck, DOWNLOAD_PAGE } from "../hooks/use-update-check";
 import { UpdateBanner } from "../components/update-banner";
+import { VisualsPanel } from "../components/visuals-panel";
+import { VisualsEngine } from "../components/visuals-engine";
 import { DesignImport } from "../components/design-import";
 import { openStudio } from "../lib/studio";
 import { CastDialog } from "../components/cast-dialog";
@@ -102,7 +104,7 @@ import {
 import { isModalOpen, useDialog } from "../hooks/use-dialog";
 
 /** Operator top-level content mode - the tabs shown in the top bar. */
-type OperatorMode = "lyrics" | "bible" | "presentation" | "media" | "plans" | "history";
+type OperatorMode = "lyrics" | "bible" | "presentation" | "media" | "visuals" | "plans" | "history";
 
 
 /**
@@ -1320,7 +1322,7 @@ export default function OperatorPage() {
   const allSongsForVoice = useSongList("");
   const presentationsForVoice = usePresentationList();
   const tabLabel: Record<OperatorMode, string> = {
-    lyrics: "Lyrics", bible: "Bible", presentation: "Presentations", media: "Media", plans: "Service plan", history: "History",
+    lyrics: "Lyrics", bible: "Bible", presentation: "Presentations", media: "Media", visuals: "Visuals", plans: "Service plan", history: "History",
   };
   // Read the words off pictures in the background so "look for the welcome flyer" can find one by what it says.
   const voiceOn = settings?.autoFollowAppCommands ?? true;
@@ -1480,6 +1482,7 @@ export default function OperatorPage() {
         plansLabel={appMode.plansLabel}
       />
       <UpdateBanner update={update} />
+      <VisualsEngine micDeviceId={settings?.audio?.inputDeviceId} />
       <DesignImport
         currentSongId={selectedId}
         currentSongTitle={full.data?.song.title ?? null}
@@ -1583,7 +1586,9 @@ export default function OperatorPage() {
 
         {/* CENTER: arrangement / slide grid OR Bible browser - mode tabs now live in the top bar */}
         <main className="flex min-h-[60vh] min-w-0 flex-1 flex-col lg:min-h-0">
-          {mode === "history" ? (
+          {mode === "visuals" ? (
+            <VisualsPanel onOpenSettings={() => { setSettingsSection("visuals"); setSettingsOpen(true); }} />
+          ) : mode === "history" ? (
             <HistoryPanel entries={history} onRecall={recallHistory} onClear={() => setHistory(clearHistory())} />
           ) : mode === "plans" ? (
             <PlansPanel onCueSong={cueSong} onCueScripture={cueScripture} />
@@ -1687,7 +1692,7 @@ export default function OperatorPage() {
                     <Eye className="h-3.5 w-3.5" /> Preview
                   </span>
                   <span className="flex items-center gap-2 text-[11px] text-[var(--v-text-faint)]">
-                    {mode === "bible" ? "Scripture" : mode === "presentation" ? "Slides" : mode === "media" ? "Media" : "Lyrics"}
+                    {mode === "bible" ? "Scripture" : mode === "presentation" ? "Slides" : mode === "media" ? "Media" : mode === "visuals" ? "Visuals" : "Lyrics"}
                     <SendToMultiview
                       compact
                       disabled={!pendingCapture && !stage.previewSlide}
@@ -2294,6 +2299,7 @@ const MODE_TABS: { id: OperatorMode; label: string; icon: typeof Music4 }[] = [
   { id: "bible", label: "Bible", icon: BookOpen },
   { id: "presentation", label: "Presentations", icon: MonitorPlay },
   { id: "media", label: "Media", icon: ImageIcon },
+  { id: "visuals", label: "Visuals", icon: Clapperboard },
   { id: "plans", label: "Plans", icon: ListChecks },
   { id: "history", label: "History", icon: History },
 ];

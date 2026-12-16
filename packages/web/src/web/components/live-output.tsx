@@ -12,6 +12,9 @@ import { useWakeLock } from "../hooks/use-wake-lock";
 import { canvasScale, parseOutputCanvas } from "../lib/output-canvas";
 import { MAIN_SCREEN, screenThemeFor } from "../lib/screens";
 import { useScreenTheme } from "../hooks/use-screen-theme";
+import { MappedOutput, VisualsStage } from "./visuals-stage";
+import { useVisualsDeck } from "../lib/visuals-bus";
+import { outputFor } from "../lib/visuals";
 
 /**
  * The live output itself: words, background, announcement bar, nothing else.
@@ -143,9 +146,28 @@ export function LiveOutput({
    * nameplate over a camera feed and the announcement bar move together and
    * keep their proportions, instead of each sizing itself against the screen.
    */
+  /*
+   * Visuals: this screen shows the words alone (as before), the visuals alone,
+   * the visuals behind the words, or the words mixed in as a layer. Over the
+   * visuals the slide draws only its words, so its own background does not
+   * cover them.
+   */
+  const deck = useVisualsDeck(settings?.visuals);
+  const vout = outputFor(deck, screenId);
+  const vmode = deck ? vout.mode : "words";
+  const wordsState = useMemo(
+    () => (vmode === "both" || vmode === "layer" ? { ...state, theme: { ...state.theme, wordsOnly: true } } : state),
+    [state, vmode],
+  );
+  const words =
+    vmode === "visuals" ? null : (
+      <CaptureStage state={wordsState} scale={!!canvas} playAudio={playAudio} micDeviceId={settings?.audio?.inputDeviceId ?? null} />
+    );
+
   const picture = (
-    <>
-      <CaptureStage state={state} scale={!!canvas} playAudio={playAudio} micDeviceId={settings?.audio?.inputDeviceId ?? null} />
+    <MappedOutput output={vout}>
+      {deck && vmode !== "words" && <VisualsStage deck={deck} output={vout} words={vmode === "layer" ? words : undefined} />}
+      {vmode !== "layer" && words}
       {settings?.safeGuide?.output && <SafeGuide theme={state.theme} />}
       <LogoOverlay logo={settings?.logo} hasVideo={!!state.capture} tickerTop={announcement?.enabled && announcement.position === "top"} />
       <TimerOverlay timer={screenTimer} screen="live" tickerTop={announcement?.enabled && announcement.position === "top"} />
@@ -158,7 +180,7 @@ export function LiveOutput({
           position={announcement.position}
         />
       )}
-    </>
+    </MappedOutput>
   );
 
   return (
