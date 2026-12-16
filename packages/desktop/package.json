@@ -7,7 +7,7 @@
   "author": "Victor Abah <abahvictor360@gmail.com> (https://github.com/abahvictor360-sketch)",
   "repository": {
     "type": "git",
-    "url": "https://github.com/abahvictor360-sketch/vifug-lyrics.git"
+    "url": "https://github.com/abahvictor360-sketch/Vifug-app.git"
   },
   "scripts": {
     "dev": "vite",
