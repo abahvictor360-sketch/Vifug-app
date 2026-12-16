@@ -7,6 +7,11 @@ GitHub Release with Windows, macOS and Linux artifacts.
 
 ## [Unreleased]
 
+- NEW: **Three more VLyrics styles:** **Build** (the line builds up word by word, main words big and small words small, on bright colour; a word sung again and again scrolls across), **Headline** (the whole line in big letters, lighting up as it is sung, the next line small below) and **Minimal** (one quiet word in the middle, the line small at the top, the part of the song in the corner). Each ships as a ready look.
+- NEW: **Every VLyrics style playing side by side.** VLyrics and Settings › VLyrics show each look as a small moving picture; click one to put it on the main screen.
+- NEW: **Make your own VLyrics style.** **Make your own style** opens VTheme on Lyric looks with a copy of the look you were on. Under **Make it your own**: how the main word comes in (slide, wipe, rise, pop, zoom, drop, soft fade, or none), its size and colour, words as written or in capitals, the small words on or off, and the giant outline behind on or off. Font, colours and background come from the look's theme as before.
+- FIX: **the outlined words in VLyrics Layers show again.** The outline took the transparent text colour, so the outlined main word was invisible.
+
 - NEW: **Add-ons: VLyrics, VTheme and Vlume, each an app of its own.** VLyrics plays songs a few words at a time with its own small operator; VTheme is Vifug Studio under its app name; Vlume is the Visuals mixer. Each installs on its own (a desktop installer, or Install app / Add to Home Screen on a phone or tablet) and shares Vifug's songs, themes, media and screens. Started while Vifug runs, an add-on opens inside it; on its own it runs Vifug's server and shows only its own window. **Add-ons** in the top bar (where Studio was) opens, installs or downloads each one, and the site has an Add-ons page.
 - NEW: **Vlume works on its own.** **Show on a screen** in Vlume puts the main screen on a projector or monitor, so visuals run without Vifug's main window; with Vifug running it still mixes under Vifug's words.
 - FIX: **The Visuals clip grid no longer shrinks to its header row** on a short window; the tab scrolls instead.
