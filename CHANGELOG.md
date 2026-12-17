@@ -7,6 +7,8 @@ GitHub Release with Windows, macOS and Linux artifacts.
 
 ## [Unreleased]
 
+- NEW: **resize side by side's video and words from any side.** In the theme designer, the **Video** and **Words** boxes have handles on all four edges and corners, not only the bottom-right corner: drag the left or right edge to change the width from that side, the top or bottom for the height, a corner for both. While dragging, the boxes snap to the screen's edges and centre and to each other's edges, with a guide line where they meet. The **Corner** camera can be resized from any edge or corner too, keeping its shape, with the opposite side staying put.
+
 - CHANGED: **the theme designer's sample camera is a photo of a preacher on stage** (with a microphone and a Bible), instead of a drawn figure at a lectern, so a side-by-side, corner or lower-third design is seen with a real person in it.
 
 - CHANGED: **the website's add-ons have one home, the Add-ons page.** The home page no longer repeats them in a band of its own; its menu and "Get the add-ons" button go to `/addons`. The side-by-side guide video shows the preacher photo as the camera, and opens Vifug Studio for the theme.
