@@ -7,6 +7,10 @@ GitHub Release with Windows, macOS and Linux artifacts.
 
 ## [Unreleased]
 
+- CHANGED: **the theme designer's sample camera is a photo of a preacher on stage** (with a microphone and a Bible), instead of a drawn figure at a lectern, so a side-by-side, corner or lower-third design is seen with a real person in it.
+
+- CHANGED: **the website's add-ons have one home, the Add-ons page.** The home page no longer repeats them in a band of its own; its menu and "Get the add-ons" button go to `/addons`. The side-by-side guide video shows the preacher photo as the camera, and opens Vifug Studio for the theme.
+
 - FIX: **links go straight to their real addresses.** The Help menu, guide, support and contact links and the add-on download buttons used old website addresses (`vifug.com/guide.html`) and the vifug-lyrics project's old GitHub owner, which only worked through redirects; they now use `https://www.vifug.com/guide` and `github.com/Letvicdoit/vifug-lyrics` directly.
 
 - CHANGED: **the website pages are easier for search and answer engines to read.** Pages, the sitemap and llms.txt name the addresses the site serves (`https://www.vifug.com/guide`, not `vifug.com/guide.html`, which only redirected); `tools/sitemap.py` rebuilds the sitemap with real dates and the add-on videos. The home page describes Vifug as an organization and a website for search engines and answers what the add-ons are; the Add-ons and Contact pages describe their apps and contact details the same way. Shorter titles and descriptions, download links straight to the releases, robots.txt names the welcome crawlers, and llms.txt no longer calls Vifug open source.
