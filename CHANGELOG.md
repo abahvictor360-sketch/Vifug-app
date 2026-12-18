@@ -7,6 +7,12 @@ GitHub Release with Windows, macOS and Linux artifacts.
 
 ## [Unreleased]
 
+- NEW: **choose which add-ons come with Vifug.** The Windows installer has a **Choose your add-ons** page with VLyrics, VTheme (Vifug Studio) and Vlume, all ticked: each one kept gets its place in Vifug's menus and its own Start-menu icon. On a Mac and Linux the welcome questions ask the same on first run. **Settings → Add-ons**, or the **Include in my Vifug** tick on each Add-ons card, changes it later. An add-on left out is only hidden from the menus, Settings and the taskbar or Dock menu; nothing is removed, and ticking it again brings it back.
+
+- FIXED: **VTheme is back in the Settings menu**, beside VLyrics: **Settings → VTheme** opens the theme designer (Vifug Studio), or opens it on Lyric looks.
+
+- FIXED: **the website's language menu is readable**: light text on a dark box, wider, with a dark list of languages. On a phone it sits inside the ☰ menu, and in the longer languages the top menu folds into ☰ a little sooner so nothing runs off the edge.
+
 - NEW: **the add-on apps have a language menu.** VLyrics, VTheme and Vlume, installed on their own, have no Settings window, so a menu at the top of each now picks the language (Automatic, or any of the six). It is the same choice as Settings → General → Language and region, so Vifug and every add-on follow it.
 
 - NEW: **Vifug in your language, chosen by where you are.** The operator screen, Settings and the Bible tab are in English, French, Spanish, Portuguese, German or Swahili. Vifug picks the language from the computer's languages, or from the country its clock is set to, and **Settings → General → Language and region** chooses one by hand. The Bible tab follows the language, and the country brings its own Bibles up next (Yorùbá, Hausa and Igbo in Nigeria, Twi in Ghana). The website does the same, with a language menu at the top.

@@ -17,6 +17,7 @@ import { Provider } from "./components/provider";
 import { CustomFontFaces } from "./hooks/use-fonts";
 import { AgentFeedback } from "@runablehq/website-runtime";
 import { LanguageSync } from "./components/language-sync";
+import { AddonsSync } from "./components/addon-settings";
 
 function App() {
   return (
@@ -25,6 +26,7 @@ function App() {
       <CustomFontFaces />
       <StudioSync />
       <LanguageSync />
+      <AddonsSync />
       <Switch>
         <Route path="/" component={Index} />
         <Route path="/projector" component={ProjectorPage} />
