@@ -744,7 +744,7 @@ export function SlideRender({
   }, [slideKey, t.transition, t.transitionMs, state.status]);
 
   return (
-    <div
+    <div translate="no"
       ref={boxRef}
       className="slide-fade"
       style={{
