@@ -7,6 +7,10 @@ GitHub Release with Windows, macOS and Linux artifacts.
 
 ## [Unreleased]
 
+- NEW: **Slide cards, a side-by-side style for a broadcast in two languages.** The camera sits on one side and the slide on the other as a card in the theme's own look, as the main screen shows it. Choose a **Second card** translation and a Bible verse shows again on a second card below it in that translation, with its own reference (a song with a translation shows the translation there). A background picture fills the frame, and the style leaves a band along the top for logos. Like every side-by-side style it can be designed in Vifug Studio, where the camera and the cards can be dragged and resized.
+
+- NEW: **a second logo on side by side and the lower third**, for example the event's beside the church's. Pick it under **Logo and tag**; in Vifug Studio drag and resize it like the first.
+
 - NEW: **every box in the theme designer resizes from any side.** The side-by-side **Video** and **Words** boxes, the **Corner** camera, the **lower third band**, the **logo** and **tag**, and the pictures, videos and cameras on a slide all have handles on their four edges and four corners, not only the bottom-right corner: drag the left or right edge to change the width from that side, the top or bottom for the height, a corner for both. While dragging, they snap to the screen's edges and centre (side by side's two boxes also to each other's edges), with a guide line. The Corner camera keeps its shape, with the opposite side staying put. This is the same in Vifug Studio and the VTheme app.
 
 - CHANGED: **the theme designer's sample camera is a photo of a preacher on stage** (with a microphone and a Bible), instead of a drawn figure at a lectern, so a side-by-side, corner or lower-third design is seen with a real person in it.
