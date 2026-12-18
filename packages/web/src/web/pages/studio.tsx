@@ -13,6 +13,7 @@ import { announceChange } from "../lib/studio";
 import { STUDIO_TAB_KEY } from "../lib/addons";
 import { api } from "../lib/api";
 import { useQueryClient } from "@tanstack/react-query";
+import { LanguagePick } from "../components/language-pick";
 
 type Tab = "themes" | "looks" | "songs";
 
@@ -194,6 +195,7 @@ export default function StudioPage() {
           <StudioButton onClick={() => fileRef.current?.click()} disabled={busy} title="Open .vtheme or .vsong files into the library">
             <FileUp className="h-4 w-4" /> Open file
           </StudioButton>
+          <LanguagePick />
         </div>
       </header>
 
