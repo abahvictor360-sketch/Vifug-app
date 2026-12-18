@@ -7,6 +7,8 @@ GitHub Release with Windows, macOS and Linux artifacts.
 
 ## [Unreleased]
 
+- NEW: **the add-on apps have a language menu.** VLyrics, VTheme and Vlume, installed on their own, have no Settings window, so a menu at the top of each now picks the language (Automatic, or any of the six). It is the same choice as Settings → General → Language and region, so Vifug and every add-on follow it.
+
 - NEW: **Vifug in your language, chosen by where you are.** The operator screen, Settings and the Bible tab are in English, French, Spanish, Portuguese, German or Swahili. Vifug picks the language from the computer's languages, or from the country its clock is set to, and **Settings → General → Language and region** chooses one by hand. The Bible tab follows the language, and the country brings its own Bibles up next (Yorùbá, Hausa and Igbo in Nigeria, Twi in Ghana). The website does the same, with a language menu at the top.
 
 - NEW: **all of Vifug is translated, not only the most used parts.** Every page of Settings, the dialogs, Vifug Studio, the add-on apps, and on the website every page and the whole guide now follow the language. The words are machine translations made with the OPUS-MT models (University of Helsinki), applied with i18next; the few hundred most used were written by hand and win over them. Songs, slides, Bible text and anything typed stay as written, and the projector, stream and stage screens are never touched.
