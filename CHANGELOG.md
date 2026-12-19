@@ -7,6 +7,8 @@ GitHub Release with Windows, macOS and Linux artifacts.
 
 ## [Unreleased]
 
+- NEW: **eight more backgrounds**, each also a ready-made theme: Emerald Room, Wine Glow, Deep Indigo, Magenta Glow, Teal Concrete, Midnight Navy, Ink Teal and Deep Sea. They ship inside Vifug (no download, no internet needed), show in every background list (Settings, Bible, Presentations, Vifug Studio) and in the theme list. Picking one of the themes puts its picture behind the words. An existing install picks them up the next time it opens.
+
 - NEW: **choose which add-ons come with Vifug.** The Windows installer has a **Choose your add-ons** page with VLyrics, VTheme (Vifug Studio) and Vlume, all ticked: each one kept gets its place in Vifug's menus and its own Start-menu icon. On a Mac and Linux the welcome questions ask the same on first run. **Settings → Add-ons**, or the **Include in my Vifug** tick on each Add-ons card, changes it later. An add-on left out is only hidden from the menus, Settings and the taskbar or Dock menu; nothing is removed, and ticking it again brings it back.
 
 - FIXED: **VTheme is back in the Settings menu**, beside VLyrics: **Settings → VTheme** opens the theme designer (Vifug Studio), or opens it on Lyric looks.
