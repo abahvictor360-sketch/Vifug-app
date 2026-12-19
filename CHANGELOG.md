@@ -7,6 +7,8 @@ GitHub Release with Windows, macOS and Linux artifacts.
 
 ## [Unreleased]
 
+- FIXED: **songs stayed on "Loading song…" once a second screen was plugged in.** Every Vifug window held its own live connections to Vifug's server: three in the operator window and three more in the projector window, which opens by itself when an HDMI or VGA screen is connected. A browser allows only six connections to one address across all its windows, so from then on nothing else could load: songs, the Bible, media. Each window now has one live connection for everything it follows, and in the desktop app all of Vifug's windows share that one, so the projector, the stage display, extra screens and the add-on windows can all be open and songs still load at once.
+
 - NEW: **eight more backgrounds**, each also a ready-made theme: Emerald Room, Wine Glow, Deep Indigo, Magenta Glow, Teal Concrete, Midnight Navy, Ink Teal and Deep Sea. They ship inside Vifug (no download, no internet needed), show in every background list (Settings, Bible, Presentations, Vifug Studio) and in the theme list. Picking one of the themes puts its picture behind the words. An existing install picks them up the next time it opens.
 
 - NEW: **choose which add-ons come with Vifug.** The Windows installer has a **Choose your add-ons** page with VLyrics, VTheme (Vifug Studio) and Vlume, all ticked: each one kept gets its place in Vifug's menus and its own Start-menu icon. On a Mac and Linux the welcome questions ask the same on first run. **Settings → Add-ons**, or the **Include in my Vifug** tick on each Add-ons card, changes it later. An add-on left out is only hidden from the menus, Settings and the taskbar or Dock menu; nothing is removed, and ticking it again brings it back.
