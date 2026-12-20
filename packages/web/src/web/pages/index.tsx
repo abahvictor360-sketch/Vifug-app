@@ -20,7 +20,7 @@ import { createPortal } from "react-dom";
 import { LiveOutput } from "../components/live-output";
 import { Multiview } from "../components/multiview";
 import { MultiviewMenu } from "../components/multiview-menu";
-import { publishPreview, subscribeTake } from "../lib/preview-bus";
+import { publishPreview, subscribeTake, subscribeSide } from "../lib/preview-bus";
 import { usePictureInPicture } from "../hooks/use-pip";
 import { SongEditor } from "../components/song-editor";
 import { ImportModal } from "../components/import-modal";
@@ -1236,6 +1236,8 @@ export default function OperatorPage() {
       if (!action) return;
       // "Take" belongs to the multiview; with none open the key stays a plain key.
       if (action === "take" && !multiviewOpen) return;
+      // Switching the multiview's layout is done by the multiview itself.
+      if (action === "mviewLayout" || action === "mviewNext" || action === "mviewPrev") return;
       e.preventDefault();
       if (action === "next") advanceNext();
       else if (action === "prev") advancePrev();
@@ -1278,6 +1280,10 @@ export default function OperatorPage() {
     if (!settings) return;
     updateSettings.mutate({ ...settings, ...patch });
   };
+  // Preview / Program chosen in a multiview: the same side becomes the active one here.
+  const patchSettingsRef = useRef(patchSettings);
+  patchSettingsRef.current = patchSettings;
+  useEffect(() => subscribeSide((side) => patchSettingsRef.current({ advanceGoesLive: side === "live" })), []);
 
   // --- Service plan cueing: load an item into the correct tab, ready to send ---
   const cueSong = useCallback((songId: string) => {
@@ -2289,7 +2295,7 @@ function TopBar({
     <header className="v-glass relative z-40 flex h-12 shrink-0 items-center gap-3 border-b px-4">
       <div className="flex shrink-0 items-center gap-2">
         <div className="grid h-7 w-7 place-items-center rounded-lg bg-gradient-to-br from-[var(--v-accent)] to-[var(--v-accent-2)] text-black shadow-[0_2px_10px_var(--v-accent-glow)]">
-          <Music4 className="h-4 w-4" />
+          <MonitorPlay className="h-4 w-4" />
         </div>
         <span className="hidden font-display text-sm font-bold tracking-tight lg:inline">Vifug</span>
       </div>

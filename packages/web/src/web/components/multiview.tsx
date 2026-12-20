@@ -7,7 +7,7 @@ import { useSettings, type AppSettings } from "../hooks/use-settings";
 import { useScreenTheme } from "../hooks/use-screen-theme";
 import { useOnlineLook } from "../hooks/use-online-look";
 import { useFullscreen } from "../hooks/use-fullscreen";
-import { usePreviewState, requestTake } from "../lib/preview-bus";
+import { usePreviewState, requestTake, requestSide } from "../lib/preview-bus";
 import { resolveShortcuts, comboFromEvent, formatCombo } from "../lib/shortcuts";
 import { MAIN_SCREEN, screenThemeFor, type Screen } from "../lib/screens";
 import type { LiveState } from "../lib/live-bus";
@@ -559,6 +559,43 @@ export function Multiview({ onExit, exitLabel = "Close", onTake }: { onExit?: ()
     return () => window.removeEventListener("keydown", onKey);
   }, [onTake, canTake, take, shortcuts]);
 
+  // The layout key (L unless rebound): 4 -> 8 -> 16 -> 4. Works in the overlay
+  // and in a window of its own.
+  const layoutRef = useRef(layout);
+  layoutRef.current = layout;
+  const layoutKey = shortcuts.mviewLayout[0];
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.defaultPrevented || e.repeat) return;
+      const t = e.target as HTMLElement | null;
+      if (t && (t.tagName === "SELECT" || t.tagName === "INPUT" || t.tagName === "TEXTAREA")) return;
+      const combo = comboFromEvent(e);
+      if (!combo) return;
+      if (shortcuts.mviewLayout.includes(combo)) {
+        e.preventDefault();
+        const order: MultiviewLayout[] = ["4", "8", "16"];
+        setLayout(order[(order.indexOf(layoutRef.current) + 1) % order.length]!);
+        return;
+      }
+      // Next / previous view: each one on its own in turn, then back to all of them.
+      const dir = shortcuts.mviewNext.includes(combo) ? 1 : shortcuts.mviewPrev.includes(combo) ? -1 : 0;
+      if (!dir) return;
+      e.preventDefault();
+      const l = layoutRef.current;
+      const n = l === "4" ? 4 : l === "16" ? 16 : 8;
+      // The 8 layout's fixed Preview and Program (-1, -2) come first.
+      const order: number[] = [...(l === "8" ? [-1, -2] : []), ...Array.from({ length: n }, (_, i) => i)];
+      setSolo((cur) => {
+        if (cur === null) return dir > 0 ? order[0]! : order[order.length - 1]!;
+        const at = order.indexOf(cur) + dir;
+        return at < 0 || at >= order.length ? null : order[at]!;
+      });
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [shortcuts]);
+
   // Everything a slot can show, for its menu.
   const options: { key: SourceKey; label: string; group: string }[] = [
     // The 8 layout already shows both, fixed, above its views.
@@ -581,13 +618,13 @@ export function Multiview({ onExit, exitLabel = "Close", onTake }: { onExit?: ()
     const sel = () => setSolo((cur) => (cur === i ? null : i));
     if (key === "preview")
       return (
-        <Tile label="Preview" tone="preview" solo={isSolo} onSelect={sel} badge={preview.available ? undefined : "this computer only"}>
+        <Tile label="Preview" tone="preview" solo={isSolo} onSelect={() => { sel(); requestSide("preview"); }} badge={preview.available ? undefined : "this computer only"}>
           <Picture state={preview.state} />
         </Tile>
       );
     if (key === "program")
       return (
-        <Tile label="Program" tone="program" lit={live.status === "live"} badge={STATUS_BADGE[live.status]} solo={isSolo} onSelect={sel}>
+        <Tile label="Program" tone="program" lit={live.status === "live"} badge={STATUS_BADGE[live.status]} solo={isSolo} onSelect={() => { sel(); requestSide("live"); }}>
           <Picture state={live} timer={settings?.timer} timerScreen="live" />
         </Tile>
       );
@@ -789,7 +826,7 @@ export function Multiview({ onExit, exitLabel = "Close", onTake }: { onExit?: ()
               onClick={() => setLayout(l.id)}
               aria-pressed={layout === l.id}
               aria-label={`${l.id} views: ${l.title}`}
-              title={l.title}
+              title={`${l.title}${layoutKey ? ` (${formatCombo(layoutKey)} switches layout)` : ""}`}
               style={{ ...BTN, border: "none", borderRadius: 0, minWidth: 44, background: layout === l.id ? "rgba(255,255,255,0.22)" : BTN.background }}
             >
               {l.id}
