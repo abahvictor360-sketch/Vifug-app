@@ -900,6 +900,23 @@ export default function OperatorPage() {
   }, [previewState]);
 
   /**
+   * A full-screen capture covers everything: words, scripture, a picture.
+   * When the operator then sends something else to the screen, they mean to
+   * show it, so the capture comes down and what was sent takes its place.
+   * A lower third or side by side is left up: the words show with it.
+   * Only the operator's own sends do this - Auto-Follow turning a page, or
+   * next/previous, leaves the camera where it is.
+   */
+  const dropFullCapture = () => {
+    const c = liveBus().snapshot().capture;
+    if (c && (c.layout ?? "full") === "full") liveBus().setCapture(null);
+  };
+  const goLiveOver = (i: number, id?: string | null) => {
+    dropFullCapture();
+    stage.goLive(i, id);
+  };
+
+  /**
    * Sending live also commits whatever capture is cued, so one action moves
    * both the words and the video. Clearing `pendingCapture` afterwards keeps
    * the preview column showing what is cued NEXT, not what just went out.
@@ -908,6 +925,8 @@ export default function OperatorPage() {
     if (pendingCapture) {
       liveBus().setCapture(pendingCapture);
       setPendingCapture(null);
+    } else if (stage.previewSlide) {
+      dropFullCapture();
     }
     // Only when there is one. With a capture cued and no song selected,
     // stage.sendLive() falls back to slide 0 of an empty deck, which publishes
@@ -1565,7 +1584,7 @@ export default function OperatorPage() {
             <BiblePanel
               onSlidesChange={setBibleSlides}
               onPreview={(i, id) => stage.preview(i, id)}
-              onSendLive={(i, id) => stage.goLive(i, id)}
+              onSendLive={(i, id) => goLiveOver(i, id)}
               previewId={stage.previewSlide?.slideId ?? null}
               liveId={stage.status === "live" && stage.liveIndex >= 0 ? stage.slides[stage.liveIndex]?.slideId ?? null : null}
               langs={settings?.bibleLangs ?? {}}
@@ -1575,7 +1594,7 @@ export default function OperatorPage() {
             <PresentationsPanel
               onSlidesChange={setPresentationSlides}
               onPreview={(i) => stage.preview(i)}
-              onSendLive={(i) => stage.goLive(i)}
+              onSendLive={(i) => goLiveOver(i)}
               previewId={stage.previewSlide?.slideId ?? null}
               liveId={stage.status === "live" && stage.liveIndex >= 0 ? stage.slides[stage.liveIndex]?.slideId ?? null : null}
               cue={presentationCue}
@@ -1587,7 +1606,7 @@ export default function OperatorPage() {
             <MediaPanel
               onSlidesChange={setMediaSlides}
               onPreview={(i) => stage.preview(i)}
-              onSendLive={(i) => stage.goLive(i)}
+              onSendLive={(i) => goLiveOver(i)}
               previewId={stage.previewSlide?.slideId ?? null}
               liveId={stage.status === "live" && stage.liveIndex >= 0 ? stage.slides[stage.liveIndex]?.slideId ?? null : null}
               pendingCapture={pendingCapture}
@@ -2934,7 +2953,7 @@ function SlideGrid({
                   <button
                     key={slide.slideId ?? idx}
                     onClick={() => stage.preview(idx)}
-                    onDoubleClick={() => stage.goLive(idx)}
+                    onDoubleClick={() => goLiveOver(idx)}
                     className={`group relative flex aspect-video flex-col overflow-hidden rounded-lg border-2 bg-black text-left transition-[transform,border-color,box-shadow] duration-150 ease-out ${
                       isLive
                         ? "v-live-pulse border-[var(--v-live)] ring-2 ring-[var(--v-live)]/40"
