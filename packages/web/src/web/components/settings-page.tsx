@@ -57,6 +57,7 @@ import { FontPicker } from "./font-picker";
 import { SlideRender } from "./slide-render";
 import { SAFE_PRESETS, SafeGuide } from "./safe-guide";
 import { PhoneMicCard } from "./phone-mic-card";
+import { newPhoneMicRoom } from "../lib/phone-mic";
 import { hexToRgba } from "./announcement-ticker";
 import { MediaPicker } from "./media-picker";
 import { useSetAllVideoSound, useMedia, useUploadMedia } from "../hooks/use-media";
@@ -3075,8 +3076,18 @@ function AiSection({
           <span className="mb-1 block text-[11px] uppercase tracking-wide text-[var(--v-text-faint)]">Microphone</span>
           <MicPicker
             deviceId={settings?.audio?.inputDeviceId ?? null}
+            phone={{
+              selected: settings?.autoFollowPhoneMic ?? false,
+              connected: phoneMic?.connected ?? false,
+              onSelect: () =>
+                patchSettings({
+                  autoFollowPhoneMic: true,
+                  autoFollowPhoneMicRoom: settings?.autoFollowPhoneMicRoom ?? newPhoneMicRoom(),
+                }),
+            }}
             onChange={(dev) =>
               patchSettings({
+                autoFollowPhoneMic: false,
                 audio: {
                   ...settings?.audio,
                   inputDeviceId: dev?.deviceId ?? null,

@@ -1188,6 +1188,13 @@ process.on("unhandledRejection", (err) => {
  * launch failed silently will click the icon again, and again; without a lock
  * each click leaves another dead process behind.
  */
+// Phone as microphone / phone camera: let WebRTC offer this computer's real
+// network address. Chromium otherwise hides it behind a random ".local" name
+// unless the page has used its own microphone, which the desktop app never
+// does when the phone IS the microphone - and phones cannot resolve those
+// names, so the phone found Vifug but the connection never came up.
+app.commandLine.appendSwitch("disable-features", "WebRtcHideLocalIpsWithMdns");
+
 const gotTheLock = app.requestSingleInstanceLock();
 
 if (!gotTheLock) {
