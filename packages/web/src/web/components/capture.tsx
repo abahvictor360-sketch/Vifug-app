@@ -5,6 +5,7 @@ import { colorFilterCss } from "../lib/color-filters";
 import { applyLutToImageData, cacheLut, getCachedLut, parseCubeFile, type Lut3D } from "../lib/lut";
 import { fetchCubeText } from "../hooks/use-luts";
 import type { LiveCapture, CaptureLayout } from "../lib/live-bus";
+import { BAND_DEFAULT_COLOR, BAND_DEFAULT_IMAGE } from "../lib/band-style";
 import { useRoutedAudio } from "../hooks/use-audio-output";
 import { useDialog } from "../hooks/use-dialog";
 import { OverlaySlider, TextPlacementGrid } from "./overlay-controls";
@@ -354,18 +355,24 @@ export type LowerThirdLook = Pick<
   NonNullable<LiveCapture>,
   "overlayMode" | "overlayHeightPct" | "overlayWidthPct" | "overlayBgEnabled" | "overlayBgColor" | "overlayTextVerticalPos" | "overlayTextAlign"
 >;
+// No height or colour here: left unset, a fitted band picks its own size
+// and the app's blue (see LowerThirdBand).
 const DEFAULT_LOOK: LowerThirdLook = {
   overlayMode: "lower_third",
-  overlayHeightPct: 32,
   overlayWidthPct: 100,
   overlayBgEnabled: true,
-  overlayBgColor: "#0a0a0c",
   overlayTextVerticalPos: "center",
   overlayTextAlign: "center",
 };
 const LOOK_KEY = "vifug.lowerThirdLook.v1";
 function loadLook(): LowerThirdLook {
-  try { return { ...DEFAULT_LOOK, ...(JSON.parse(localStorage.getItem(LOOK_KEY) ?? "{}") as Partial<LowerThirdLook>) }; } catch { return DEFAULT_LOOK; }
+  try {
+    const saved = JSON.parse(localStorage.getItem(LOOK_KEY) ?? "{}") as Partial<LowerThirdLook>;
+    // The old defaults, saved along with everything else: not a choice.
+    if (saved.overlayHeightPct === 32) delete saved.overlayHeightPct;
+    if (saved.overlayBgColor === "#0a0a0c") delete saved.overlayBgColor;
+    return { ...DEFAULT_LOOK, ...saved };
+  } catch { return DEFAULT_LOOK; }
 }
 
 /** Modal source picker - lists screens and windows with live thumbnails. */
@@ -652,11 +659,14 @@ function LookBand({ look, text }: { look: LowerThirdLook; text: string }) {
       </div>
     );
   }
-  const bg = look.overlayBgEnabled === false ? "transparent" : look.overlayBgColor ?? "#0a0a0c";
+  const bg =
+    look.overlayBgEnabled === false
+      ? "transparent"
+      : look.overlayBgColor ?? `center / cover no-repeat url(${BAND_DEFAULT_IMAGE}) ${BAND_DEFAULT_COLOR}`;
   return (
     <div
       className={`absolute bottom-0 left-1/2 flex -translate-x-1/2 px-[4cqw] py-[1.5cqh] text-white ${items} ${justify}`}
-      style={{ width: `${look.overlayWidthPct ?? 100}%`, height: `${look.overlayHeightPct ?? 32}%`, background: bg, fontSize: "3.4cqw", lineHeight: 1.25, textShadow: shadow }}
+      style={{ width: `${look.overlayWidthPct ?? 100}%`, height: `${look.overlayHeightPct ?? 30}%`, background: bg, fontSize: "3.4cqw", lineHeight: 1.25, textShadow: shadow }}
     >
       <span>{text}</span>
     </div>
@@ -677,7 +687,7 @@ function LowerThirdStyle({ look, onChange }: { look: LowerThirdLook; onChange: (
       </div>
       {band && (
         <div className="mt-3 grid gap-3 sm:grid-cols-2">
-          <OverlaySlider label="Band height" min={10} max={80} value={look.overlayHeightPct ?? 32} onChange={(v) => onChange({ overlayHeightPct: v })} />
+          <OverlaySlider label="Band height" min={10} max={80} value={look.overlayHeightPct ?? 30} onChange={(v) => onChange({ overlayHeightPct: v })} />
           <OverlaySlider label="Band width" min={20} max={100} value={look.overlayWidthPct ?? 100} onChange={(v) => onChange({ overlayWidthPct: v })} />
           <TextPlacementGrid
             vertical={look.overlayTextVerticalPos ?? "center"}

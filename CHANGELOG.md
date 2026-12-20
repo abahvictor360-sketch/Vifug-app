@@ -7,6 +7,11 @@ GitHub Release with Windows, macOS and Linux artifacts.
 
 ## [Unreleased]
 
+- CHANGED: **pasted lyrics follow your lines per slide.** Paste a whole song into the song editor and it is split into boxes of exactly the number of lines you set, one box for each slide. Long lines are broken at a natural point first; headings such as "Chorus" are kept.
+- CHANGED: **bigger, bolder Bible verses on the lower third**, running the full width of the band; the band is a little taller by default.
+- FIXED: captures made with Add capture now get the fitted blue lower third (the picker saved a fixed height and colour before).
+- DOCS: the Guide covers the Schedule tab, Plans beside Lyrics, Bible history and pasted lyrics.
+
 - NEW: **Schedule songs for a service.** The Lyrics library has a Schedule tab: pick a day, add songs from the library (the calendar button on each song) or the open song, reorder and remove them. The day's order is kept as that day's service plan, so it shows in Plans too.
 - CHANGED: **Plans sits next to Lyrics** in the top bar.
 - CHANGED: **lyrics keep to the line count you chose.** At 2 lines per slide a slide never shows more than 2 lines; a long line is split at a natural point instead of wrapping onto a third.
