@@ -83,6 +83,8 @@ import { publishCaptureTo, stageToState, type StageSlide } from "../lib/stage";
 import { MEDIA_FITS, resolveFit, type MediaFit } from "../lib/media-fit";
 import { publishStageDisplay } from "../lib/stage-display";
 import { loadHistory, recordHistory, clearHistory, type LiveHistoryEntry } from "../lib/history";
+import { LyricsSchedule, ScheduleSongButton } from "../components/lyrics-schedule";
+import { useSchedule } from "../hooks/use-schedule";
 import type { Slide } from "../lib/paginator";
 import type { DisplayInfo } from "../lib/desktop";
 import { subscribeRemoteCommands } from "../lib/realtime";
@@ -1392,6 +1394,15 @@ export default function OperatorPage() {
 
   // --- Live history: every song / passage that reaches the live output ---
   const [history, setHistory] = useState<LiveHistoryEntry[]>(() => loadHistory());
+  /** The song whose words are on the screen, for the schedule's Live mark. */
+  const [liveSongId, setLiveSongId] = useState<string | null>(null);
+  /** The library pane shows the song list or the day's schedule. */
+  const [libTab, setLibTab] = useState<"library" | "schedule">(() => {
+    try { return localStorage.getItem("vifug:lib-tab") === "schedule" ? "schedule" : "library"; } catch { return "library"; }
+  });
+  useEffect(() => { try { localStorage.setItem("vifug:lib-tab", libTab); } catch { /* not kept */ } }, [libTab]);
+  const schedule = useSchedule();
+  const scheduledSongs = schedule.items.filter((i) => i.itemType === "song").length;
   const selectedIdRef = useRef(selectedId);
   selectedIdRef.current = selectedId;
   useEffect(() => {
@@ -1400,6 +1411,7 @@ export default function OperatorPage() {
     if (!s) return;
     if (s.kind === "lyric") {
       const songId = selectedIdRef.current;
+      if (songId) setLiveSongId(songId);
       if (!songId || !s.title) return;
       setHistory((h) => recordHistory(h, { kind: "lyric", title: s.title, caption: "", songId }));
     } else {
@@ -1495,6 +1507,40 @@ export default function OperatorPage() {
             from the panel that actually needed the room. */}
         {mode === "lyrics" && (
         <aside className="flex max-h-[45vh] w-full shrink-0 flex-col border-b border-[var(--v-border)] bg-[var(--v-surface)] lg:max-h-none lg:w-72 lg:border-b-0 lg:border-r">
+          {/* Library | Schedule: the songs, or the ones planned for a service. */}
+          <div className="px-3 pt-3" role="tablist" aria-label="Songs">
+            <div className="grid grid-cols-2 gap-1 rounded-lg bg-[var(--v-surface-2)] p-1">
+              {([
+                ["library", "Library", Music4],
+                ["schedule", "Schedule", CalendarDays],
+              ] as const).map(([id, label, Icon]) => (
+                <button
+                  key={id}
+                  type="button"
+                  role="tab"
+                  aria-selected={libTab === id}
+                  onClick={() => setLibTab(id)}
+                  className={`flex items-center justify-center gap-1.5 rounded-md px-2 py-1.5 text-[13px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--v-accent)] ${
+                    libTab === id ? "bg-[var(--v-surface)] text-[var(--v-text)] shadow-sm" : "text-[var(--v-text-faint)] hover:text-[var(--v-text)]"
+                  }`}
+                >
+                  <Icon className="h-3.5 w-3.5" aria-hidden="true" />
+                  {label}
+                  {id === "schedule" && scheduledSongs > 0 && (
+                    <span className="rounded-full bg-[var(--v-accent-soft)] px-1.5 text-[11px] font-semibold tabular-nums text-[var(--v-accent)]">{scheduledSongs}</span>
+                  )}
+                </button>
+              ))}
+            </div>
+          </div>
+          {libTab === "schedule" ? (
+            <LyricsSchedule
+              openSongId={selectedId}
+              liveSongId={liveSongId}
+              onOpenSong={(id) => setSelectedId(id)}
+              onOpenPlans={() => setMode("plans")}
+            />
+          ) : (<>
           <div className="border-b border-[var(--v-border)] p-3">
             <div className="relative">
               <Search className="pointer-events-none absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--v-text-faint)]" />
@@ -1571,6 +1617,7 @@ export default function OperatorPage() {
           <div className="border-t border-[var(--v-border)] px-3 py-2 text-[12px] text-[var(--v-text-faint)]">
             {songs.data?.length ?? 0} songs in library
           </div>
+          </>)}
         </aside>
         )}
 
@@ -2275,10 +2322,10 @@ function StatusBar({
 
 const MODE_TABS: { id: OperatorMode; label: string; icon: typeof Music4 }[] = [
   { id: "lyrics", label: "Lyrics", icon: Music4 },
+  { id: "plans", label: "Plans", icon: ListChecks },
   { id: "bible", label: "Bible", icon: BookOpen },
   { id: "presentation", label: "Presentations", icon: MonitorPlay },
   { id: "media", label: "Media", icon: ImageIcon },
-  { id: "plans", label: "Plans", icon: ListChecks },
   { id: "history", label: "History", icon: History },
 ];
 
@@ -2805,6 +2852,7 @@ function SongRow({
             {song.authors.length ? song.authors.join(", ") : song.tags.slice(0, 2).join(" · ") || "-"}
           </div>
         </div>
+        {!confirm && <ScheduleSongButton songId={song.id} title={song.title} />}
         {confirm ? (
           <div className="flex items-center gap-1" onClick={(e) => e.stopPropagation()}>
             <button onClick={onDelete} className="grid h-8 place-items-center rounded px-2 text-[11px] font-semibold text-[var(--v-live)] hover:bg-[var(--v-live-soft)] focus-visible:ring-2 focus-visible:ring-[var(--v-live)] focus-visible:outline-none">

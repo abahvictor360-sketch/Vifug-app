@@ -7,6 +7,11 @@ GitHub Release with Windows, macOS and Linux artifacts.
 
 ## [Unreleased]
 
+- NEW: **Schedule songs for a service.** The Lyrics library has a Schedule tab: pick a day, add songs from the library (the calendar button on each song) or the open song, reorder and remove them. The day's order is kept as that day's service plan, so it shows in Plans too.
+- CHANGED: **Plans sits next to Lyrics** in the top bar.
+- CHANGED: **lyrics keep to the line count you chose.** At 2 lines per slide a slide never shows more than 2 lines; a long line is split at a natural point instead of wrapping onto a third.
+- NEW: **lower third fits its text.** A lower-third capture sizes the words to the band by itself, on the app's blue background unless you pick another. Lyrics show as two even lines; a Bible verse as up to three white lines with its reference in yellow on top. Turn off "Fit text to the band" to go back to the old look.
+
 - NEW: **Bible history.** Every verse or passage previewed or sent live from the Bible page is listed under the new History button there, newest first; click one to go back to it in Preview.
 - FASTER: **phone microphone for AI auto-follow.** Less of the phone's sound is held back before it is heard, and the phone no longer runs an echo canceller it does not need.
 - FIXED: double-clicking a lyric slide sends it live again (it failed after the full-screen capture change).
