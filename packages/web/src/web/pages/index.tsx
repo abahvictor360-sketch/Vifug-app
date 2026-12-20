@@ -1650,6 +1650,7 @@ export default function OperatorPage() {
                     <SlideGrid
                       slides={lyricStageSlides}
                       stage={stage}
+                      onSendLive={(i) => goLiveOver(i)}
                       order={order}
                       onRepeat={repeatSection}
                       onRemove={removeFromArrangement}
@@ -2857,10 +2858,13 @@ function SlideGrid({
   onRepeat,
   onRemove,
   onMove,
+  onSendLive,
 }: {
   slides: StageSlide[];
   rawSlides: Slide[];
   stage: StageController;
+  /** Double-click: send this slide live (takes down a full-screen capture). */
+  onSendLive: (idx: number) => void;
   order: string[];
   song: NonNullable<ReturnType<typeof useFullSong>["data"]>;
   onRepeat: (idx: number) => void;
@@ -2953,7 +2957,7 @@ function SlideGrid({
                   <button
                     key={slide.slideId ?? idx}
                     onClick={() => stage.preview(idx)}
-                    onDoubleClick={() => goLiveOver(idx)}
+                    onDoubleClick={() => onSendLive(idx)}
                     className={`group relative flex aspect-video flex-col overflow-hidden rounded-lg border-2 bg-black text-left transition-[transform,border-color,box-shadow] duration-150 ease-out ${
                       isLive
                         ? "v-live-pulse border-[var(--v-live)] ring-2 ring-[var(--v-live)]/40"

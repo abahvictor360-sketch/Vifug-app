@@ -7,6 +7,10 @@ GitHub Release with Windows, macOS and Linux artifacts.
 
 ## [Unreleased]
 
+- NEW: **Bible history.** Every verse or passage previewed or sent live from the Bible page is listed under the new History button there, newest first; click one to go back to it in Preview.
+- FASTER: **phone microphone for AI auto-follow.** Less of the phone's sound is held back before it is heard, and the phone no longer runs an echo canceller it does not need.
+- FIXED: double-clicking a lyric slide sends it live again (it failed after the full-screen capture change).
+
 - NEW: **Facebook videos and live streams as a capture.** Paste a Facebook video, live video, reel or fb.watch link under "YouTube, Facebook or web page from a link" and it fills the screen like a YouTube link. The video must be public.
 - NEW: **pin pictures and videos in Media.** The pin on a tile (or "Pin to the top" beside it) keeps that item at the top of the grid.
 - CHANGED: **sending something live replaces a full-screen capture.** Songs, scripture and pictures sent while a full-screen capture was up stayed hidden behind it; now they take its place. A lower third or side by side stays up.
