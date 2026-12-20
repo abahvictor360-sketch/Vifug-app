@@ -7,6 +7,9 @@ GitHub Release with Windows, macOS and Linux artifacts.
 
 ## [Unreleased]
 
+- CHANGED: **long Bible passages fit the lower third**: more rows (up to six) and a taller band, so a long reading stays large.
+- NEW: **fold away or hide a song's own look** in the song editor; Hide leaves a link to bring it back.
+
 - CHANGED: **pasted lyrics follow your lines per slide.** Paste a whole song into the song editor and it is split into boxes of exactly the number of lines you set, one box for each slide. Long lines are broken at a natural point first; headings such as "Chorus" are kept.
 - CHANGED: **bigger, bolder Bible verses on the lower third**, running the full width of the band; the band is a little taller by default.
 - FIXED: captures made with Add capture now get the fitted blue lower third (the picker saved a fixed height and colour before).
