@@ -2892,7 +2892,7 @@ function EngineChoice({
             >
               {WHISPER_MODELS.map((m) => (
                 <option key={m.id} value={m.id}>
-                  {m.label} - {m.size}
+                  {m.label} - {m.size}{m.recommended ? " - Recommended" : ""}
                 </option>
               ))}
               <option value="custom">Another model from Hugging Face…</option>
