@@ -7,7 +7,15 @@ GitHub Release with Windows, macOS and Linux artifacts.
 
 ## [Unreleased]
 
-- CHANGED: **a new Vifug logo and colour.** The aqua-and-cyan "V" is now the icon of the desktop app (Windows, Mac, Linux), the phone app, the browser app and the website, and sits in the app's header, the welcome screen and Settings → About. The app and the website use the logo's aqua in place of the old lime green for buttons, highlights and links. The add-on apps keep their own icons.
+- CHANGED: **VLyrics, VTheme and Vlume icons match the new look**: the same dark tile as Vifug's, each with its own symbol and colour (amber, violet and cyan), on Windows, Mac, Linux, in the browser and on the Add-ons page.
+
+- CHANGED: **GO LIVE and every "ready" or "on" green use the logo's green**, including the Preview border in Multiview and the audio meters. Red still means live on air or Clear, so a mistake can't look like a safe button.
+
+- CHANGED: the **Green** text-highlight colour is now **Aqua** (the logo's colour), and the Chorus label is aqua too. Words already highlighted keep the colour they had.
+
+- CHANGED: **every guide video opens with the new logo.**
+
+- CHANGED: **a new Vifug logo and colour.** The aqua-and-cyan "V" is now the icon of the desktop app (Windows, Mac, Linux), the phone app, the browser app and the website, and sits in the app's header, the welcome screen and Settings → About. The app and the website use the logo's aqua in place of the old lime green for buttons, highlights and links. The logo is drawn from a sharpened, high-resolution copy of the mark, so large icons stay crisp.
 
 - NEW: **a size for the Bible reference.** Settings → Bible → Reference & verse has **Reference size**, next to its colour: the reference above the verse ("John 3:16 · KJV") from 30% to 120% of the verse text, instead of always 55%. It applies on the projector, the stream and over a camera.
 
