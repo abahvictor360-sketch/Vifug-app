@@ -67,6 +67,7 @@ import { FontPicker } from "./font-picker";
 import { SlideRender } from "./slide-render";
 import { SAFE_PRESETS, SafeGuide } from "./safe-guide";
 import { PhoneMicCard } from "./phone-mic-card";
+import { newPhoneMicRoom } from "../lib/phone-mic";
 import { hexToRgba } from "./announcement-ticker";
 import { MediaPicker } from "./media-picker";
 import { useSetAllVideoSound, useMedia, useUploadMedia } from "../hooks/use-media";
@@ -2808,7 +2809,7 @@ function EngineChoice({
             >
               {WHISPER_MODELS.map((m) => (
                 <option key={m.id} value={m.id}>
-                  {m.label} - {m.size}
+                  {m.label} - {m.size}{m.recommended ? " - Recommended" : ""}
                 </option>
               ))}
               <option value="custom">Another model from Hugging Face…</option>
@@ -2993,6 +2994,7 @@ function AiSection({
             deviceId={settings?.audio?.inputDeviceId ?? null}
             onChange={(dev) =>
               patchSettings({
+                autoFollowPhoneMic: false,
                 audio: {
                   ...settings?.audio,
                   inputDeviceId: dev?.deviceId ?? null,
@@ -3000,6 +3002,15 @@ function AiSection({
                 },
               })
             }
+            phone={{
+              selected: settings?.autoFollowPhoneMic ?? false,
+              connected: phoneMic?.connected ?? false,
+              onSelect: () =>
+                patchSettings({
+                  autoFollowPhoneMic: true,
+                  autoFollowPhoneMicRoom: settings?.autoFollowPhoneMicRoom ?? newPhoneMicRoom(),
+                }),
+            }}
             noiseSuppression={settings?.audio?.noiseSuppression ?? true}
             onNoiseSuppressionChange={(v) =>
               patchSettings({
