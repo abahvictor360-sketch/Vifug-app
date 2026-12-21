@@ -7,6 +7,8 @@ GitHub Release with Windows, macOS and Linux artifacts.
 
 ## [Unreleased]
 
+- FIXED: **Vifug did not start on Linux or Mac**: it stopped at "Vifug could not start … Cannot find module '@libsql/linux-x64-gnu'" (on a Mac, '@libsql/darwin-arm64'). The part of Vifug that reads its song library comes as a separate piece for each kind of computer, and only the Windows piece was being put into the installer. The Linux AppImage and the Mac installer now carry theirs, and every build checks it is there before it is released.
+
 - FIXED: **songs stayed on "Loading song…" once a second screen was plugged in.** Every Vifug window held its own live connections to Vifug's server: three in the operator window and three more in the projector window, which opens by itself when an HDMI or VGA screen is connected. A browser allows only six connections to one address across all its windows, so from then on nothing else could load: songs, the Bible, media. Each window now has one live connection for everything it follows, and in the desktop app all of Vifug's windows share that one, so the projector, the stage display, extra screens and the add-on windows can all be open and songs still load at once.
 
 - NEW: **eight more backgrounds**, each also a ready-made theme: Emerald Room, Wine Glow, Deep Indigo, Magenta Glow, Teal Concrete, Midnight Navy, Ink Teal and Deep Sea. They ship inside Vifug (no download, no internet needed), show in every background list (Settings, Bible, Presentations, Vifug Studio) and in the theme list. Picking one of the themes puts its picture behind the words. An existing install picks them up the next time it opens.

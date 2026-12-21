@@ -27,6 +27,9 @@
       "name": "vifug-lyrics-desktop",
       "version": "1.52.0",
       "dependencies": {
+        "@libsql/darwin-arm64": "0.5.29",
+        "@libsql/darwin-x64": "0.5.29",
+        "@libsql/linux-x64-gnu": "0.5.29",
         "@libsql/win32-x64-msvc": "0.5.29",
         "@neon-rs/load": "^0.0.4",
         "@stagetimerio/grandiose": "^0.2.0",
