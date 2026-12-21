@@ -7,6 +7,8 @@ GitHub Release with Windows, macOS and Linux artifacts.
 
 ## [Unreleased]
 
+- NEW: **show another laptop's Vifug screen as a capture.** The capture picker has **Another laptop running Vifug**: type the other laptop's address and its live screen (words, background and video, with sound) shows here like any capture. Tick **Use that laptop's microphone here too** and open the link it shows on the other laptop, and AI auto-follow and the Audio Mixer here listen through that laptop's microphone.
+- FIXED: **a screen re-drawing itself until it gave up ("could not draw this screen", React error #185).** A live frame that shows exactly what is already on screen is now ignored, so a screen that answered by sending the slide again stops after one turn. Crash reports keep a longer trace.
 - CHANGED: **long Bible passages fit the lower third**: more rows (up to six) and a taller band, so a long reading stays large.
 - NEW: **fold away or hide a song's own look** in the song editor; Hide leaves a link to bring it back.
 
