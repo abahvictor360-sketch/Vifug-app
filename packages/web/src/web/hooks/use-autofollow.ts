@@ -5,7 +5,7 @@ import { SwitchGuard, type SwitchCare } from "../lib/switch-guard";
 import { parseAppCommands, type AppCommand } from "../lib/app-commands";
 import { commandTarget, findSpokenSlide, parseSlideCommands, tokens as slideTokensOf } from "../lib/slide-follow";
 import { PHONE_MIC_WAITING, liveAudioTrack } from "../lib/phone-mic";
-import { LocalRecogniser, effectiveModel, pcmFromStream } from "../lib/local-stt";
+import { LocalRecogniser, effectiveModel, pcmFromStream, DEFAULT_WHISPER_MODEL } from "../lib/local-stt";
 import { parseSpokenVersion } from "../lib/spoken-version";
 import { ParaphraseTracker } from "../lib/follow-detect";
 import type { VerseCandidate } from "../lib/verse-rank";
@@ -78,6 +78,13 @@ export type FollowEvent = {
 };
 
 /** Where a heard passage goes, decided separately for each kind of detection. */
+export type ScriptureSuggestion = {
+  query: string;
+  versionId?: string;
+  why: "quoted" | "paraphrased";
+  confidence: number;
+  at: number;
+};
 export type ScriptureGoesLive = { reference: boolean; quoted: boolean; paraphrased: boolean };
 
 /** Enough to see the last minute of a service, not enough to grow forever. */
@@ -235,6 +242,34 @@ export function useAutoFollow(opts: {
   matchQuoteRef.current = matchQuote;
   const liveForRef = useRef<ScriptureGoesLive>(scriptureLive ?? { reference: false, quoted: false, paraphrased: false });
   liveForRef.current = scriptureLive ?? { reference: false, quoted: false, paraphrased: false };
+
+  /*
+   * A verse the preacher quoted or alluded to WITHOUT naming where it is. These
+   * never go to the screen on their own: the operator is asked, and only a Yes
+   * cues it. A cited reference ("John 3:16") still goes straight through.
+   */
+  const [suggestion, setSuggestion] = useState<ScriptureSuggestion | null>(null);
+  const suggestionTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const emitScripture = useCallback(
+    (query: string, versionId: string | undefined, info: { why: "reference" | "quoted" | "paraphrased"; confidence: number; live: boolean }) => {
+      if (info.why === "reference") {
+        onScriptureRef.current?.(query, versionId, info);
+        return;
+      }
+      if (suggestionTimer.current) clearTimeout(suggestionTimer.current);
+      setSuggestion({ query, versionId, why: info.why, confidence: info.confidence, at: Date.now() });
+      // Left unanswered for a while, it goes away rather than piling up.
+      suggestionTimer.current = setTimeout(() => setSuggestion(null), 45_000);
+    },
+    [],
+  );
+  const acceptSuggestion = useCallback(() => {
+    setSuggestion((s) => {
+      if (s) onScriptureRef.current?.(s.query, s.versionId, { why: s.why, confidence: s.confidence, live: false });
+      return null;
+    });
+  }, []);
+  const dismissSuggestion = useCallback(() => setSuggestion(null), []);
   const rankRef = useRef(rankVerses);
   rankRef.current = rankVerses;
   const trackerRef = useRef(new ParaphraseTracker());
@@ -468,10 +503,10 @@ export function useAutoFollow(opts: {
         why,
         { query, versionId: version ?? undefined, confidence, live },
       );
-      onScriptureRef.current(query, version ?? undefined, { why, confidence, live });
+      emitScripture(query, version ?? undefined, { why, confidence, live });
       return true;
     },
-    [note],
+    [note, emitScripture],
   );
 
   /*
@@ -548,9 +583,9 @@ export function useAutoFollow(opts: {
           confidence: c.confidence,
         })),
       });
-      onScriptureRef.current?.(query, undefined, { why: "paraphrased", confidence: hit.cue.confidence, live });
+      emitScripture(query, undefined, { why: "paraphrased", confidence: hit.cue.confidence, live });
     },
-    [note],
+    [note, emitScripture],
   );
 
   /*
@@ -654,7 +689,8 @@ export function useAutoFollow(opts: {
       // A cited reference wins; only an unexplained sentence is tried as a paraphrase.
       if (listenForApp(sentence, false)) return;
       if (listenForSlide(sentence, false)) return;
-      if (!listenForScripture(sentence, false)) listenForParaphrase(sentence, false);
+      // Only a cited reference is acted on mid-sentence. A quotation or paraphrase waits for the finished sentence and then asks.
+      listenForScripture(sentence, false);
     },
     [listenForScripture, listenForParaphrase, listenForSlide, listenForApp],
   );
@@ -731,7 +767,7 @@ export function useAutoFollow(opts: {
         // Not necessarily the model in the dropdown: a non-English language,
         // or accented English, needs the all-languages build of it.
         effectiveModel(
-          localModelRef.current || "Xenova/whisper-base.en",
+          localModelRef.current || DEFAULT_WHISPER_MODEL,
           languageRef.current,
           accentedRef.current,
         ),
@@ -868,5 +904,5 @@ export function useAutoFollow(opts: {
 
   useEffect(() => stop, [stop]);
 
-  return { status, heard, start, stop, modelProgress, errorText, events, localDevice };
+  return { status, heard, start, stop, modelProgress, errorText, events, localDevice, suggestion, acceptSuggestion, dismissSuggestion };
 }
