@@ -7,6 +7,8 @@ GitHub Release with Windows, macOS and Linux artifacts.
 
 ## [Unreleased]
 
+- CHANGED: **a new Vifug logo and colour.** The aqua-and-cyan "V" is now the icon of the desktop app (Windows, Mac, Linux), the phone app, the browser app and the website, and sits in the app's header, the welcome screen and Settings → About. The app and the website use the logo's aqua in place of the old lime green for buttons, highlights and links. The add-on apps keep their own icons.
+
 - NEW: **a size for the Bible reference.** Settings → Bible → Reference & verse has **Reference size**, next to its colour: the reference above the verse ("John 3:16 · KJV") from 30% to 120% of the verse text, instead of always 55%. It applies on the projector, the stream and over a camera.
 
 - NEW: **a see-through bar behind the words, for subtitles.** Settings → Lyrics, Bible and Presentations each have **Bar behind the words** with a colour, **Opacity** and rounded corners, in any display mode. Lower the opacity and the camera or picture shows through while the words stay readable. The theme designer's bar has the same **Opacity** slider (it was always solid before).
