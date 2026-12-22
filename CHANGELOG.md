@@ -7,6 +7,12 @@ GitHub Release with Windows, macOS and Linux artifacts.
 
 ## [Unreleased]
 
+- CHANGED: **the online lower third shows the whole camera picture.** With "Lower third over the camera" and the Automatic design, the words now sit along the bottom in white with a black outline and no bar. Anyone who prefers the dark bar can choose it again under Settings → Streaming and output → **Behind the words**.
+
+- FIXED: **auto-fitted words stay inside the theme's text box.** With a crowded slide the words could borrow some of the margin and spill past the edges of a text box the theme had drawn; in the theme designer they ran outside the dashed frame. A theme's own box is now kept, and the designer never draws words outside it.
+
+- FIXED: **the header fits in a narrow window.** Below 1280px wide, Menu, Add-ons and Settings show as icons only, so History no longer runs into the LIVE badge.
+
 - FIXED: **phone as microphone works in the Windows and macOS app.** The phone found Vifug but the connection never came up, because the app offered the phone a hidden ".local" network name that phones cannot look up. It worked only on app.vifug.com.
 
 - NEW: **your phone is in the microphone list.** Choose **My phone (Vifug phone microphone)** in Settings → AI → Microphone or in the Audio Mixer; picking any other microphone switches the phone off.
