@@ -5,6 +5,7 @@ import { colorFilterCss } from "../lib/color-filters";
 import { applyLutToImageData, cacheLut, getCachedLut, parseCubeFile, type Lut3D } from "../lib/lut";
 import { fetchCubeText } from "../hooks/use-luts";
 import type { LiveCapture, CaptureLayout } from "../lib/live-bus";
+import { overlayModeFor, usesBand } from "../lib/live-bus";
 import { BAND_DEFAULT_COLOR, BAND_DEFAULT_IMAGE } from "../lib/band-style";
 import { useRoutedAudio } from "../hooks/use-audio-output";
 import { useDialog } from "../hooks/use-dialog";
@@ -368,7 +369,7 @@ function StreamView({
 /** How the words sit over the video in the "Lyrics over video" layout. */
 export type LowerThirdLook = Pick<
   NonNullable<LiveCapture>,
-  "overlayMode" | "overlayHeightPct" | "overlayWidthPct" | "overlayBgEnabled" | "overlayBgColor" | "overlayTextVerticalPos" | "overlayTextAlign"
+  "overlayMode" | "overlayModeSong" | "overlayModeBible" | "overlayHeightPct" | "overlayWidthPct" | "overlayBgEnabled" | "overlayBgColor" | "overlayTextVerticalPos" | "overlayTextAlign"
 >;
 // No height or colour here: left unset, a fitted band picks its own size
 // and the app's blue (see LowerThirdBand).
@@ -668,7 +669,8 @@ function LookBand({ look, text }: { look: LowerThirdLook; text: string }) {
   const items = v === "top" ? "items-start" : v === "bottom" ? "items-end" : "items-center";
   const justify = h === "left" ? "justify-start text-left" : h === "right" ? "justify-end text-right" : "justify-center text-center";
   const shadow = "0 2px 8px #000";
-  if (look.overlayMode === "fullscreen") {
+  // The preview shows a song line, so it follows the lyrics choice.
+  if (overlayModeFor(look, "song") === "fullscreen") {
     return (
       <div className="absolute inset-0 grid place-items-center px-[8cqw] text-center text-white" style={{ fontSize: "5cqw", lineHeight: 1.25, textShadow: shadow }}>
         {text}
@@ -691,15 +693,23 @@ function LookBand({ look, text }: { look: LowerThirdLook; text: string }) {
 
 /** Choose how the lower third looks, before the capture is cued. */
 function LowerThirdStyle({ look, onChange }: { look: LowerThirdLook; onChange: (patch: Partial<LowerThirdLook>) => void }) {
-  const band = look.overlayMode !== "fullscreen";
+  const band = usesBand(look);
   const pill = (active: boolean) =>
     `flex-1 rounded-md border px-2 py-1.5 text-[12px] transition-colors ${active ? "border-[var(--v-accent)] bg-[var(--v-accent-soft)] text-[var(--v-accent)]" : "border-[var(--v-border)] hover:bg-[var(--v-surface-3)]"}`;
   return (
     <section className="mb-4 rounded-md border border-[var(--v-border)] bg-[var(--v-surface)] p-3 text-left">
       <p className="mb-2 text-[12px] font-semibold uppercase tracking-wide text-[var(--v-text-faint)]">How the lower third looks</p>
       <div className="flex gap-1.5">
-        <button type="button" onClick={() => onChange({ overlayMode: "lower_third" })} className={pill(band)}>Lower third band</button>
-        <button type="button" onClick={() => onChange({ overlayMode: "fullscreen" })} className={pill(!band)}>Words fill the screen</button>
+        {([
+          ["song", "Lyrics", "overlayModeSong"],
+          ["bible", "Bible", "overlayModeBible"],
+        ] as const).map(([kind, label, key]) => (
+          <div key={kind} className="flex items-center gap-1.5">
+            <span className="w-12 shrink-0 text-[12px] text-[var(--v-text-dim)]">{label}</span>
+            <button type="button" aria-pressed={overlayModeFor(look, kind) === "lower_third"} onClick={() => onChange({ [key]: "lower_third" })} className={pill(overlayModeFor(look, kind) === "lower_third")}>Lower third band</button>
+            <button type="button" aria-pressed={overlayModeFor(look, kind) === "fullscreen"} onClick={() => onChange({ [key]: "fullscreen" })} className={pill(overlayModeFor(look, kind) === "fullscreen")}>Words fill the screen</button>
+          </div>
+        ))}
       </div>
       {band && (
         <div className="mt-3 grid gap-3 sm:grid-cols-2">

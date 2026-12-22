@@ -8,7 +8,7 @@ import { useSessionMedia, useMedia, useUploadMedia, useDeleteMedia, useUpdateMed
 import { UploadError } from "./upload-error";
 import { CapturePicker } from "./capture";
 import { useLiveState } from "../hooks/use-live";
-import { liveBus, themeToLive, type LiveCapture } from "../lib/live-bus";
+import { liveBus, themeToLive, overlayModeFor, usesBand, type LiveCapture } from "../lib/live-bus";
 import type { StageSlide } from "../lib/stage";
 import type { LiveBackground } from "../lib/live-bus";
 import { MEDIA_FITS, fitLabel, resolveFit } from "../lib/media-fit";
@@ -350,23 +350,35 @@ export function MediaPanel({
                   <p className="text-[12px] font-semibold uppercase tracking-wide text-[var(--v-text-faint)]">
                     Lyrics / Bible over video
                   </p>
-                  <div className="flex gap-1.5">
-                    {(["fullscreen", "lower_third"] as const).map((m) => (
-                      <button
-                        key={m}
-                        onClick={() => updateCapture({ overlayMode: m })}
-                        className={`flex-1 rounded-md border px-2 py-1.5 text-[12px] transition-colors ${
-                          (currentCapture.overlayMode ?? "fullscreen") === m
-                            ? "border-[var(--v-accent)] bg-[var(--v-accent-soft)] text-[var(--v-accent)]"
-                            : "border-[var(--v-border)] hover:bg-[var(--v-surface-3)]"
-                        }`}
-                      >
-                        {m === "fullscreen" ? "Full screen" : "Lower third"}
-                      </button>
-                    ))}
-                  </div>
+                  {/* Songs and verses each choose: words over the whole picture, or a lower third. */}
+                  {([
+                    ["song", "Lyrics", "overlayModeSong"],
+                    ["bible", "Bible", "overlayModeBible"],
+                  ] as const).map(([kind, label, key]) => (
+                    <div key={kind} className="flex items-center gap-1.5">
+                      <span className="w-12 shrink-0 text-[12px] text-[var(--v-text-dim)]">{label}</span>
+                      {(["fullscreen", "lower_third"] as const).map((m) => (
+                        <button
+                          key={m}
+                          aria-pressed={overlayModeFor(currentCapture, kind) === m}
+                          onClick={() => updateCapture({ [key]: m })}
+                          className={`flex-1 rounded-md border px-2 py-1.5 text-[12px] transition-colors ${
+                            overlayModeFor(currentCapture, kind) === m
+                              ? "border-[var(--v-accent)] bg-[var(--v-accent-soft)] text-[var(--v-accent)]"
+                              : "border-[var(--v-border)] hover:bg-[var(--v-surface-3)]"
+                          }`}
+                        >
+                          {m === "fullscreen" ? "Full screen" : "Lower third"}
+                        </button>
+                      ))}
+                    </div>
+                  ))}
+                  <p className="text-[11px] text-[var(--v-text-faint)]">
+                    Full screen puts the words straight over the camera, with no background of their own, the way
+                    ProPresenter does.
+                  </p>
 
-                  {currentCapture.overlayMode === "lower_third" && (
+                  {usesBand(currentCapture) && (
                     <>
                       <label className="flex items-start gap-2 rounded-md border border-[var(--v-border)] bg-[var(--v-surface-2)] px-2.5 py-2 text-[12px]">
                         <input

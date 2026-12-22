@@ -17,6 +17,7 @@
 <link rel="canonical" href="https://vifug.com/guide.html" />
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
 <meta name="theme-color" content="#080a0f" />
+<script>(function(){try{var t=localStorage.getItem("vifug-theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-theme",t);if(t==="light")document.querySelector('meta[name="theme-color"]').setAttribute("content","#f6f8fb")}catch(e){}})();</script>
 <meta name="author" content="Victor Abah" />
 
 <meta property="og:title" content="How to use Vifug - the complete guide" />
@@ -50,7 +51,7 @@
   a:hover { text-decoration:underline; text-underline-offset:2px; }
   .wrap { max-width:860px; margin:0 auto; padding:0 24px; }
 
-  header { border-bottom:1px solid var(--line-soft); position:sticky; top:0; z-index:30; background:rgba(8,10,15,.86); backdrop-filter:blur(12px); }
+  header { border-bottom:1px solid var(--line-soft); position:sticky; top:0; z-index:30; background:var(--glass); backdrop-filter:blur(12px); }
   .nav { max-width:1140px; margin:0 auto; padding:0 24px; height:64px; display:flex; align-items:center; gap:28px; }
   .brand { display:flex; align-items:center; gap:11px; font-family:var(--font-display); font-weight:700; font-size:16px; color:var(--paper); }
   .brand-mark { width:28px; height:28px; border-radius:8px; color:var(--ink); display:grid; place-items:center; background:linear-gradient(150deg,var(--live),var(--live-2)); box-shadow:0 3px 12px var(--halo); }
@@ -120,7 +121,7 @@
     display:flex; align-items:center; gap:10px; padding:12px 14px; border:1px solid var(--line); border-radius:12px;
     background:var(--sanctuary); color:var(--paper); font-size:13.5px; font-weight:500; transition:border-color .15s, transform .15s;
   }
-  .toc a:hover { border-color:#33405e; transform:translateY(-2px); text-decoration:none; }
+  .toc a:hover { border-color:var(--line-hover); transform:translateY(-2px); text-decoration:none; }
   .toc a b { color:var(--live); font-family:var(--font-display); font-weight:700; font-size:12px; }
   .toc-ic { width:30px; height:30px; border-radius:9px; display:grid; place-items:center; flex:0 0 30px; background:rgba(163,230,53,.10); color:var(--live); }
   .toc-ic svg { width:15px; height:15px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
@@ -154,7 +155,7 @@
   .path .seg { color:var(--paper); font-weight:500; }
   .path .sep { color:var(--faint); }
   .path .end { color:var(--live); font-weight:600; }
-  code, .inline-code { font-family:"IBM Plex Sans",monospace; background:var(--raise); border:1px solid var(--line); border-radius:6px; padding:1px 7px; font-size:13px; color:#dfe6f2; }
+  code, .inline-code { font-family:"IBM Plex Sans",monospace; background:var(--raise); border:1px solid var(--line); border-radius:6px; padding:1px 7px; font-size:13px; color:var(--code-ink); }
 
   .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:22px 0; }
   @media (max-width:640px) { .grid2 { grid-template-columns:1fr; } }
@@ -171,7 +172,7 @@
   .kbd-table td:first-child { width:180px; }
   kbd {
     display:inline-block; font-family:"IBM Plex Sans",monospace; font-size:12.5px; font-weight:600; color:var(--paper);
-    background:var(--raise); border:1px solid #33405e; border-bottom-width:2px; border-radius:6px; padding:3px 8px; margin-right:3px;
+    background:var(--raise); border:1px solid var(--line-hover); border-bottom-width:2px; border-radius:6px; padding:3px 8px; margin-right:3px;
   }
 
   .pane-demo { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:22px 0; }
@@ -196,8 +197,8 @@
   .cta { margin-top:64px; padding:34px; border:1px solid var(--line); border-radius:18px; background:linear-gradient(160deg,var(--surface),var(--ink)); text-align:center; }
   .cta h2 { margin:0 0 8px; }
   .cta p { color:var(--dim); margin-bottom:18px; font-size:15px; }
-  .btn { display:inline-flex; align-items:center; gap:9px; font-weight:700; font-size:14.5px; padding:12px 22px; border-radius:12px; background:var(--live); color:#0a0f04; }
-  .btn:hover { background:#b6f14a; text-decoration:none; box-shadow:0 10px 30px var(--halo); }
+  .btn { display:inline-flex; align-items:center; gap:9px; font-weight:700; font-size:14.5px; padding:12px 22px; border-radius:12px; background:var(--live); color:var(--on-live); }
+  .btn:hover { background:var(--live-hover); text-decoration:none; box-shadow:0 10px 30px var(--halo); }
   .btn.ghost { background:var(--raise); color:var(--paper); border:1px solid var(--line); }
   .btn.ghost:hover { background:var(--surface); box-shadow:none; }
   .cta-row { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
@@ -208,6 +209,8 @@
   .foot-links a { color:var(--faint); }
   .foot-links a:hover { color:var(--paper); text-decoration:none; }
 </style>
+<link rel="stylesheet" href="/theme.css" />
+<script src="/js/theme.js" defer></script>
 </head>
 <body>
 
@@ -851,6 +854,8 @@
           <h3>Lyrics over video</h3>
           <p>The video fills the screen and your lyrics or scripture sit on top of it. By default the words are centred over the whole picture. Cue a source with this layout and a settings panel appears in the <b>Capture</b> section of the Media tab where you switch to a sized <b>Lower third</b> band instead, with its own width, height and backdrop - see <a href="#media">Chapter 12</a> for that panel. (<span class="inline-code">Settings → Look &amp; feel → Display mode</span> still governs ordinary slides that aren't over live video.)</p>
           <p>The text colour and outline you already use still apply. Over a bright or busy picture, turn on the text outline or shadow so words stay readable when the shot changes.</p>
+                  <p><b>Lyrics and Bible each choose.</b> In that panel, and in the capture picker, <b>Lyrics</b> and <b>Bible</b> each have <b>Full screen</b> and <b>Lower third</b>: songs can fill the screen over the camera while verses sit in a lower third, or the other way round.</p>
+          <p><b>Words straight over the camera, like ProPresenter.</b> Full screen draws the words with no background of their own, so the camera shows through behind them. While a camera is live in this layout, the <b>Preview</b> monitor shows the next slide you cue over that same camera, so you see how it will look before you send it. Preview is silent; sending still sends what you cued.</p>
         </li>
         <li>
           <h3>Side by side</h3>
@@ -1750,7 +1755,7 @@
         On a managed church or office computer you may not have an administrator account. Whoever
         does can add the rule once, from an <b>Administrator</b> PowerShell window:
       </p>
-      <pre style="background:var(--sanctuary);border:1px solid var(--line);border-radius:12px;padding:16px 18px;overflow-x:auto;margin-bottom:18px"><code style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.7;color:#cfe89a;display:block;white-space:pre">netsh advfirewall firewall add rule ^
+      <pre style="background:var(--sanctuary);border:1px solid var(--line);border-radius:12px;padding:16px 18px;overflow-x:auto;margin-bottom:18px"><code style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.7;color:var(--live-soft-ink);display:block;white-space:pre">netsh advfirewall firewall add rule ^
   name="Vifug companion screens" ^
   dir=in action=allow ^
   program="%LOCALAPPDATA%\Programs\Vifug\Vifug.exe" ^
@@ -1878,18 +1883,28 @@
       </p>
       <p>
         <b>Spoken language</b> beside it covers the languages the on-device engine knows. The ones
-        spoken in African churches are grouped at the top: <b>Yoruba, Hausa, Swahili, Amharic,
-        Somali, Shona, Lingala, Malagasy</b> and <b>Afrikaans</b>. Choosing one of these switches
-        the model automatically - an English-only model cannot hear another language at all - and
-        Vifug says so when it does.
+        spoken in African churches are grouped at the top: <b>Igbo, Yoruba, Hausa, Nigerian Pidgin,
+        Twi, Ewe, Zulu, Xhosa, Wolof, Kinyarwanda, Luganda, Swahili, Amharic, Somali, Shona, Lingala,
+        Malagasy</b> and <b>Afrikaans</b>. Choosing one of these switches the model automatically -
+        an English-only model cannot hear another language at all - and Vifug says so when it does.
+      </p>
+      <h3>Igbo, Yoruba, Hausa and the languages Whisper does not know</h3>
+      <p>
+        Whisper hears Igbo, Pidgin and Twi not at all, and Yoruba and Hausa badly. For these, Vifug
+        uses <b>Omnilingual</b> instead: Meta's speech model trained on more than 1,600 languages,
+        including all of them. It is chosen by itself when you pick one of these languages, whichever
+        model is selected, and Settings says so. It is about 370 MB, downloaded once, and then works
+        offline like the rest. It writes no punctuation and runs on the processor, which is fast
+        enough to follow a song.
+      </p>
+      <p>
+        Tone marks and dots under letters (ẹ, ọ̀, ị) are ignored when Vifug matches what it heard
+        against the slide, so a word heard with the wrong tone still matches.
       </p>
       <div class="callout">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/></svg>
         <p>
-          Whisper cannot hear <b>Igbo</b>, <b>Nigerian Pidgin</b> or <b>Twi</b>. It was never
-          trained on them and no setting changes that. Vifug ships Bibles in those languages, so
-          they can still be put on screen by hand or cued from a service plan - only the listening
-          part is unavailable.
+          Deepgram does not offer Igbo, Yoruba or Hausa. For these, use the on-device engine.
         </p>
       </div>
       <p>

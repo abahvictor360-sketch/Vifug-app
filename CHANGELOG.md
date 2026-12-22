@@ -7,6 +7,12 @@ GitHub Release with Windows, macOS and Linux artifacts.
 
 ## [Unreleased]
 
+- NEW: **AI auto-follow understands Igbo, Yoruba, Hausa and more.** The on-device engine now has **Omnilingual**, Meta's speech model trained on more than 1,600 languages. Pick Igbo, Yoruba, Hausa, Nigerian Pidgin, Twi, Ewe, Zulu, Xhosa, Wolof, Kinyarwanda or Luganda as the spoken language and it is used automatically (about 370 MB, downloaded once, then works offline).
+- FIXED: **auto-follow matches words written with tone marks.** Yoruba and Igbo marks used to split a word into pieces that matched nothing; they are now ignored when matching.
+- NEW: **choose full screen or lower third for lyrics and for Bible separately** over a camera, in the capture picker and in Media › Capture.
+- NEW: **Preview shows the next slide over the live camera**, with no background of its own, as it will look on air (like ProPresenter).
+- NEW: **the website has a light mode**, following the computer's setting, with a sun/moon switch in the header.
+
 - NEW: **show another laptop's Vifug screen as a capture.** The capture picker has **Another laptop running Vifug**: type the other laptop's address and its live screen (words, background and video, with sound) shows here like any capture. Tick **Use that laptop's microphone here too** and open the link it shows on the other laptop, and AI auto-follow and the Audio Mixer here listen through that laptop's microphone.
 - FIXED: **a screen re-drawing itself until it gave up ("could not draw this screen", React error #185).** A live frame that shows exactly what is already on screen is now ignored, so a screen that answered by sending the slide again stops after one turn. Crash reports keep a longer trace.
 - CHANGED: **long Bible passages fit the lower third**: more rows (up to six) and a taller band, so a long reading stays large.

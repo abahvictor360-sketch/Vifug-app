@@ -17,6 +17,7 @@
 <link rel="canonical" href="https://vifug.com/" />
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
 <meta name="theme-color" content="#080a0f" />
+<script>(function(){try{var t=localStorage.getItem("vifug-theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-theme",t);if(t==="light")document.querySelector('meta[name="theme-color"]').setAttribute("content","#f6f8fb")}catch(e){}})();</script>
 <meta name="author" content="Victor Abah" />
 
 <meta property="og:title" content="Vifug - put the Word on the screen" />
@@ -171,7 +172,7 @@
   header.fixed-header { position: fixed; top: 14px; animation: slide-down .32s var(--ease-out); }
   header.fixed-header .nav {
     height: 58px; padding: 0 8px 0 18px;
-    background: rgba(13, 18, 32, 0.82); backdrop-filter: blur(16px);
+    background: var(--glass); backdrop-filter: blur(16px);
     border-color: var(--line); box-shadow: 0 16px 46px rgba(0,0,0,.55);
   }
   /* Shrink just the nav's Download button once the header goes sticky -
@@ -200,7 +201,7 @@
   .menu-btn:focus-visible { outline: 2px solid var(--live); outline-offset: 2px; }
   .nav-end { display: flex; align-items: center; }
   .mobile-menu { position: absolute; right: 24px; left: 24px; top: calc(100% + 6px); padding: 8px; border-radius: 16px;
-    background: rgba(13, 18, 32, 0.96); backdrop-filter: blur(16px); border: 1px solid var(--line); box-shadow: 0 20px 50px rgba(0,0,0,.55);
+    background: var(--glass-strong); backdrop-filter: blur(16px); border: 1px solid var(--line); box-shadow: 0 20px 50px rgba(0,0,0,.55);
     display: grid; transform-origin: top right; opacity: 0; transform: scale(.96) translateY(-4px); pointer-events: none; visibility: hidden;
     transition: opacity .18s var(--ease-out), transform .18s var(--ease-out), visibility 0s linear .18s; }
   .mobile-menu.open { opacity: 1; transform: none; pointer-events: auto; visibility: visible; transition-delay: 0s; }
@@ -213,7 +214,7 @@
   /* keyboard focus + skip link */
   a:focus-visible, summary:focus-visible { outline: 2px solid var(--live); outline-offset: 3px; border-radius: 6px; }
   .skip { position: absolute; left: 16px; top: -60px; z-index: 100; padding: 10px 16px; border-radius: 10px;
-    background: var(--live); color: #0a0f04; font-weight: 700; transition: top .15s var(--ease-out); }
+    background: var(--live); color: var(--on-live); font-weight: 700; transition: top .15s var(--ease-out); }
   .skip:focus { top: 12px; }
 
   /* ---------- buttons ---------- */
@@ -223,12 +224,12 @@
     border: 1px solid var(--line); background: var(--raise); color: var(--paper);
     transition: transform .16s var(--ease-out), box-shadow .2s, background .15s, border-color .15s;
   }
-  .btn:hover { background: var(--surface); border-color: #33405e; }
+  .btn:hover { background: var(--surface); border-color: var(--line-hover); }
   @media (hover: hover) and (pointer: fine) { .btn:hover { transform: translateY(-2px); } }
   .btn:active { transform: scale(.97); }
   .btn:focus-visible { outline: 2px solid var(--live); outline-offset: 3px; }
-  .btn-live { background: var(--live); border-color: var(--live); color: #0a0f04; font-weight: 700; }
-  .btn-live:hover { background: #b6f14a; box-shadow: 0 10px 30px var(--halo); }
+  .btn-live { background: var(--live); border-color: var(--live); color: var(--on-live); font-weight: 700; }
+  .btn-live:hover { background: var(--live-hover); box-shadow: 0 10px 30px var(--halo); }
   .btn-lg { padding: 15px 26px; font-size: 15px; border-radius: 14px; }
   /* Solid marks (the OS logos) paint with fill; the stroked download
      glyph sets fill="none" on the element, which wins over this. */
@@ -367,8 +368,8 @@
   .cform-actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
   .cform-note { font-size: 13px; color: var(--faint); }
   .cform-msg { margin-top: 16px; padding: 13px 16px; border-radius: 12px; font-size: 14px; display: none; }
-  .cform-msg.ok { display: block; background: rgba(163,230,53,.10); border: 1px solid rgba(163,230,53,.35); color: #d4f58a; }
-  .cform-msg.bad { display: block; background: rgba(244,183,64,.10); border: 1px solid rgba(244,183,64,.35); color: #f6cf85; }
+  .cform-msg.ok { display: block; background: rgba(163,230,53,.10); border: 1px solid rgba(163,230,53,.35); color: var(--live-soft-ink); }
+  .cform-msg.bad { display: block; background: rgba(244,183,64,.10); border: 1px solid rgba(244,183,64,.35); color: var(--amber-ink); }
 
   /* ---------- support ---------- */
   .sup-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 40px; }
@@ -386,7 +387,7 @@
   .sup-tick { position: absolute; top: 14px; right: 14px; width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid var(--line);
     display: grid; place-items: center; color: transparent; transition: all .15s; }
   .sup-tick svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
-  @media (hover: hover) and (pointer: fine) { .sup:hover .sup-body { border-color: #33405e; } }
+  @media (hover: hover) and (pointer: fine) { .sup:hover .sup-body { border-color: var(--line-hover); } }
   .sup input:checked ~ .sup-body { border-color: var(--live); background: linear-gradient(180deg, rgba(163,230,53,.08), var(--sanctuary)); }
   .sup input:checked ~ .sup-tick { background: var(--live); border-color: var(--live); color: #0a0f1a; }
   .sup input:focus-visible ~ .sup-body { box-shadow: 0 0 0 3px var(--halo); }
@@ -403,7 +404,7 @@
     border: 1px solid var(--line); border-radius: 18px; padding: 26px;
     transition: border-color .2s, transform .2s var(--ease-out);
   }
-  @media (hover: hover) and (pointer: fine) { .feat:hover { border-color: #33405e; transform: translateY(-3px); } }
+  @media (hover: hover) and (pointer: fine) { .feat:hover { border-color: var(--line-hover); transform: translateY(-3px); } }
   .feat .ic { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; margin-bottom: 18px;
     background: rgba(163,230,53,.10); color: var(--live); border: 1px solid rgba(163,230,53,.22); }
   .feat .ic svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
@@ -455,7 +456,7 @@
   /* faq */
   .faq { max-width: 760px; margin: 44px auto 0; }
   details { border: 1px solid var(--line); border-radius: 14px; background: var(--sanctuary); margin-bottom: 11px; overflow: hidden; }
-  details[open] { border-color: #33405e; }
+  details[open] { border-color: var(--line-hover); }
   summary { cursor: pointer; padding: 18px 20px; font-weight: 600; font-size: 15px; list-style: none; display: flex; justify-content: space-between; gap: 16px; align-items: center; }
   summary::-webkit-details-marker { display: none; }
   summary::after { content: "+"; color: var(--live); font-size: 20px; font-weight: 400; line-height: 1; }
@@ -509,6 +510,8 @@
     html { scroll-behavior: auto; }
   }
 </style>
+<link rel="stylesheet" href="/theme.css" />
+<script src="/js/theme.js" defer></script>
 </head>
 <body>
 

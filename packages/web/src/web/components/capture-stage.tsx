@@ -5,6 +5,7 @@ import { balanceLines, rowsFor } from "../lib/balance-lines";
 import { BAND_REF_COLOR, BAND_DEFAULT_IMAGE, BAND_DEFAULT_COLOR } from "../lib/band-style";
 import { CaptureView } from "./capture";
 import type { LiveState, LiveCapture } from "../lib/live-bus";
+import { overlayModeFor } from "../lib/live-bus";
 import { shapeRatio } from "../lib/capture-shape";
 import { useMediaUrl } from "../hooks/use-media-url";
 import { useAudioOutputMuted } from "../hooks/use-audio-output";
@@ -253,7 +254,8 @@ export function CaptureStage({
   }
 
   if (layout === "overlay") {
-    const overlayMode = capture.overlayMode ?? "fullscreen";
+    // Songs and verses may sit differently over the same camera.
+    const overlayMode = overlayModeFor(capture, state.kind);
     return (
       <div style={root}>
         <ShapedVideo capture={capture} av={av} />

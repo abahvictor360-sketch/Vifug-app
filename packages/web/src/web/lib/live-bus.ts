@@ -181,6 +181,20 @@ export type LiveTheme = {
  */
 export type CaptureLayout = "full" | "overlay" | "pip";
 
+/** Full screen or lower third, for what is on screen now: a verse, or anything else (a song, a slide). */
+export function overlayModeFor(
+  capture: { overlayMode?: "fullscreen" | "lower_third"; overlayModeSong?: "fullscreen" | "lower_third"; overlayModeBible?: "fullscreen" | "lower_third" },
+  kind: string | undefined | null,
+): "fullscreen" | "lower_third" {
+  const own = kind === "bible" ? capture.overlayModeBible : capture.overlayModeSong;
+  return own ?? capture.overlayMode ?? "fullscreen";
+}
+
+/** Whether either kind of content uses the lower-third band (so its settings are worth showing). */
+export function usesBand(capture: Parameters<typeof overlayModeFor>[0]): boolean {
+  return overlayModeFor(capture, "song") === "lower_third" || overlayModeFor(capture, "bible") === "lower_third";
+}
+
 /**
  * Live video mirrored to the output - a screen, a window, or a camera/capture
  * card. Only the source id travels on the bus: a MediaStream can't cross
@@ -241,6 +255,13 @@ export type LiveCapture = {
    * undefined = "fullscreen" (today's default behaviour).
    */
   overlayMode?: "fullscreen" | "lower_third";
+  /**
+   * overlay only: the same choice for songs and for Bible verses separately -
+   * lyrics filling the screen over the camera, say, and verses as a lower
+   * third. undefined = follow overlayMode.
+   */
+  overlayModeSong?: "fullscreen" | "lower_third";
+  overlayModeBible?: "fullscreen" | "lower_third";
   /** overlay + lower_third: band height, % of frame height (10-100). */
   overlayHeightPct?: number;
   /** overlay + lower_third: band width, % of frame width (20-100). */
