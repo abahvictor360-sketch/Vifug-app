@@ -7,6 +7,8 @@ GitHub Release with Windows, macOS and Linux artifacts.
 
 ## [Unreleased]
 
+- IMPROVED: **the guide and website in French, Spanish, Portuguese, German and Swahili.** The new lower-third section, the timer, text margin and screen-theme pages and the homepage additions are translated, and Swahili's remaining English headings and buttons too. The lower-third buttons in the app now read correctly in every language (for example "Background" no longer shows as "Historique" in French or "Malezi" in Swahili, and "Right" no longer as "Correcto" or "Richtig").
+
 - NEW: **any of the app's backgrounds behind the lower third, or your own.** Under the band's **With background**, the picker now offers every background in Media - pictures, moving backgrounds and colours, with **Show all** past the first 24 - and **Upload** takes a picture or a video from this device. A moving background plays muted on a loop behind the reference and the verse.
 
 - NEW: **the lower third stays below the speaker's face.** A long verse or a slide of points makes the band taller only up to a limit, 40% of the screen unless you change **Highest the band may grow** (Media → Capture, and the capture picker). Past it the words get smaller instead.
