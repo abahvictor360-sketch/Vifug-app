@@ -7,6 +7,8 @@ GitHub Release with Windows, macOS and Linux artifacts.
 
 ## [Unreleased]
 
+- NEW: **the website picks the language from the visitor's country.** It reads the country the visit comes from (or, failing that, the time zone). If the browser is set to English but the country speaks French, Spanish, Portuguese, German or Swahili, a bar at the bottom asks, in that language, whether to switch: "Ce site existe aussi en français. Passer au français / Garder l'anglais". The answer is remembered. If the browser is in a language the site doesn't have (Italian or Lingala, say), the country's language is used straight away. Nothing about the visitor is stored on the server.
+
 - FIXED: **the last English on the translated website.** The latest version, release date and download sizes now show in the page's language (the date too: "Publiée le 23 décembre 2026"), key names such as Esc and Enter are translated, and the remaining menu and caption words are done. Product, app and file names stay as they are in every language.
 
 - IMPROVED: **the guide and website in French, Spanish, Portuguese, German and Swahili.** The new lower-third section, the timer, text margin and screen-theme pages and the homepage additions are translated, and Swahili's remaining English headings and buttons too. The lower-third buttons in the app now read correctly in every language (for example "Background" no longer shows as "Historique" in French or "Malezi" in Swahili, and "Right" no longer as "Correcto" or "Richtig").
