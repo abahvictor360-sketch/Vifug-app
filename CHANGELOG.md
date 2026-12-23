@@ -7,6 +7,8 @@ GitHub Release with Windows, macOS and Linux artifacts.
 
 ## [Unreleased]
 
+- FIXED: **the last English on the translated website.** The latest version, release date and download sizes now show in the page's language (the date too: "Publiée le 23 décembre 2026"), key names such as Esc and Enter are translated, and the remaining menu and caption words are done. Product, app and file names stay as they are in every language.
+
 - IMPROVED: **the guide and website in French, Spanish, Portuguese, German and Swahili.** The new lower-third section, the timer, text margin and screen-theme pages and the homepage additions are translated, and Swahili's remaining English headings and buttons too. The lower-third buttons in the app now read correctly in every language (for example "Background" no longer shows as "Historique" in French or "Malezi" in Swahili, and "Right" no longer as "Correcto" or "Richtig").
 
 - NEW: **any of the app's backgrounds behind the lower third, or your own.** Under the band's **With background**, the picker now offers every background in Media - pictures, moving backgrounds and colours, with **Show all** past the first 24 - and **Upload** takes a picture or a video from this device. A moving background plays muted on a loop behind the reference and the verse.
