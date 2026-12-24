@@ -7,6 +7,10 @@ GitHub Release with Windows, macOS and Linux artifacts.
 
 ## [Unreleased]
 
+- FIXED: **words big enough to read from the back again.** Lyrics and presentation slides keep exactly the lines they were written with (a one-line slide stays one line, a two-line slide stays two) and are drawn as big as that allows; only a line too long to read on one row still wraps. Lyrics are no longer drawn at 90% of that size. A fixed font size set on a theme or in Settings no longer leaves full-screen words tiny: they are at least a tenth of the screen's height, or as big as fits when that is less. Lower thirds keep their own sizing, and Bible verses are sized as before.
+
+- FIXED: **the Live monitor going black.** With the main screen set to show visuals behind the words but no clip playing, the Live monitor and the projector dropped the slide's background and showed words on black, and a picture sent live showed nothing. They now show the slide as it is until a clip plays.
+
 - IMPROVED: **the homepage and guide on languages.** A new "In your language" feature card and FAQ answer, and the guide's "Language and region" section describes the website's language bar. Menu names in the translations now match the app (Swahili "Mipangilio" for Settings, German "Land" for Country, French "Général"), and "Show fewer features" is translated.
 
 - NEW: **the website picks the language from the visitor's country.** It reads the country the visit comes from (or, failing that, the time zone). If the browser is set to English but the country speaks French, Spanish, Portuguese, German or Swahili, a bar at the bottom asks, in that language, whether to switch: "Ce site existe aussi en français. Passer au français / Garder l'anglais". The answer is remembered. If the browser is in a language the site doesn't have (Italian or Lingala, say), the country's language is used straight away. Nothing about the visitor is stored on the server.
