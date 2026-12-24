@@ -2074,6 +2074,15 @@
       <h2>AI auto-follow</h2>
       <p class="lead">Vifug listens to the room and keeps the screen with the service - advancing song slides as they are sung, and putting scripture up as the preacher reads or quotes it. Everything here lives in <span class="inline-code">Settings &rsaquo; AI auto-follow</span>, and your own next/prev always wins: the moment you touch a control, auto-follow carries on from wherever you left it.</p>
 
+      <h3 id="follow-songs" style="font-family:var(--font-display);font-size:16.5px;font-weight:600;margin:26px 0 10px">How it keeps up with a song</h3>
+      <p>
+        Vifug reads the song while it listens, word by word, so it knows not just which slide is being sung but how far into it the singer is.
+        As the last two or three words of a slide are sung, the next slide goes up, so it is already there when the singer reaches it.
+        If it missed that, the first two words of the next slide are enough to move on.
+        When the singer leaves the order, four words in a row from anywhere in the song take the screen there: straight to the chorus after a verse, back to verse one, or the bridge. A chorus that comes back after every verse goes to its next appearance.
+        A slide that sings the same words twice waits for the second time before it moves on, and the screen is never pulled back to the slide it just left while the singer finishes it.
+      </p>
+
       <h3 style="font-family:var(--font-display);font-size:16.5px;font-weight:600;margin:26px 0 10px">Choosing an engine</h3>
       <p>There are two recognisers, and the switch is at the top of the panel.</p>
       <ul>
