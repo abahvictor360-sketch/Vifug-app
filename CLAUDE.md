@@ -32,3 +32,12 @@ share git history, so changes are ported by hand, not merged or cherry-picked.
 The "Track vifug-lyrics changes" workflow (`.github/workflows/lyrics-sync.yml`)
 checks vifug-lyrics daily and keeps an issue labelled `lyrics-sync` listing
 whatever is still waiting.
+
+## Homepage and guide go with every change
+
+Every new feature or change people will notice also updates `docs/index.html`
+(a feature card, FAQ answer or wording) and `docs/guide.html` (the section
+that covers it), in the same
+work, without asking first. New or changed sentences are then translated in
+`docs/i18n/<lang>.json` for every language (run `tools/site-i18n-extract.cjs`
+to find them).
