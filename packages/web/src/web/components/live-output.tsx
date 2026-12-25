@@ -1,3 +1,4 @@
+import { micCleanupKey } from "../lib/mic-input";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AnnouncementTicker } from "./announcement-ticker";
 import { TimerOverlay } from "./timer-overlay";
@@ -157,7 +158,7 @@ export function LiveOutput({
 
   const picture = (
     <MappedOutput output={vout}>
-      <ScreenPicture state={state} screenId={screenId} scale={!!canvas} playAudio={playAudio} micDeviceId={settings?.audio?.inputDeviceId ?? null} />
+      <ScreenPicture state={state} screenId={screenId} scale={!!canvas} playAudio={playAudio} micDeviceId={settings?.audio?.inputDeviceId ?? null} micCleanup={micCleanupKey(settings?.audio)} />
       {settings?.safeGuide?.output && <SafeGuide theme={state.theme} />}
       <LogoOverlay logo={settings?.logo} hasVideo={!!state.capture} tickerTop={announcement?.enabled && announcement.position === "top"} />
       <TimerOverlay timer={screenTimer} screen="live" tickerTop={announcement?.enabled && announcement.position === "top"} />

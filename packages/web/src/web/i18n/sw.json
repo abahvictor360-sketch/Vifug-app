@@ -2504,5 +2504,13 @@
 "Visuals": "Picha za mwendo",
 "Welcome, offering, event posters: pictures with words on them land here by themselves. Click one to preview it, double-click to put it on the screen.": "Karibu, sadaka, matangazo ya matukio: picha zenye maneno huja hapa zenyewe. Bofya kwa onyesho la awali, bofya mara mbili kuiweka kwenye skrini.",
 "What else it listens for": "Inachosikiliza pia",
-"{volume}% - playing": "{volume}% - inacheza"
+"{volume}% - playing": "{volume}% - inacheza",
+"Echo cancellation": "Kuondoa mwangwi",
+"Hear what the app is getting from this microphone, after noise reduction. Use headphones.": "Sikia programu inachopata kutoka kwa maikrofoni hii, baada ya kupunguza kelele. Tumia vipokea sauti.",
+"Listen": "Sikiliza",
+"Listen on": "Sikiliza kwenye",
+"RNNoise: removes fans, air conditioning, hum, crowd murmur and hiss and keeps the voice": "RNNoise: huondoa feni, kiyoyozi, mvumo, minong'ono na mzomeo, na kubaki na sauti",
+"Removes the app's own sound coming back into the mic from the speakers": "Huondoa sauti ya programu inayorudi kwenye maikrofoni kutoka kwa spika",
+"Stop listening": "Acha kusikiliza",
+"Use headphones: through the room speakers the mic will howl.": "Tumia vipokea sauti: kupitia spika za ukumbi maikrofoni italia."
 }
