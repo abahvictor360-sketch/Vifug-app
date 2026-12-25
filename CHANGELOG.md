@@ -7,6 +7,8 @@ GitHub Release with Windows, macOS and Linux artifacts.
 
 ## [Unreleased]
 
+- A picture or video sent live from the Media tab (or by voice, or a mentioned flyer) now takes a camera or YouTube link off the screen, so the picture shows and the link's sound stops; double-clicking the link in the Capture tab puts it back with its sound, and a mentioned flyer puts it back by itself.
+- FIXED: poor YouTube sound. Every copy of a link (operator Preview and Live columns, thumbnails) played its own sound a moment apart from the output window; now only the output window plays it, including an output window the operator window did not open itself.
 - Microphone noise reduction now uses RNNoise, with a separate Echo cancellation switch; both stay off until turned on, and the browser's own clean-up is switched off everywhere the app opens a mic (Auto-Follow, meters, streaming, captures with mic sound, the phone microphone). New Listen button plays the mic, after clean-up, to a chosen headset.
 - Settings are quieter: each option shows its name only, and its explanation comes up while the pointer is on the name (dotted underline), with a link to the guide. Show help text at the top puts them all back.
 - The Audio Mixer's Media strip moves for more than background videos: a camera or capture card with its sound on, a clip shown as a capture, and (in the desktop app) a YouTube or Vimeo link. Its slider and mute now reach captures and YouTube/Vimeo links too; in the desktop app the mute silences any other linked page as well. Pick the speakers or headset media plays through right on the strip, with Test.
