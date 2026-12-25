@@ -1,3 +1,5 @@
+import { SpeakerPicker } from "../components/speaker-picker";
+import type { AudioOutputDevice } from "../lib/audio-output";
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import {
@@ -3843,6 +3845,8 @@ function StreamPanel({
             muted={settings?.stream?.mediaMuted ?? false}
             onChangeVolume={(v) => setStream({ mediaVolume: v })}
             onToggleMute={() => setStream({ mediaMuted: !(settings?.stream?.mediaMuted ?? false) })}
+            outputDeviceId={settings?.audio?.outputDeviceId ?? null}
+            onChangeOutput={(dev) => setAudio({ outputDeviceId: dev?.deviceId ?? null, outputLabel: dev?.label ?? null })}
           />
         </div>
         {/* Master out. The two strips above are sources; this is the one
@@ -3963,11 +3967,16 @@ function MediaChannel({
   muted,
   onChangeVolume,
   onToggleMute,
+  outputDeviceId,
+  onChangeOutput,
 }: {
   volume: number;
   muted: boolean;
   onChangeVolume: (v: number) => void;
   onToggleMute: () => void;
+  /** The speakers or headset media plays through - the same choice as Settings → General → Sound output. */
+  outputDeviceId: string | null;
+  onChangeOutput: (dev: AudioOutputDevice | null) => void;
 }) {
   const tr = useT();
   const { level, active } = useMediaLevel();
@@ -4002,8 +4011,11 @@ function MediaChannel({
         className="mt-2 w-full accent-[var(--v-accent)] disabled:opacity-40"
       />
       <p className="mt-1 text-[11px] text-[var(--v-text-faint)]">
-        {active ? tr("{volume}% - a video is playing", { volume }) : tr("No unmuted video is on air right now.")}
+        {active ? tr("{volume}% - playing", { volume }) : tr("Nothing with sound is playing.")}
       </p>
+      <div className="mt-2">
+        <SpeakerPicker compact deviceId={outputDeviceId} onChange={onChangeOutput} />
+      </div>
     </div>
   );
 }
@@ -4047,7 +4059,7 @@ function OutputChannel({
         <span className="block truncate text-[11px] text-[var(--v-text-faint)]">
           {muted
             ? "Nothing the app plays is being heard."
-            : tr("{device} - change it in Settings → General.", { device: deviceLabel ?? tr("System default device") })}
+            : deviceLabel ?? tr("System default device")}
         </span>
       </div>
     </div>
