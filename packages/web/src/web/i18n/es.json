@@ -2614,5 +2614,13 @@
 "VLyrics": "VLyrics",
 "Welcome, offering, event posters: pictures with words on them land here by themselves. Click one to preview it, double-click to put it on the screen.": "Bienvenida, ofrenda, carteles de eventos: las imágenes con texto llegan aquí solas. Clic para la vista previa, doble clic para ponerla en pantalla.",
 "What else it listens for": "Qué más escucha",
-"{volume}% - playing": "{volume}% - reproduciendo"
+"{volume}% - playing": "{volume}% - reproduciendo",
+"Echo cancellation": "Cancelación de eco",
+"Hear what the app is getting from this microphone, after noise reduction. Use headphones.": "Oír lo que la aplicación recibe de este micrófono, tras la reducción de ruido. Use auriculares.",
+"Listen": "Escuchar",
+"Listen on": "Escuchar en",
+"RNNoise: removes fans, air conditioning, hum, crowd murmur and hiss and keeps the voice": "RNNoise: quita ventiladores, aire acondicionado, zumbido, murmullo y siseo, y conserva la voz",
+"Removes the app's own sound coming back into the mic from the speakers": "Quita el sonido de la aplicación que vuelve al micrófono desde los altavoces",
+"Stop listening": "Dejar de escuchar",
+"Use headphones: through the room speakers the mic will howl.": "Use auriculares: por los altavoces de la sala el micrófono acoplará."
 }

@@ -2595,5 +2595,13 @@
 "Visuals": "Visuais",
 "Welcome, offering, event posters: pictures with words on them land here by themselves. Click one to preview it, double-click to put it on the screen.": "Boas-vindas, oferta, cartazes de eventos: imagens com texto chegam aqui sozinhas. Clique para pré-visualizar, clique duas vezes para pôr na tela.",
 "What else it listens for": "O que mais ele escuta",
-"{volume}% - playing": "{volume}% - tocando"
+"{volume}% - playing": "{volume}% - tocando",
+"Echo cancellation": "Cancelamento de eco",
+"Hear what the app is getting from this microphone, after noise reduction. Use headphones.": "Ouvir o que o app recebe deste microfone, após a redução de ruído. Use fones.",
+"Listen": "Ouvir",
+"Listen on": "Ouvir em",
+"RNNoise: removes fans, air conditioning, hum, crowd murmur and hiss and keeps the voice": "RNNoise: tira ventiladores, ar-condicionado, zumbido, murmúrio e chiado, e mantém a voz",
+"Removes the app's own sound coming back into the mic from the speakers": "Tira o som do app que volta ao microfone pelos alto-falantes",
+"Stop listening": "Parar de ouvir",
+"Use headphones: through the room speakers the mic will howl.": "Use fones: pelos alto-falantes da sala o microfone vai microfonar."
 }

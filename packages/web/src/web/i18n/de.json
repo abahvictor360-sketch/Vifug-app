@@ -2663,5 +2663,13 @@
 "Speech service & language": "Sprachdienst & Sprache",
 "Welcome, offering, event posters: pictures with words on them land here by themselves. Click one to preview it, double-click to put it on the screen.": "Willkommen, Kollekte, Veranstaltungsplakate: Bilder mit Text landen von selbst hier. Klicken für die Vorschau, Doppelklick bringt es auf den Bildschirm.",
 "What else it listens for": "Worauf es noch hört",
-"{volume}% - playing": "{volume}% - läuft"
+"{volume}% - playing": "{volume}% - läuft",
+"Echo cancellation": "Echounterdrückung",
+"Hear what the app is getting from this microphone, after noise reduction. Use headphones.": "Hören, was die App von diesem Mikrofon bekommt, nach der Rauschunterdrückung. Kopfhörer verwenden.",
+"Listen": "Mithören",
+"Listen on": "Mithören über",
+"RNNoise: removes fans, air conditioning, hum, crowd murmur and hiss and keeps the voice": "RNNoise: entfernt Lüfter, Klimaanlage, Brummen, Gemurmel und Rauschen und behält die Stimme",
+"Removes the app's own sound coming back into the mic from the speakers": "Entfernt den Ton der App, der aus den Lautsprechern zurück ins Mikrofon kommt",
+"Stop listening": "Mithören beenden",
+"Use headphones: through the room speakers the mic will howl.": "Kopfhörer verwenden: über die Raumlautsprecher koppelt das Mikrofon zurück."
 }

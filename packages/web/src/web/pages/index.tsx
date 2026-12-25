@@ -1,3 +1,4 @@
+import { micCleanupKey } from "../lib/mic-input";
 import { SpeakerPicker } from "../components/speaker-picker";
 import type { AudioOutputDevice } from "../lib/audio-output";
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
@@ -1119,7 +1120,8 @@ export default function OperatorPage() {
     threshold: settings?.autoFollowThreshold ?? 0.34,
     lookahead: settings?.autoFollowLookahead ?? 3,
     inputDeviceId: settings?.audio?.inputDeviceId ?? null,
-    noiseSuppression: settings?.audio?.noiseSuppression ?? true,
+    noiseSuppression: settings?.audio?.noiseSuppression ?? false,
+    echoCancellation: settings?.audio?.echoCancellation ?? false,
     engine: settings?.autoFollowEngine ?? "deepgram",
     localModel: settings?.autoFollowLocalModel ?? null,
     localModelHost: settings?.autoFollowModelHost ?? null,
@@ -1174,7 +1176,7 @@ export default function OperatorPage() {
   // shortcut always calls the current toggle without re-registering the
   // listener every tick of the elapsed-time counter.
   const recorder = useRecorder();
-  const streamer = useStreamer(settings?.audio?.inputDeviceId ?? null, settings?.online?.mode === "lower_third");
+  const streamer = useStreamer(settings?.audio?.inputDeviceId ?? null, settings?.online?.mode === "lower_third", micCleanupKey(settings?.audio));
   const streamConfig = useStreamConfig();
   const streamTargets = readyDestinations(streamConfig).length;
   const recorderRef = useRef(recorder);
@@ -3791,7 +3793,6 @@ function StreamPanel({
         inputDeviceId: settings?.audio?.inputDeviceId ?? null,
         inputLabel: settings?.audio?.inputLabel ?? null,
         muted: settings?.audio?.muted ?? false,
-        noiseSuppression: settings?.audio?.noiseSuppression ?? true,
         // Spread the whole stored block, not a hand-listed copy of it: the
         // list is exactly what this comment warns about, and it had already
         // fallen behind - a mic change from the mixer wiped the chosen
@@ -3821,7 +3822,11 @@ function StreamPanel({
             deviceId={settings?.audio?.inputDeviceId ?? null}
             deviceLabel={settings?.audio?.inputLabel ?? null}
             muted={settings?.audio?.muted ?? false}
-            noiseSuppression={settings?.audio?.noiseSuppression ?? true}
+            noiseSuppression={settings?.audio?.noiseSuppression ?? false}
+            echoCancellation={settings?.audio?.echoCancellation ?? false}
+            listenDeviceId={settings?.audio?.listenDeviceId ?? null}
+            onChangeListenDevice={(dev) => setAudio({ listenDeviceId: dev?.deviceId ?? null })}
+            onToggleEchoCancellation={(v) => setAudio({ echoCancellation: v })}
             onChangeDevice={(dev) =>
               patchSettings({
                 autoFollowPhoneMic: false,
@@ -3869,11 +3874,19 @@ function MicChannel({
   deviceLabel,
   muted,
   noiseSuppression,
+  echoCancellation,
+  listenDeviceId,
+  onChangeListenDevice,
+  onToggleEchoCancellation,
   onChangeDevice,
   onToggleMute,
   onToggleNoiseSuppression,
   phone,
 }: {
+  echoCancellation: boolean;
+  listenDeviceId: string | null;
+  onChangeListenDevice: (dev: AudioOutputDevice | null) => void;
+  onToggleEchoCancellation: (v: boolean) => void;
   phone?: PhoneMicChoice;
   deviceId: string | null;
   deviceLabel: string | null;
@@ -3918,6 +3931,7 @@ function MicChannel({
     enabled: onScreen && pageVisible && !muted,
     deviceId,
     noiseSuppression,
+    echoCancellation,
   });
 
   return (
@@ -3953,6 +3967,10 @@ function MicChannel({
           onChange={onChangeDevice}
           noiseSuppression={noiseSuppression}
           onNoiseSuppressionChange={onToggleNoiseSuppression}
+          echoCancellation={echoCancellation}
+          onEchoCancellationChange={onToggleEchoCancellation}
+          listenDeviceId={listenDeviceId}
+          onListenDeviceChange={onChangeListenDevice}
           phone={phone}
         />
       </div>
