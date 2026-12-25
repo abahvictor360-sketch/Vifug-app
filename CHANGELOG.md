@@ -7,6 +7,9 @@ GitHub Release with Windows, macOS and Linux artifacts.
 
 ## [Unreleased]
 
+- A Bible verse fills the screen: a short verse wraps onto more lines and comes up big instead of sitting in one thin line across the middle. With Bible set to a lower third, the words fill the bottom or top third of the screen, or the whole screen when set to the middle.
+- Videos in the Media tab show a picture (a frame one second in) instead of a blank tile.
+- FIXED: the mixer's Media meter stayed still while a video from the Media tab played. It now moves with the sound, also after one video is swapped for another.
 - A picture or video sent live from the Media tab (or by voice, or a mentioned flyer) now takes a camera or YouTube link off the screen, so the picture shows and the link's sound stops; double-clicking the link in the Capture tab puts it back with its sound, and a mentioned flyer puts it back by itself.
 - FIXED: poor YouTube sound. Every copy of a link (operator Preview and Live columns, thumbnails) played its own sound a moment apart from the output window; now only the output window plays it, including an output window the operator window did not open itself.
 - Microphone noise reduction now uses RNNoise, with a separate Echo cancellation switch; both stay off until turned on, and the browser's own clean-up is switched off everywhere the app opens a mic (Auto-Follow, meters, streaming, captures with mic sound, the phone microphone). New Listen button plays the mic, after clean-up, to a chosen headset.

@@ -1,5 +1,5 @@
 import { SHAPE_PRESETS } from "../lib/capture-shape";
-import { MediaImg, MediaVideo } from "./media-el";
+import { MediaImg, MediaVideo, VideoThumb } from "./media-el";
 import { SendToScreen } from "./send-to-screen";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Upload, Loader2, Trash2, Plus, Pencil, Check, X, Image as ImageIcon, Film, Frame, Repeat, Volume2, VolumeX } from "lucide-react";
@@ -963,7 +963,7 @@ export function MediaPanel({
                       }`}
                     >
                       {m.type === "video" ? (
-                        <MediaVideo src={m.url} muted className="absolute inset-0 h-full w-full object-cover" />
+                        <VideoThumb src={m.url} className="absolute inset-0 h-full w-full object-cover" />
                       ) : (
                         <MediaImg src={m.url} alt="" className="absolute inset-0 h-full w-full object-cover" />
                       )}
