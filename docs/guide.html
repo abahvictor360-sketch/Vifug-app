@@ -1512,10 +1512,17 @@
         strips:
       </p>
       <ul style="margin:10px 0 0 18px;line-height:1.75">
-        <li id="mixer-mic"><b>Microphone</b> - the mic AI auto-follow listens on, with a Test meter and its own mute. Muting it also pauses auto-follow, so it stops guessing while nobody is singing. <b>Noise reduction</b> (RNNoise) and <b>Echo cancellation</b> are off until you turn them on. <b>Listen</b> lets you hear what the app is getting from the mic, on the headset you pick.</li>
+        <li id="mixer-mic"><b>Microphone</b> - the mic AI auto-follow listens on, with a Test meter and its own mute. Muting it also pauses auto-follow, so it stops guessing while nobody is singing. <b>Noise reduction</b> (RNNoise) and <b>Echo cancellation</b> are off until you turn them on. <b>Listen</b> lets you hear what the app is getting from the mic, on the headset you pick. Pick <b>My phone</b> in the list to use your phone as the microphone; the strip then meters and plays the phone (<a href="#phone-mic-check">more</a>).</li>
         <li id="mixer-media"><b>Media</b> - a meter that moves green, yellow, red with whatever is playing: a video, a camera or capture card with its sound on, or a YouTube or Vimeo link (the meter for a link needs the desktop app). The slider turns it down and the speaker button mutes it. Underneath, choose where it plays: the PA, a sound card, a headset, with <b>Test</b> to hear a tone there first. That is the same choice as <b>Settings › General › Sound output</b>. A link from another site always plays through the computer's default sound device; YouTube and Vimeo follow the slider and mute, and in the desktop app any other page is muted with the mute button.</li>
         <li><b>Sound output</b> - one button that silences everything Vifug plays, on every screen at once, without changing any clip's own setting. This is the one to reach for when a video starts talking over the preacher; press it again to bring the sound back exactly as it was.</li>
       </ul>
+      <p id="phone-mic-check">
+        <b>Check the phone from the computer.</b> You can also pick <b>My phone</b> in the microphone list of the
+        <b>Audio Mixer</b>. Once the phone is sending, the Microphone strip is named <b>My phone</b> and its meter moves with
+        what the phone hears. <b>Test</b> shows the level, and <b>Listen</b> plays the phone to the headset you choose, after
+        noise reduction if that is on, so you hear exactly what auto-follow gets. Echo cancellation is not offered for the
+        phone: it can only be done where the sound is recorded.
+      </p>
       <figure style="margin:22px 0">
         <img width="1022" height="592" src="img/app-audio-mixer.png" alt="The Audio Mixer on the operator screen: microphone and media strips side by side, with a master Sound output mute below them" loading="lazy" style="width:100%;height:auto;border-radius:10px;border:1px solid var(--line, rgba(255,255,255,.12))">
         <figcaption style="margin-top:8px;font-size:13px;color:var(--faint)">Two sources in, one output out. The same mutes are in Settings, beside the device each one belongs to.</figcaption>
