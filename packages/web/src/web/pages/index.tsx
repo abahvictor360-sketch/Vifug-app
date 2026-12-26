@@ -1,5 +1,5 @@
 import { useOutputOpenElsewhere } from "../lib/output-presence";
-import { micCleanupKey } from "../lib/mic-input";
+import { micCleanupKey, setPhoneMicStream } from "../lib/mic-input";
 import { SpeakerPicker } from "../components/speaker-picker";
 import type { AudioOutputDevice } from "../lib/audio-output";
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
@@ -1126,6 +1126,11 @@ export default function OperatorPage() {
   // below and the Settings panel need the same connection - a second one would
   // make the phone send everything twice.
   const phoneMic = usePhoneMic(settings?.autoFollowPhoneMicRoom, settings?.autoFollowPhoneMic ?? false);
+  // The mixer's meter, Test and Listen hear the phone through this.
+  useEffect(() => {
+    setPhoneMicStream(phoneMic.stream);
+    return () => setPhoneMicStream(null);
+  }, [phoneMic.stream]);
 
   // Defined further down, where the library data it searches is loaded.
   const runAppCommandRef = useRef<(c: AppCommand) => string | null>(() => null);
@@ -3961,6 +3966,7 @@ function MicChannel({
   }, []);
   useMicMonitor({
     enabled: onScreen && pageVisible && !muted,
+    phone: phone?.selected ?? false,
     deviceId,
     noiseSuppression,
     echoCancellation,
@@ -3974,9 +3980,9 @@ function MicChannel({
             knowing at a glance. */}
         <span
           className="min-w-0 truncate text-[12px] font-medium text-[var(--v-text-dim)]"
-          title={deviceLabel ?? tr("System default microphone")}
+          title={phone?.selected ? tr("My phone") : deviceLabel ?? tr("System default microphone")}
         >
-          {deviceLabel || tr("Microphone")}
+          {phone?.selected ? tr("My phone") : deviceLabel || tr("Microphone")}
         </span>
         <span className="shrink-0 font-mono text-[11px] tabular-nums text-[var(--v-text-faint)]">
           {dbLabel(muted ? 0 : level)}

@@ -7,6 +7,7 @@ GitHub Release with Windows, macOS and Linux artifacts.
 
 ## [Unreleased]
 
+- FIXED: with a phone as the microphone, the mixer's Microphone meter showed the computer's own mic under the phone's name, and Test and Listen were switched off. The strip now says My phone, its meter moves with what the phone sends, and Test and Listen play the phone (after noise reduction when it is on).
 - A Bible verse fills the screen: a short verse wraps onto more lines and comes up big instead of sitting in one thin line across the middle. With Bible set to a lower third, the words fill the bottom or top third of the screen, or the whole screen when set to the middle.
 - Videos in the Media tab show a picture (a frame one second in) instead of a blank tile.
 - FIXED: the mixer's Media meter stayed still while a video from the Media tab played. It now moves with the sound, also after one video is swapped for another.
