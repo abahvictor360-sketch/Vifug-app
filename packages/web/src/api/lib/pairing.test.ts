@@ -26,4 +26,11 @@ describe("pairing", () => {
     expect(r.config.linesPerSlide).toBe(2);
     expect(stripSecrets({ linesPerSlide: 2 }).changed).toBe(false);
   });
+
+  it("strips the song finder's Genius and Musixmatch keys too", () => {
+    const r = stripSecrets({ geniusToken: "g_secret", musixmatchKey: "m_secret", autoFollowFindOnline: true });
+    expect(r.changed).toBe(true);
+    expect(JSON.stringify(r.config)).not.toContain("_secret");
+    expect(r.config.autoFollowFindOnline).toBe(true);
+  });
 });

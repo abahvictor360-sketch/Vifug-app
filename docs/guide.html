@@ -2140,6 +2140,13 @@
         Many songs are not in the free database under a title Vifug can find, which is true of a lot of African gospel and worship. For those, paste a free <b>Genius access token</b> into the same settings (get one at <a href="https://genius.com/api-clients">genius.com/api-clients</a>). Genius can tell which song has the words being sung; Vifug then fetches that song's lyrics from LRCLIB by its name. Genius gives the song's name only, never its words.
         When a song is named but no free lyrics exist, the box says so and offers <b>Find the lyrics on the web</b>, which opens a search in your browser, and a place to paste the link of a lyrics page you trust: <b>Import</b> reads that page, saves the song and puts it on the screen. Show lyrics only where your church has the right to, for example through a CCLI licence.
       </p>
+      <p id="find-songs-musixmatch">
+        A <b>Musixmatch API key</b> (from <a href="https://developer.musixmatch.com">developer.musixmatch.com</a>) works the same way and searches the sung words more directly. On Musixmatch's free plan only part of each song comes back, so Vifug never puts it on the screen: it uses the song's name to fetch the free lyrics, or names the song and offers the web search. A key with a full-lyrics licence from Musixmatch brings the whole song straight in.
+        A song none of them finds, such as one you know is on a gospel lyrics site, can still be brought in: <b>Song not found? Paste a link to its lyrics</b> under AI auto-follow opens Import song with the link box ready.
+      </p>
+      <p>
+        In a browser, the Genius and Musixmatch keys are kept on that device only, like the Deepgram key: everyone using the site has their own, and the key goes along with each song lookup without being stored on Vifug's server.
+      </p>
 
       <h3 style="font-family:var(--font-display);font-size:16.5px;font-weight:600;margin:26px 0 10px">Choosing an engine</h3>
       <p>There are two recognisers, and the switch is at the top of the panel.</p>

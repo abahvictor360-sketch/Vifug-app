@@ -60,9 +60,13 @@ export async function roomRegistered(room: string): Promise<boolean> {
 export function stripSecrets(config: Record<string, unknown>): { config: Record<string, unknown>; changed: boolean } {
   let changed = false;
   const out = { ...config };
-  if ("deepgramApiKey" in out) {
-    delete out.deepgramApiKey;
-    changed = true;
+  // Keys for outside services: the Deepgram key, and the Genius and
+  // Musixmatch keys the song finder can use. Each browser keeps its own.
+  for (const k of ["deepgramApiKey", "geniusToken", "musixmatchKey"]) {
+    if (k in out) {
+      delete out[k];
+      changed = true;
+    }
   }
   const remote = out.remote as { requirePin?: boolean; pin?: string | null } | undefined;
   if (remote && typeof remote === "object" && "pin" in remote) {
