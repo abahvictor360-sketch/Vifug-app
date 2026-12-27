@@ -204,6 +204,7 @@ function createWindow() {
     title: "Vifug",
     webPreferences: {
       preload: path.join(__dirname, "preload.mjs"),
+      webviewTag: true,
       contextIsolation: true,
       nodeIntegration: false,
     },
@@ -349,6 +350,7 @@ function openAddonWindow(id: AddonId) {
     title: a.title,
     webPreferences: {
       preload: path.join(__dirname, "preload.mjs"),
+      webviewTag: true,
       contextIsolation: true,
       nodeIntegration: false,
     },
@@ -647,6 +649,27 @@ ipcMain.handle("displays:list", () => serializeDisplays());
  * distorted. With no handler, getDisplayMedia is simply refused.
  */
 // Mute a window's own sound - the mixer's Media mute for a link whose player cannot be told.
+// A link page (an Instagram or TikTok live stream, or any page that refuses
+// to be shown in a frame) is shown in a <webview>: a browser view of its own.
+// Whatever it loads gets nothing of the app: no preload, no Node, its own
+// sandbox, only web addresses, and its pop-ups open in the real browser.
+app.on("web-contents-created", (_e, contents) => {
+  contents.on("will-attach-webview", (ev, prefs, params) => {
+    delete (prefs as { preload?: string }).preload;
+    prefs.nodeIntegration = false;
+    prefs.nodeIntegrationInSubFrames = false;
+    prefs.contextIsolation = true;
+    prefs.sandbox = true;
+    if (!/^https?:\/\//i.test(params.src ?? "")) ev.preventDefault();
+  });
+  if (contents.getType() === "webview") {
+    contents.setWindowOpenHandler(({ url }) => {
+      if (/^https?:\/\//i.test(url)) void shell.openExternal(url);
+      return { action: "deny" };
+    });
+  }
+});
+
 ipcMain.handle("audio:own-muted", (e, muted: boolean) => {
   e.sender.setAudioMuted(!!muted);
   return true;
@@ -748,6 +771,7 @@ function openOutputWindow(opts: OpenOutputOpts) {
       skipTaskbar: true,
       webPreferences: {
         preload: path.join(__dirname, "preload.mjs"),
+        webviewTag: true,
         contextIsolation: true,
         nodeIntegration: false,
       },
@@ -859,6 +883,7 @@ function ndiSourceWindow(): BrowserWindow {
     webPreferences: {
       offscreen: true,
       preload: path.join(__dirname, "preload.mjs"),
+      webviewTag: true,
       contextIsolation: true,
       nodeIntegration: false,
       // Offscreen windows are background windows as far as Chromium is
@@ -962,6 +987,7 @@ ipcMain.handle("recorder:surface", async (_e, size?: { width?: number; height?: 
     title: RECORDING_WINDOW_TITLE,
     webPreferences: {
       preload: path.join(__dirname, "preload.mjs"),
+      webviewTag: true,
       contextIsolation: true,
       nodeIntegration: false,
     },
@@ -1018,6 +1044,7 @@ ipcMain.handle("broadcast:surface", async (_e, size?: { width?: number; height?:
     title: BROADCAST_WINDOW_TITLE,
     webPreferences: {
       preload: path.join(__dirname, "preload.mjs"),
+      webviewTag: true,
       contextIsolation: true,
       nodeIntegration: false,
     },
