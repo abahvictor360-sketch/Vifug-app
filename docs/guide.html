@@ -864,8 +864,21 @@
 
       <div class="callout">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-        <p><b>A note on TikTok and Instagram.</b> TikTok only issues stream keys to accounts approved for live streaming, so OBS may not be an option on your account. Instagram has no official desktop streaming - tools claiming otherwise are unofficial and can put the account at risk. Streaming to Facebook and having people watch there is the dependable route.</p>
+        <p><b>A note on TikTok and Instagram.</b> TikTok only issues stream keys to accounts approved for live streaming with software, so check LIVE Studio or tiktok.com/live/producer first. Instagram gives a stream URL and key on instagram.com (Create, then Live video) and a new key for each live. Vifug's own streaming sends both of them an upright 9:16 picture: see <a href="#go-live-upright">Instagram and TikTok, upright</a> below.</p>
       </div>
+
+      <h3 id="go-live-upright" style="font-family:var(--font-display);font-size:16.5px;font-weight:600;margin:32px 0 10px">Instagram and TikTok, upright</h3>
+      <p>Instagram and TikTok show a live stream upright, so they get an upright 9:16 picture of their own, made for a phone held upright, and not the wide picture squeezed into a stripe. The camera fills it and keeps the person in the middle. Lyrics, verses, slides and lower thirds are laid out and sized for the narrow screen: below the camera when it leaves room, or as a lower third over it. Each destination has a <b>Shape</b> switch, <b>Wide 16:9</b> or <b>Upright 9:16</b>: Instagram and TikTok start upright, and any other destination can be switched too. Wide and upright destinations stream together, each with its own picture.</p>
+      <p>To see it, use the switch on the <b>Live</b> header: <b>16:9</b> shows the wide picture the room sees, <b>9:16</b> turns the Live screen upright to show the upright picture, and <b>Both</b> shows one with the other floating over it (drag it anywhere, and swap them with its arrow button). When a stream to Instagram or TikTok starts, the Live view shows both by itself. In 9:16, press <b>Camera box</b> to size the camera: drag inside the box to move it, a corner or an edge to resize it, <b>Fill</b> to fill the picture again, and <b>Follow person</b> to turn following on or off. The words move to make room.</p>
+        </li>
+        <li>
+          <h3>Choose quality and sound</h3>
+      <p>Pick a quality from 720p up to 2K, 4K or 8K to suit your computer and upload speed, and leave <b>Send the microphone</b> on to send the microphone chosen under AI auto-follow. For 2K and above, choose a graphics-card <b>Encoder</b> if one is listed. Facebook and Twitch accept up to 1080p; YouTube accepts 4K. The sound goes out as 192 kbps AAC.</p>
+        </li>
+        <li>
+          <h3>Go live</h3>
+      <p>Back on the main screen, press <b>Go live to … platforms</b> under the Live picture. The button shows the running time; press it again to end the stream. The status bar shows STREAM and how many platforms are receiving it.</p>
+      <p>Recordings have sound: the microphone goes into the file. A microphone, mixer or capture card is no longer evened out by the browser's automatic volume, a capture card's own sound is used instead of the computer's microphone, the phone microphone comes through at music quality, and streams carry 192 kbps sound.</p>
 
       <h3 style="font-family:var(--font-display);font-size:16.5px;font-weight:600;margin:32px 0 10px">The Audio Mixer</h3>
       <p>
@@ -959,7 +972,7 @@
         </li>
         <li>
           <h3>Side by side</h3>
-          <p>Video and words each get their own half, so neither covers the other. This is the one to use when the camera feed is portrait - a phone or a vertical stage camera - and the scripture is landscape. The video keeps its own shape rather than being stretched, so a portrait feed sits upright in its half with black either side.</p>
+          <p>Video and words each get their own half, so neither covers the other. A camera fills its half and follows the person: Vifug finds whoever is on camera and glides the picture to keep them in the middle, and back to the centre when nobody is there. Other videos keep their own shape rather than being stretched.</p>
         </li>
       </ol>
       <h3 id="camera-lower-third" style="font-family:var(--font-display);font-size:16.5px;font-weight:600;margin:26px 0 10px">Verses and slides over the camera <span style="font-family:inherit;font-weight:500;font-size:12px;color:var(--accent, #2fd9c4)">New in 1.59</span></h3>
@@ -2642,7 +2655,7 @@
           <h3>Send it out</h3>
           <p>Pick one way to get it to the platforms:</p>
           <ul>
-            <li><b>Straight from Vifug</b> (desktop app): add YouTube, Facebook, Twitch or any RTMP server under <b>Go live to YouTube, Facebook and more</b>, paste each stream key, then press <b>Go live</b> under the Live picture. The camera chosen above is the picture behind the words. Pick a quality and leave <b>Send the microphone</b> on to send sound.</li>
+            <li><b>Straight from Vifug</b> (desktop app): add YouTube, Facebook, Twitch, Instagram, TikTok or any RTMP server under <b>Go live to YouTube, Facebook and more</b>, paste each stream key, then press <b>Go live</b> under the Live picture. The camera chosen above is the picture behind the words. Pick a quality and leave <b>Send the microphone</b> on to send sound.</li>
             <li><b>Through OBS or vMix</b>: add the <b>Stream / OBS source</b> address as a Browser source, or let <b>Teleport to OBS / vMix</b> add it for you. Set <b>Stream canvas</b> to your OBS canvas size first. The overlay is see-through and carries only the words; add the camera in OBS. See <a href="#streaming">chapter 10</a> and <a href="#teleport">chapter 08</a>.</li>
             <li><b>Over NDI</b> (desktop app): turn on <b>NDI output</b> and pick the Vifug source in your switcher.</li>
           </ul>
