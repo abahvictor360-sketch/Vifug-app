@@ -7,6 +7,8 @@ GitHub Release with Windows, macOS and Linux artifacts.
 
 ## [Unreleased]
 
+- Opening the Bible tab puts the cursor in the reference box, so a reference can be typed straight away (Enter previews, Enter again goes live; Up and Down still step through verses). Esc leaves the box so the arrow keys and Space work the screen again. Not on touch screens, where it would raise the on-screen keyboard over the verses.
+
 - The song finder can also use a Musixmatch API key (Settings → AI auto-follow), which searches by the words being sung. A key with a Musixmatch full-lyrics licence brings the whole song; on the free plan, which returns only part of each song, that part is never shown: the song's name fetches its words from LRCLIB, or the song is named with a web search, as with Genius. A song none of them finds can be brought in from a page the operator chooses: "Song not found? Paste a link to its lyrics" under AI auto-follow opens Import song.
 - In a browser, the song finder's Genius and Musixmatch keys are kept on that device only, like the Deepgram key, and go with each lookup; the hosted app's shared settings never hold them. Fixes the Genius token from the previous change being saved in the settings every visitor of the hosted app shares.
 
