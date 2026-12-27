@@ -89,7 +89,7 @@ import {
 } from "../lib/stream-destinations";
 import { ThemeDesigner } from "./theme-designer";
 import { getDesktopAPI } from "../lib/desktop";
-import { usesBrowserSecrets, getDeepgramKey, setDeepgramKey, getPairCode, newPairCode, registerPairCode, fetchRemoteMode, type RemoteMode } from "../lib/browser-secrets";
+import { usesBrowserSecrets, getDeepgramKey, setDeepgramKey, getGeniusToken, setGeniusToken, getMusixmatchKey, setMusixmatchKey, getPairCode, newPairCode, registerPairCode, fetchRemoteMode, type RemoteMode } from "../lib/browser-secrets";
 import { AddBibleVersion } from "./add-bible-version";
 import { SupportGive } from "./support-give";
 import { APP_MODES, appModeOf, type AppMode } from "../lib/app-mode";
@@ -3349,13 +3349,32 @@ function AiSection({
           </span>
         </label>
         <label className="mt-3 block pl-6">
-          <span className="mb-1 block text-[11px] uppercase tracking-wide text-[var(--v-text-faint)]">Genius access token (optional)</span>
-          <input
-            type="password"
+          <span className="mb-1 block text-[11px] uppercase tracking-wide text-[var(--v-text-faint)]">Musixmatch API key (optional)</span>
+          <SongFinderKeyInput
             disabled={!(settings?.autoFollowFindSongs ?? true) || !(settings?.autoFollowFindOnline ?? true)}
-            value={settings?.geniusToken ?? ""}
-            onChange={(e) => patchSettings({ geniusToken: e.target.value || null })}
-            className="w-full rounded-md border border-[var(--v-border)] bg-[var(--v-surface-3)] px-3 py-2 text-sm outline-none focus:border-[var(--v-accent)] disabled:opacity-50"
+            saved={settings?.musixmatchKey ?? ""}
+            onSave={(v) => patchSettings({ musixmatchKey: v })}
+            readLocal={getMusixmatchKey}
+            writeLocal={setMusixmatchKey}
+          />
+          <span className="mt-1 block text-[12px] text-[var(--v-text-faint)]">
+            Musixmatch searches by the words being sung. A free key names the song and its words are fetched from the
+            free database; its free plan gives only part of each song, which is never put on the screen. A key with a
+            full-lyrics licence from Musixmatch brings the whole song. Keys come from{" "}
+            <a href="https://developer.musixmatch.com" target="_blank" rel="noreferrer" className="text-[var(--v-accent)] hover:underline">
+              developer.musixmatch.com
+            </a>
+            .
+          </span>
+        </label>
+        <label className="mt-3 block pl-6">
+          <span className="mb-1 block text-[11px] uppercase tracking-wide text-[var(--v-text-faint)]">Genius access token (optional)</span>
+          <SongFinderKeyInput
+            disabled={!(settings?.autoFollowFindSongs ?? true) || !(settings?.autoFollowFindOnline ?? true)}
+            saved={settings?.geniusToken ?? ""}
+            onSave={(v) => patchSettings({ geniusToken: v })}
+            readLocal={getGeniusToken}
+            writeLocal={setGeniusToken}
           />
           <span className="mt-1 block text-[12px] text-[var(--v-text-faint)]">
             Helps name songs the free database cannot find by title, such as many African gospel songs: Genius searches
@@ -4872,6 +4891,51 @@ function ShortcutsPanel({
  * person's key is never visible to, or used by, another. The desktop app is a
  * single person's installation and keeps it in its own settings.
  */
+/**
+ * A song-finder key (Genius, Musixmatch). In the desktop app it is saved in
+ * the app's settings; in a browser - the hosted app shares one settings record
+ * among all its visitors - it stays on this device and goes with each lookup.
+ */
+function SongFinderKeyInput({
+  disabled,
+  saved,
+  onSave,
+  readLocal,
+  writeLocal,
+}: {
+  disabled: boolean;
+  saved: string;
+  onSave: (v: string | null) => void;
+  readLocal: () => string | null;
+  writeLocal: (v: string | null) => void;
+}) {
+  const own = usesBrowserSecrets();
+  const [local, setLocal] = useState(() => readLocal() ?? "");
+  return (
+    <>
+      <input
+        type="password"
+        autoComplete="off"
+        disabled={disabled}
+        value={own ? local : saved}
+        onChange={(e) => {
+          if (own) {
+            setLocal(e.target.value);
+            writeLocal(e.target.value || null);
+          } else onSave(e.target.value || null);
+        }}
+        className="w-full rounded-md border border-[var(--v-border)] bg-[var(--v-surface-3)] px-3 py-2 text-sm outline-none focus:border-[var(--v-accent)] disabled:opacity-50"
+      />
+      {own && (
+        <span className="mt-1 block text-[12px] text-[var(--v-text-faint)]">
+          Kept in this browser only and not shared with anyone else using the site; it goes with each song lookup and
+          is not stored on Vifug&rsquo;s server.
+        </span>
+      )}
+    </>
+  );
+}
+
 function DeepgramKeyField({
   settings,
   patchSettings,

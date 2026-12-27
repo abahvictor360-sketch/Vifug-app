@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { getGeniusToken, getMusixmatchKey, usesBrowserSecrets } from "../lib/browser-secrets";
 
 /**
  * Find the song being sung, like a song-recognition app, from the words
@@ -79,18 +80,24 @@ export function useSongFinder(opts: {
       const res = await fetch("/api/songs/identify-online", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ heard, tried: tried.current, liveSongId: liveRef.current }),
+        body: JSON.stringify({
+          heard,
+          tried: tried.current,
+          liveSongId: liveRef.current,
+          // In a browser the keys live on this device only; sent with each lookup.
+          ...(usesBrowserSecrets() ? { geniusToken: getGeniusToken() ?? undefined, musixmatchKey: getMusixmatchKey() ?? undefined } : {}),
+        }),
       });
       const d = (await res.json()) as {
         found: OnlineSong | null;
-        identified?: { title: string; artist: string; search: string };
+        identified?: { title: string; artist: string; search: string; by?: string };
         tried?: string[];
       };
       tried.current = [...tried.current, ...(d.tried ?? [])].slice(-40);
       const song: OnlineSong | null =
         d.found ??
         (d.identified
-          ? { title: d.identified.title, artist: d.identified.artist, text: "", line: "", source: "Genius", search: d.identified.search }
+          ? { title: d.identified.title, artist: d.identified.artist, text: "", line: "", source: d.identified.by ?? "Genius", search: d.identified.search }
           : null);
       if (!song) return;
       const key = `${song.title}|${song.artist}`.toLowerCase();

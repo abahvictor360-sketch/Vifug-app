@@ -34,6 +34,19 @@ function write(k: string, v: string | null) {
   }
 }
 
+const KEY_GENIUS = "vifug:genius-token";
+const KEY_MUSIXMATCH = "vifug:musixmatch-key";
+/**
+ * The song finder's optional keys. Unlike the Deepgram key, these are used by
+ * the server (it asks Genius and Musixmatch), so each lookup sends this
+ * browser's key along with the words heard; the server uses it for that one
+ * request and does not keep it.
+ */
+export const getGeniusToken = (): string | null => read(KEY_GENIUS)?.trim() || null;
+export const setGeniusToken = (v: string | null) => write(KEY_GENIUS, v?.trim() || null);
+export const getMusixmatchKey = (): string | null => read(KEY_MUSIXMATCH)?.trim() || null;
+export const setMusixmatchKey = (v: string | null) => write(KEY_MUSIXMATCH, v?.trim() || null);
+
 export const getDeepgramKey = (): string | null => read(KEY_DEEPGRAM)?.trim() || null;
 export const setDeepgramKey = (v: string | null) => write(KEY_DEEPGRAM, v?.trim() || null);
 
