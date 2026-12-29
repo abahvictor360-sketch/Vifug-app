@@ -7,6 +7,8 @@ GitHub Release with Windows, macOS and Linux artifacts.
 
 ## [Unreleased]
 
+- The note under Media in the mixer, shown in a browser that cannot pick a speaker, is now one short line.
+
 - A new lower third template, Scripture red: a square red band with white words, a white SCRIPTURE tag in wide-spaced capitals on its top-left corner, and the reference at the bottom right. On a verse its tag says Scripture until another is typed.
 - Lower third templates: twelve ready-made bands (Blue, Sand, Slate, Paper, Coral, Mint, Candy, Navy fade, Crimson, Brackets, Teal, Charcoal gold), each a shaped panel drawn by the app (rounded, slanted, faded or bracketed) with a tag on its edge, "Bible reading" on a verse unless another is typed. Under Ready-made looks, Templates.
 - Side by side has a Frames style: ten picture-in-picture frames, a coloured backdrop with the camera in a small rounded box or circle and the words in a large bordered box showing the slide's own look. Video left/right mirrors the frame.
