@@ -7,6 +7,8 @@ GitHub Release with Windows, macOS and Linux artifacts.
 
 ## [Unreleased]
 
+- A Prayer points template in the Slides tab: New › Start from a template › Prayer points gives a title slide, INTERCESSORY PRAYER POINTS, and a slide per prayer with its label (Prayer 1:, Prayer 2:…) in bold yellow above the prayer, and its scripture reference under it in yellow. Prayer points pasted into an empty slide, a blank line between prayers, become a slide each with their labels and references in yellow too.
+- A slide in the Slides tab whose line is a whole sentence now comes up big, wrapped over two or three rows, instead of one thin row of small type across the middle of the screen. Short headings, numbered points and short slides look as before; lyrics are unchanged.
 - The note under Media in the mixer, shown in a browser that cannot pick a speaker, is now one short line.
 
 - A new lower third template, Scripture red: a square red band with white words, a white SCRIPTURE tag in wide-spaced capitals on its top-left corner, and the reference at the bottom right. On a verse its tag says Scripture until another is typed.
