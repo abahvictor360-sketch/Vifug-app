@@ -7,6 +7,7 @@ GitHub Release with Windows, macOS and Linux artifacts.
 
 ## [Unreleased]
 
+- A slide in the Slides tab whose line is a whole sentence now comes up big, wrapped over two or three rows, instead of one thin row of small type across the middle of the screen. Short headings, numbered points and short slides look as before; lyrics are unchanged.
 - The note under Media in the mixer, shown in a browser that cannot pick a speaker, is now one short line.
 
 - A new lower third template, Scripture red: a square red band with white words, a white SCRIPTURE tag in wide-spaced capitals on its top-left corner, and the reference at the bottom right. On a verse its tag says Scripture until another is typed.
