@@ -7,6 +7,8 @@ GitHub Release with Windows, macOS and Linux artifacts.
 
 ## [Unreleased]
 
+- Phone microphone, camera and screen reconnect by themselves. When the phone's page was reloaded, its microphone restarted, or its sound stopped arriving, Vifug could stay on the dead connection: "connected" and "Listening", with the meter at silence. It now notices a new run of the phone's page, a connection that never finishes, and a connected phone that delivers no sound, and connects again.
+
 - The online audience hears the videos, YouTube clips and music Vifug plays. A stream and a recording carried only the microphone, so a video played in the service was silent online. Settings › Streaming › **Send Vifug's own sound** is on for a microphone and off for a mixer, which usually has the computer's sound already; you can turn it on or off.
 - A mixer or audio interface is sent as the desk gives it: stereo, with no automatic level riding the music up and down. Vifug tells a mixer from a microphone by its name, and **Sound comes from** under the microphone lets you choose. A microphone still gets automatic level, so a quiet laptop mic is heard.
 - A YouTube, Vimeo or Facebook clip plays through the speaker chosen in the Audio Mixer, in the desktop app. It used to play out of the computer's default speaker whatever was chosen.

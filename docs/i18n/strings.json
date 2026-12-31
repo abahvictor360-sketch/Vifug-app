@@ -556,6 +556,7 @@
  "If automatic projection does not suit your setup - a second monitor used for recording rather than for the congregation, say - turn off <0>Project automatically</0> in the same place. Everything then waits for you to send it somewhere, exactly as before.",
  "If macOS blocked it anyway, open <0>System Settings › Privacy & Security</0>, scroll down, and press <1>Open Anyway</1> next to the message about Vifug.",
  "If the key already belongs to another action, Vifug refuses the change and tells you which one owns it, rather than quietly leaving two actions fighting over one key. <0>Reset to defaults</0> puts everything back.",
+ "If the phone's page is reloaded, its microphone is started again, or the phone stops sending, Vifug now notices and connects again within about ten seconds. Before, the strip could say connected while the meter stayed at silence.",
  "If the stage display or the remote will not load on another device, this is almost always why.",
  "If you cannot approve the prompt",
  "If your capture card is missing from the list, it is almost always in use by something else. Close OBS, Zoom, Teams or the manufacturer's own preview app and reopen the picker, which refreshes every few seconds.",
