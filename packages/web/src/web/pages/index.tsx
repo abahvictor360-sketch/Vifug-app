@@ -23,6 +23,7 @@ import { api } from "../lib/api";
 import { VButton, SectionChip, Spinner, VuMeter, dbLabel } from "../components/bits";
 import { PresentationsPanel } from "../components/presentation-panel";
 import { usePublishAudioOutput } from "../hooks/use-audio-output";
+import { setOutputSoundRoom } from "../lib/output-sound";
 import { createPortal } from "react-dom";
 import { LiveOutput } from "../components/live-output";
 import { Multiview } from "../components/multiview";
@@ -435,6 +436,13 @@ export default function OperatorPage() {
   );
   // Everything this window plays goes to the speakers chosen in Settings.
   usePublishAudioOutput(settings?.audio?.outputDeviceId, settings?.audio?.outputMuted);
+  // Desktop app: the output window's sound (a YouTube clip included) goes to
+  // the chosen speaker by way of this window (lib/output-sound.ts). Only the
+  // operator window does this - the output window capturing itself would
+  // silence it.
+  useEffect(() => {
+    setOutputSoundRoom(settings?.audio?.outputDeviceId ?? null, settings?.audio?.outputMuted ?? false);
+  }, [settings?.audio?.outputDeviceId, settings?.audio?.outputMuted]);
   // The OBS/vMix browser-source address. Same-origin: OBS is usually on this
   // machine, and Settings lists the LAN addresses for a separate stream PC.
   const streamUrl = typeof window !== "undefined" ? `${window.location.origin}/#/stream` : "/#/stream";
@@ -1099,8 +1107,11 @@ export default function OperatorPage() {
   const defaultBibleVersionId = useMemo(() => {
     const langs = (settings?.bibleLangs ?? {}) as Record<string, boolean>;
     const enabled = (bibleManifest.data?.versions ?? []).filter((x) => x.lang === "en" || langs[x.id] !== false);
+    // The version last chosen in the Bible tab, while it is still turned on.
+    const chosen = settings?.bibleVersionId;
+    if (chosen && enabled.some((x) => x.id === chosen)) return chosen;
     return rankVersions(enabled, uiLang, resolveCountry(settings?.country))[0]?.id ?? null;
-  }, [settings?.bibleLangs, settings?.country, uiLang, bibleManifest.data]);
+  }, [settings?.bibleLangs, settings?.bibleVersionId, settings?.country, uiLang, bibleManifest.data]);
   const bibleVersionId = useMemo(
     () => bibleSlides[0]?.slideId?.split("-")[0] ?? defaultBibleVersionId,
     [bibleSlides, defaultBibleVersionId],
@@ -4113,6 +4124,8 @@ function StreamPanel({
             listenDeviceId={settings?.audio?.listenDeviceId ?? null}
             onChangeListenDevice={(dev) => setAudio({ listenDeviceId: dev?.deviceId ?? null })}
             onToggleEchoCancellation={(v) => setAudio({ echoCancellation: v })}
+            mixerFeed={settings?.audio?.mixerFeed ?? "auto"}
+            onChangeMixerFeed={(v) => setAudio({ mixerFeed: v })}
             onChangeDevice={(dev) =>
               patchSettings({
                 autoFollowPhoneMic: false,
@@ -4164,11 +4177,15 @@ function MicChannel({
   listenDeviceId,
   onChangeListenDevice,
   onToggleEchoCancellation,
+  mixerFeed,
+  onChangeMixerFeed,
   onChangeDevice,
   onToggleMute,
   onToggleNoiseSuppression,
   phone,
 }: {
+  mixerFeed: "auto" | "on" | "off";
+  onChangeMixerFeed: (v: "auto" | "on" | "off") => void;
   echoCancellation: boolean;
   listenDeviceId: string | null;
   onChangeListenDevice: (dev: AudioOutputDevice | null) => void;
@@ -4256,6 +4273,8 @@ function MicChannel({
           onNoiseSuppressionChange={onToggleNoiseSuppression}
           echoCancellation={echoCancellation}
           onEchoCancellationChange={onToggleEchoCancellation}
+          mixerFeed={mixerFeed}
+          onMixerFeedChange={onChangeMixerFeed}
           listenDeviceId={listenDeviceId}
           onListenDeviceChange={onChangeListenDevice}
           phone={phone}

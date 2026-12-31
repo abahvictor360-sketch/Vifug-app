@@ -7,6 +7,21 @@ GitHub Release with Windows, macOS and Linux artifacts.
 
 ## [Unreleased]
 
+- The Media tab has a Videos category, between Flyers and Backgrounds. Videos go there by themselves, including those already in the library; a clip that was put under Backgrounds by hand stays there, and any video can be moved with Flyer, Video or Background in its panel.
+- The phone microphone, camera and screen no longer drop when the internet stutters. The phone hung up a working connection whenever the computer's check-in, which goes over the internet, was nine seconds late. It now ends a connection only when the computer closes it or the connection itself fails, and connecting is checked for three times as often. If a call or another app takes the phone's microphone, the phone's page opens it again on the same connection.
+- Auto-follow with Deepgram dials again when its line drops; before, it went on saying "Listening" and heard nothing. It sends speech at 48 kbps instead of about 115, and starts afresh when more than four seconds are waiting to be sent, so a slow uplink no longer adds a growing delay.
+- Auto-follow understands Nigerian and other accented English better. English on Deepgram uses nova-3 with the Bible's book names as hints, misspelled book names are matched ("Zachariah", "songs 121"), and a verse that does not exist is read as the teen it sounds like (Philippians 4:30 is 4:13).
+- Streams and recordings keep a mixer's or sound card's music whole. With Noise reduction on, the desk's mix went through a filter made for voices: instruments dropped by 9 to 22 dB and stereo became mono. The filter is now used for auto-follow only on such an input. Streams to YouTube, Facebook and Twitch carry 256 kbps sound, up from 192.
+- Phone microphone, camera and screen reconnect by themselves. When the phone's page was reloaded, its microphone restarted, or its sound stopped arriving, Vifug could stay on the dead connection: "connected" and "Listening", with the meter at silence. It now notices a new run of the phone's page, a connection that never finishes, and a connected phone that delivers no sound, and connects again.
+
+- The online audience hears the videos, YouTube clips and music Vifug plays. A stream and a recording carried only the microphone, so a video played in the service was silent online. Settings › Streaming › **Send Vifug's own sound** is on for a microphone and off for a mixer, which usually has the computer's sound already; you can turn it on or off.
+- A mixer or audio interface is sent as the desk gives it: stereo, with no automatic level riding the music up and down. Vifug tells a mixer from a microphone by its name, and **Sound comes from** under the microphone lets you choose. A microphone still gets automatic level, so a quiet laptop mic is heard.
+- A YouTube, Vimeo or Facebook clip plays through the speaker chosen in the Audio Mixer, in the desktop app. It used to play out of the computer's default speaker whatever was chosen.
+
+- The Bible version you choose stays until you choose another. Going to another tab, or restarting Vifug, put the first version in the list (KJV) back; the choice is now remembered. A version you turn off in Settings falls back to the first one as before.
+
+- Changing the Bible version keeps you on the verse you were reading. The book and chapter already stayed, but the verse list jumped back to verse 1 while the new version loaded; it now stays where it was, with the verse in Preview or Live still in view.
+
 - Phone microphone, camera and screen: pairing failed because the pairing service at app.vifug.com answered "The server is not set up yet." (its API could not start without a database). The hosted server now answers phone pairing on its own, from memory, so pairing works whether or not the rest of the API is running.
 - When the phone cannot connect, the Microphone strip in the mixer, the AI Auto-Follow panel and the phone page say the pairing service is not answering, instead of a blank meter and silence.
 - macOS: the app declares and asks for microphone and camera access; without it macOS could give the app a silent microphone.
