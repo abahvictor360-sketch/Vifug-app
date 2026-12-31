@@ -7,6 +7,8 @@ GitHub Release with Windows, macOS and Linux artifacts.
 
 ## [Unreleased]
 
+- The Bible version you choose stays until you choose another. Going to another tab, or restarting Vifug, put the first version in the list (KJV) back; the choice is now remembered. A version you turn off in Settings falls back to the first one as before.
+
 - Changing the Bible version keeps you on the verse you were reading. The book and chapter already stayed, but the verse list jumped back to verse 1 while the new version loaded; it now stays where it was, with the verse in Preview or Live still in view.
 
 - Phone microphone, camera and screen: pairing failed because the pairing service at app.vifug.com answered "The server is not set up yet." (its API could not start without a database). The hosted server now answers phone pairing on its own, from memory, so pairing works whether or not the rest of the API is running.
