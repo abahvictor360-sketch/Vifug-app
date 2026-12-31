@@ -2787,5 +2787,16 @@
 "e.g. Service starts in": "Par exemple, le service commence dans",
 "e.g. Viewing will continue shortly": "p. ex. La diffusion reprend dans un instant",
 "panel on the main screen. Everything else is here.": "panneau sur l'écran principal. Tout le reste est ici.",
-"Scripture red": "Écriture rouge"
+"Scripture red": "Écriture rouge",
+"A title slide, then a slide per prayer:": "Une diapositive de titre, puis une diapositive par prière :",
+"A title slide, then a slide per prayer: <0>Prayer 1:</0> and its <1>scripture</1> in yellow, the prayer in white. Edit the words to your own.": "Une diapositive de titre, puis une diapositive par prière : <0>Prayer 1:</0> et son <1>passage biblique</1> en jaune, la prière en blanc. Remplacez les mots par les vôtres.",
+"Prayer points": "Points de prière",
+"Replace this presentation's slides with the Prayer points template?": "Remplacer les diapositives de cette présentation par le modèle Points de prière ?",
+"Start from a template": "Partir d'un modèle",
+"The phone cannot connect: Vifug's pairing service is not answering. Choose the computer's microphone for now.": "Le téléphone ne peut pas se connecter : le service d'appairage de Vifug ne répond pas. Choisissez le micro de l'ordinateur pour l'instant.",
+"Vifug's pairing service is not answering, so the computer cannot find this phone. Try again later.": "Le service d'appairage de Vifug ne répond pas, l'ordinateur ne peut donc pas trouver ce téléphone. Réessayez plus tard.",
+"Waiting for the phone. Open the link on the phone and press Send my microphone.": "En attente du téléphone. Ouvrez le lien sur le téléphone et appuyez sur Send my microphone.",
+"and its": "et son",
+"in yellow, the prayer in white. Edit the words to your own.": "en jaune, la prière en blanc. Remplacez les mots par les vôtres.",
+"scripture": "passage biblique"
 }

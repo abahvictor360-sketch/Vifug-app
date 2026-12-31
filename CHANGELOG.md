@@ -7,6 +7,9 @@ GitHub Release with Windows, macOS and Linux artifacts.
 
 ## [Unreleased]
 
+- Phone microphone, camera and screen: pairing failed because the pairing service at app.vifug.com answered "The server is not set up yet." (its API could not start without a database). The hosted server now answers phone pairing on its own, from memory, so pairing works whether or not the rest of the API is running.
+- When the phone cannot connect, the Microphone strip in the mixer, the AI Auto-Follow panel and the phone page say the pairing service is not answering, instead of a blank meter and silence.
+- macOS: the app declares and asks for microphone and camera access; without it macOS could give the app a silent microphone.
 - Microphones: the app heard nothing from some microphones (often a laptop's built-in mic or a headset) while recording apps heard them. A microphone is opened with the browser's automatic gain again, in mono; capture cards and mixer feeds are still opened untouched, without it.
 - A Prayer points template in the Slides tab: New › Start from a template › Prayer points gives a title slide, INTERCESSORY PRAYER POINTS, and a slide per prayer with its label (Prayer 1:, Prayer 2:…) in bold yellow above the prayer, and its scripture reference under it in yellow. Prayer points pasted into an empty slide, a blank line between prayers, become a slide each with their labels and references in yellow too.
 - A slide in the Slides tab whose line is a whole sentence now comes up big, wrapped over two or three rows, instead of one thin row of small type across the middle of the screen. Short headings, numbered points and short slides look as before; lyrics are unchanged.
