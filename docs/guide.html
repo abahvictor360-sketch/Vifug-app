@@ -874,12 +874,13 @@
         </li>
         <li>
           <h3>Choose quality and sound</h3>
-      <p>Pick a quality from 720p up to 2K, 4K or 8K to suit your computer and upload speed, and leave <b>Send the microphone</b> on to send the microphone chosen under AI auto-follow. <b>Send Vifug's own sound</b> adds the videos, YouTube clips and music Vifug plays, so the people watching online hear them as the room does. It is on when your input is a microphone and off when it is a mixer, because a mixer usually has the computer's sound in its mix already and it would be heard twice. Turn it on or off to suit your setup. For 2K and above, choose a graphics-card <b>Encoder</b> if one is listed. Facebook and Twitch accept up to 1080p; YouTube accepts 4K. The sound goes out as 192 kbps AAC.</p>
+      <p>Pick a quality from 720p up to 2K, 4K or 8K to suit your computer and upload speed, and leave <b>Send the microphone</b> on to send the microphone chosen under AI auto-follow. <b>Send Vifug's own sound</b> adds the videos, YouTube clips and music Vifug plays, so the people watching online hear them as the room does. It is on when your input is a microphone and off when it is a mixer, because a mixer usually has the computer's sound in its mix already and it would be heard twice. Turn it on or off to suit your setup. For 2K and above, choose a graphics-card <b>Encoder</b> if one is listed. Facebook and Twitch accept up to 1080p; YouTube accepts 4K. The sound goes out as 256 kbps AAC (192 kbps on the upright stream).</p>
+          <p>Noise reduction is made for voices. When your input is a mixer or a sound card, streams and recordings leave it out, so music keeps its instruments and its stereo; AI auto-follow still uses it.</p>
         </li>
         <li>
           <h3>Go live</h3>
       <p>Back on the main screen, press <b>Go live to … platforms</b> under the Live picture. The button shows the running time; press it again to end the stream. The status bar shows STREAM and how many platforms are receiving it.</p>
-      <p>Recordings have sound: the microphone goes into the file. A microphone, mixer or capture card is no longer evened out by the browser's automatic volume, a capture card's own sound is used instead of the computer's microphone, the phone microphone comes through at music quality, and streams carry 192 kbps sound.</p>
+      <p>Recordings have sound: the microphone goes into the file. A microphone, mixer or capture card is no longer evened out by the browser's automatic volume, a capture card's own sound is used instead of the computer's microphone, the phone microphone comes through at music quality, and streams carry 256 kbps sound.</p>
 
       <h3 style="font-family:var(--font-display);font-size:16.5px;font-weight:600;margin:32px 0 10px">The Audio Mixer</h3>
       <p>
@@ -2278,6 +2279,9 @@
         <li><b>Deepgram (online)</b> - the default, and the better of the two. Needs a free <a href="/deepgram-api-key">Deepgram API key</a> and a working internet connection for the whole service. <b>In a browser, the key is yours alone:</b> you paste it into <span class="inline-code">Settings → AI auto-follow</span> and it is saved in that browser only, never sent to Vifug&rsquo;s server or shared with anyone else using the site, so each person who opens app.vifug.com enters their own.</li>
         <li><b>On this machine</b> - Whisper, running locally. No key, no account, and once the model is downloaded, no internet. Slower and rougher than Deepgram, and it keeps working when the hall Wi-Fi does not.</li>
       </ul>
+      <p id="accents">
+        For Nigerian and other accented English, set the spoken language to English rather than auto-detect: in our tests auto-detect often took accented English for another language. English uses Deepgram's nova-3 model, which Deepgram may charge at a different rate from the older one. Where two verses both exist and sound alike, such as verse thirteen and verse thirty, check the Preview before you go live.
+      </p>
       <figure style="margin:22px 0">
         <img width="1464" height="198" src="img/settings-deepgram-key.png" alt="The Deepgram API key field in Settings, labelled as kept in this browser only" loading="lazy" style="width:100%;height:auto;max-width:640px;border-radius:10px;border:1px solid var(--line, rgba(255,255,255,.12))">
         <figcaption style="margin-top:8px;font-size:13px;color:var(--faint)">In a browser the Deepgram key is kept in that browser only.</figcaption>
