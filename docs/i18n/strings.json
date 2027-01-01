@@ -703,6 +703,7 @@
  "On Windows, running the installer while Vifug is open is fine: the installer closes Vifug (blanking the screens first), installs, and opens it again.",
  "On a managed church or office computer you may not have an administrator account. Whoever does can add the rule once, from an <0>Administrator</0> PowerShell window:",
  "On a phone or tablet",
+ "On a phone the tabs (Lyrics, Bible, Slides, Media, Visuals, Plans and History) sit in a bar along the bottom of the screen, all in view at once, with an icon over each name. Tap one to switch.",
  "On macOS",
  "On macOS the equivalent prompt appears the first time the app accepts a connection - allow it there. Desktop Linux generally does not block incoming connections at all.",
  "Once it is running, the panel says whether it got the machine's graphics card or its CPU. Most machines will say CPU, which <0>Tiny</0> and <1>Base</1> handle comfortably - that is why Base is the one to start with rather than the biggest model you are willing to wait for.",
